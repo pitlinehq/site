@@ -48,6 +48,35 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Reconcile all homepage and guide claims with the release build; agent supervision remains primary, terminals/Herdr supporting, and tmux/relay/mobile apps/push planned.
 - [ ] Review business/legal details and support destination. Record the tested release tag, date, platforms and agent versions below.
 
+## Launch refresh — December 2, 2026
+
+The holding page on `master` was made indexable on December 2 (f7501fc): robots.txt, sitemap, canonical, social tags
+and Organization/WebSite/SoftwareApplication JSON-LD. The draft below predates three months of product changes.
+
+- [ ] Rewrite the homepage around which agents need you, and add Antigravity, helper agents, jobs and schedules,
+  artifacts and usage. Leave out paired nodes, the secrets store and image description until they are ready.
+- [ ] Add per-agent pages (`/claude-code`, `/codex`, `/grok`, `/antigravity`) with an honest started-here versus
+  started-elsewhere table for each.
+- [ ] Add Antigravity to the guide's compatibility table and short sections on jobs, schedules, artifacts, usage,
+  agents starting agents, and the agent skill and MCP tools. Add `/changelog` with release entries only.
+- [ ] Apply the technical SEO to every page:
+  - per-page social tags with `og:site_name` and image size and alt;
+  - JSON-LD (BreadcrumbList on the agent pages);
+  - rename the JPEG screenshots that carry `.png` names;
+  - a 32 px favicon and `theme-color`;
+  - sitemap `lastmod`, and `.nojekyll`.
+- [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
+- [ ] Recheck the tmux label. A tmux provider on Pitline's own tmux server exists; check whether existing tmux sessions
+  can be attached before changing "Coming soon".
+- [ ] Before launch:
+  - the install link needs a non-pre-release in `pitlinehq/releases` (only `v0.1.0-rc.1`, a pre-release, exists, so
+    `/releases/latest/download/` returns 404), or a fixed-tag URL;
+  - confirm which Google account owns the Search Console property (the DNS TXT and the homepage meta tag carry
+    different verification tokens);
+  - submit the sitemap to Google and Bing.
+- [ ] Keep the binaries-only wording: Apache-2.0 binaries, no source link, no "open source", until the source is public
+  (owner decision, December 2, 2026).
+
 ## Draft verification — September 7, 2026
 
 Completed locally before release artifacts exist:
