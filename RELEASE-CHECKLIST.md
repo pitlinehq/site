@@ -53,11 +53,6 @@ The website draft assumes release binaries will be published. This checklist is 
 The holding page on `master` was made indexable on December 2 (f7501fc): robots.txt, sitemap, canonical, social tags
 and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
-- [ ] Confirm the claims marked `<!-- verify: … -->` against a real run, then remove the comments:
-  - `index.html`: whether OpenCode stays promoted, and which agents report quotas;
-  - `claude-code.html`: steering;
-  - `antigravity.html` and `guide.html`: the managed controls, terminal-free start and TUI, and what shows for
-    conversations started in the Antigravity app. That page currently says "awaiting confirmation".
 - [ ] Fill `changelog.html` with the first public release and add it to `sitemap.xml`.
 - [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
 - [ ] Recheck the tmux label. A tmux provider on Pitline's own tmux server exists; check whether existing tmux sessions
