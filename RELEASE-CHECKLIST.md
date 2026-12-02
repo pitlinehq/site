@@ -28,7 +28,7 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Recheck the managed/external compatibility table, including Codex shared-server versus standalone TUI, external Claude hook opt-in and fallback, Grok ownership, and OpenCode external visibility.
 - [ ] Confirm the known external Claude plan-approval limitation against the release agent version and adjust the guide if behavior has changed.
 - [ ] Validate Pi lifecycle monitoring in a terminal without promising structured Chat or standalone agent-card membership.
-- [ ] Verify ordinary native shell launch, workspace/tab/pane controls and local Herdr discovery/terminal access. Keep tmux labeled coming soon.
+- [ ] Verify ordinary native shell launch and workspace, tab and pane controls. Do not advertise Herdr or tmux (owner decision, December 2, 2026).
 - [ ] Verify reconnect after browser closure, a daemon restart and a temporary network interruption. Do not describe keeper restart or host reboot as preserving live sessions.
 
 ## Phone access and access control
@@ -45,7 +45,7 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Check all local links, anchors, external destinations, metadata, icons and any sitemap/robots settings on the final public origin.
 - [ ] Replace or supplement any labeled product-preview fixture with captures of the release build showing an actual task, permission request, browser response and resumed work; include a phone capture.
 - [ ] Keep fixture or illustrative images visibly labeled until replaced. Never present a staged preview as a recorded live run or test evidence.
-- [ ] Reconcile all homepage and guide claims with the release build; agent supervision remains primary, terminals/Herdr supporting, and tmux/relay/mobile apps/push planned.
+- [ ] Reconcile all homepage and guide claims with the release build; agent management remains primary and terminals supporting. Relay, mobile apps and push are planned.
 - [ ] Review business/legal details and support destination. Record the tested release tag, date, platforms and agent versions below.
 
 ## Launch refresh — December 2, 2026
@@ -55,8 +55,9 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
 
 - [ ] Fill `changelog.html` with the first public release and add it to `sitemap.xml`.
 - [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
-- [ ] Recheck the tmux label. A tmux provider on Pitline's own tmux server exists; check whether existing tmux sessions
-  can be attached before changing "Coming soon".
+- [ ] Check against the release build that each session appears in exactly one list:
+  - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
+  - Teams holds launch trees and marked team leads.
 - [ ] Before launch:
   - the install link needs a non-pre-release in `pitlinehq/releases` (only `v0.1.0-rc.1`, a pre-release, exists, so
     `/releases/latest/download/` returns 404), or a fixed-tag URL;
