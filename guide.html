@@ -6,12 +6,19 @@
   <title>Guide — Pitline</title>
   <meta name="description" content="Learn which coding agents Pitline supports, start a session, connect from your phone, and troubleshoot your local installation.">
   <link rel="canonical" href="https://pitline.dev/guide.html">
-  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#101315">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/assets/pitline-app-icon.png">
   <meta property="og:title" content="Guide — Pitline">
   <meta property="og:description" content="Learn which coding agents Pitline supports, start a session, connect from your phone, and troubleshoot your local installation.">
   <meta property="og:url" content="https://pitline.dev/guide.html">
+  <meta property="og:type" content="website">
   <meta property="og:image" content="https://pitline.dev/assets/pitline-og.png">
-  <link rel="icon" type="image/png" href="/assets/pitline-app-icon.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pitline logo">
+  <meta property="og:site_name" content="Pitline">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/site.css?v=2">
   <script src="/site.js" defer></script>
 </head>
@@ -29,10 +36,11 @@
         <table>
           <thead><tr><th scope="col">Agent</th><th scope="col">Views</th><th scope="col">Chat controls when started by Pitline</th><th scope="col">Chat controls when started elsewhere</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Claude Code</th><td>Chat + agent TUI in Terminal</td><td>Messages, interruption and supported approvals.</td><td>Conversation history and lifecycle monitoring; optional hook-based tool approvals. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
-            <tr><th scope="row">Codex</th><td>Chat + agent TUI in Terminal</td><td>Messages, steering, interruption and approvals.</td><td>Chat is history-only for a standalone TUI. A TUI connected to Pitline’s shared app-server can share Chat control. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
-            <tr><th scope="row">Grok</th><td>Chat + agent TUI in Terminal</td><td>Messages, steering, interruption and approvals while Pitline owns the session.</td><td>Active-session discovery and read-only Chat history. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
+            <tr><th scope="row"><a href="/claude-code.html">Claude Code</a></th><td>Chat + agent TUI in Terminal</td><td>Messages, interruption and supported approvals.</td><td>Conversation history and lifecycle monitoring; optional hook-based tool approvals. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
+            <tr><th scope="row"><a href="/codex.html">Codex</a></th><td>Chat + agent TUI in Terminal</td><td>Messages, steering, interruption and approvals.</td><td>Chat is history-only for a standalone TUI. A TUI connected to Pitline’s shared app-server can share Chat control. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
+            <tr><th scope="row"><a href="/grok.html">Grok</a></th><td>Chat + agent TUI in Terminal</td><td>Messages, steering, interruption and approvals while Pitline owns the session.</td><td>Active-session discovery and read-only Chat history. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
             <tr><th scope="row">OpenCode</th><td>Chat + agent TUI in Terminal</td><td>Messages, interruption and permission responses.</td><td>Read-only Chat history for sessions exposed by the connected server; external sessions appear while active there. Terminal is available when it runs in a Pitline or Herdr terminal.</td></tr>
+            <tr><th scope="row"><a href="/antigravity.html">Antigravity</a></th><td>Chat by default. TUI when run in a terminal.</td><td>Messages, steering, interruption, approvals, plans and usage. Pitline starts it as a chat session with no terminal; you can still open its TUI when it runs in a terminal. <!-- verify: managed Chat controls, terminal-free launch and TUI availability --></td><td>Support for conversations started in the Antigravity app is awaiting confirmation. <!-- verify: what Pitline shows for conversations started in the Antigravity app --></td></tr>
           </tbody>
         </table>
       </div>
@@ -83,6 +91,41 @@
       <p>A bind address of <code>0.0.0.0</code> listens on every IPv4 interface, including LAN interfaces. With authentication off, every reachable client can control sessions. Bind to the intended private address and enable authentication before connecting from another device.</p>
       <p>After binding only to the private address, use that address on the computer too; the loopback URL will no longer be listening. Hosted relay access, native mobile apps and push notifications remain planned. Phone access today is through the browser.</p>
     </section>
+    <section>
+      <h2>Background jobs</h2>
+      <p>Run long builds, test suites and dev servers as durable jobs. The agent that started a job is told when it ends.</p>
+      <div class="cmd" data-copy><span class="command-label">Background jobs</span><pre><code>pitline job run -- npm test</code></pre><button type="button" class="copy-btn" aria-label="Copy command for background jobs">Copy</button></div>
+    </section>
+    <section>
+      <h2>Schedules</h2>
+      <p>Schedule a script, a prompt to an agent, or a fresh agent for later. Choose a one-time or repeating schedule.</p>
+      <div class="cmd" data-copy><span class="command-label">Schedules</span><pre><code>pitline schedule --help</code></pre><button type="button" class="copy-btn" aria-label="Copy command for schedules">Copy</button></div>
+    </section>
+    <section>
+      <h2>Artifacts</h2>
+      <p>Agents can hand you a report, plan, mockup, image or data file as an artifact. Open it in the browser, compare versions and leave comments for the agent.</p>
+      <div class="cmd" data-copy><span class="command-label">Artifacts</span><pre><code>pitline artifact --help</code></pre><button type="button" class="copy-btn" aria-label="Copy command for artifacts">Copy</button></div>
+    </section>
+    <section>
+      <h2>Usage and quotas</h2>
+      <p>Review token and cost usage by model and effort. Check subscription quotas to see whether you are using them faster than they reset.</p>
+      <div class="cmd" data-copy><span class="command-label">Usage and quotas</span><pre><code>pitline usage --quotas</code></pre><button type="button" class="copy-btn" aria-label="Copy command for usage and quotas">Copy</button></div>
+    </section>
+    <section>
+      <h2>Agents that start agents</h2>
+      <p>Use <code>pitline launch</code> to start a helper on a sub-task. Send it a message with <code>pitline agent send</code> and follow the relationship on the Team canvas.</p>
+      <div class="cmd" data-copy><span class="command-label">Agents that start agents</span><pre><code>pitline launch --help</code></pre><button type="button" class="copy-btn" aria-label="Copy command for agents that start agents">Copy</button></div>
+    </section>
+    <section>
+      <h2>Tools for your agents</h2>
+      <p>Give your agent the Pitline skill so it can work with your sessions. Use <code>pitline mcp install</code> to connect the MCP tools.</p>
+      <div class="cmd" data-copy><span class="command-label">Tools for your agents</span><pre><code>pitline skill install</code></pre><button type="button" class="copy-btn" aria-label="Copy command for tools for your agents">Copy</button></div>
+    </section>
+    <section>
+      <h2>Waiting approvals from a script</h2>
+      <p>Check whether any requests are waiting for a decision. The command exits with status 1 while any approvals are pending.</p>
+      <div class="cmd" data-copy><span class="command-label">Waiting approvals from a script</span><pre><code>pitline approvals</code></pre><button type="button" class="copy-btn" aria-label="Copy command for waiting approvals from a script">Copy</button></div>
+    </section>
     <section id="troubleshooting">
       <h2>Troubleshooting</h2>
       <h3>The app will not open</h3>
@@ -119,6 +162,13 @@ pitline doctor</code></pre><button type="button" class="copy-btn" aria-label="Co
       <ul><li>Linux: configuration in <code>~/.config/pitline/</code> and local history in <code>~/.local/share/pitline</code>.</li><li>macOS: configuration and local history in <code>~/Library/Application Support/pitline</code>.</li><li>Shell installer receipt: <code>~/.config/pitline/pitline-receipt.json</code>.</li></ul>
     </section>
   </main>
-  <footer class="site-footer shell"><nav aria-label="Footer navigation"><a href="/install.html">Install</a><a href="/guide.html">Guide</a><a href="https://github.com/pitlinehq/releases/releases">Releases</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a></nav><div class="footer-meta"><div>Pitline Inc., a Delaware C-corporation<br>3015 Equestrian Drive, Boca Raton, FL 33434-3357</div><div><a href="mailto:max@pitline.dev">max@pitline.dev</a><br>© 2026 Pitline Inc.</div></div></footer>
+  <footer class="site-footer shell"><nav aria-label="Footer navigation"><a href="/install.html">Install</a><a href="/guide.html">Guide</a><a href="https://github.com/pitlinehq/releases/releases">Releases</a><a href="/contact.html">Contact</a><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/changelog.html">Changelog</a>
+</nav>
+<nav aria-label="Agents">
+<a href="/claude-code.html">Claude Code</a>
+<a href="/codex.html">Codex</a>
+<a href="/grok.html">Grok</a>
+<a href="/antigravity.html">Antigravity</a>
+</nav><div class="footer-meta"><div>Pitline Inc., a Delaware C-corporation<br>3015 Equestrian Drive, Boca Raton, FL 33434-3357</div><div><a href="mailto:max@pitline.dev">max@pitline.dev</a><br>© 2026 Pitline Inc.</div></div></footer>
 </body>
 </html>

@@ -12,10 +12,14 @@ Run `python3 -m http.server 8769 --bind 127.0.0.1` from this directory and open 
 
 ## Content
 
-- `index.html`: agent supervision, workflow, product screenshots, integrations, terminal support, quick start and FAQ.
+- `index.html`: agent supervision, workflow, product screenshots, integrations, background work, artifacts, usage, terminal support and FAQ.
 - `install.html`: platform-specific installation and first session.
 - `guide.html`: integration details, private network access, troubleshooting and updates.
+- `claude-code.html`, `codex.html`, `grok.html`, `antigravity.html`: agent setup, views and controls by session origin.
+- `changelog.html`: user-facing changes starting with the first public release.
 - `site.js`: keyboard-accessible platform tabs and command copying with error feedback.
 - `contact.html`, `privacy.html`, `terms.html`: company and support information.
+
+Keep `robots.txt`, `sitemap.xml` and the JSON-LD in step with the public pages.
 
 The product screenshots show the real compiled Pitline interface with fictional sample sessions. They are not evidence of live vendor behavior. See `assets/SCREENSHOTS.md` for provenance and `RELEASE-CHECKLIST.md` for final validation.

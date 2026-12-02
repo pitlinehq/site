@@ -6,7 +6,7 @@
   demoButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       var result = button.dataset.demo === 'result';
-      demoImage.src = result ? '/assets/pitline-resumed.png' : '/assets/pitline-approval.png';
+      demoImage.src = result ? '/assets/pitline-resumed.jpg' : '/assets/pitline-approval.jpg';
       demoImage.alt = result ? 'Sample Pitline conversation after approval, showing the response sent and the agent reporting passing tests' : 'Sample Pitline conversation with a pending tool approval and response controls';
       demoCaption.textContent = result ? 'After approval, the agent continues and reports its result.' : 'Review the requested command before deciding.';
       demoButtons.forEach(function (item) { item.setAttribute('aria-pressed', String(item === button)); });

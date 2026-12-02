@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pitline.dev/</loc></url>
-  <url><loc>https://pitline.dev/install.html</loc></url>
-  <url><loc>https://pitline.dev/guide.html</loc></url>
-  <url><loc>https://pitline.dev/contact.html</loc></url>
-  <url><loc>https://pitline.dev/privacy.html</loc></url>
-  <url><loc>https://pitline.dev/terms.html</loc></url>
+  <url><loc>https://pitline.dev/</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/antigravity.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/claude-code.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/codex.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/contact.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/grok.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/guide.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/install.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/privacy.html</loc><lastmod>2026-12-02</lastmod></url>
+  <url><loc>https://pitline.dev/terms.html</loc><lastmod>2026-12-02</lastmod></url>
 </urlset>
