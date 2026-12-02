@@ -79,7 +79,7 @@
 <li>
 <span class="step-number">02</span>
 <h3>Follow the work</h3>
-<p>See which sessions are working or need attention. Every supported agent has both Chat and its own TUI, accessible through the browser.</p>
+<p>See which sessions are working or need attention. Every supported agent has Chat in the browser, and sessions running in a Pitline or Herdr terminal also offer the agent’s own TUI.</p>
 </li>
 <li>
 <span class="step-number">03</span>
@@ -120,7 +120,7 @@
 <article>
 <span class="feature-index">02 / TWO VIEWS</span>
 <h3>Chat and the agent’s own TUI</h3>
-<p>Read the conversation in Chat. Switch to Terminal to use the agent’s original interactive interface. Both views are available for every supported agent.</p>
+<p>Read the conversation in Chat. Switch to Terminal to use the agent’s original interactive interface. Terminal is available when the session runs in a Pitline or Herdr terminal; sessions started elsewhere open in Chat.</p>
 </article>
 <article>
 <span class="feature-index">03 / CONTEXT</span>
@@ -138,7 +138,7 @@
 <div class="section-heading">
 <p class="eyebrow">Bring your coding agent</p>
 <h2 id="agents-title">Every supported agent.<br>Chat and TUI access.</h2>
-<p>Claude Code, Codex, Grok, and OpenCode each offer a Chat view and access to the agent’s own TUI in Terminal. Install and sign in to your agent separately, then bring it into Pitline.</p>
+<p>Claude Code, Codex, Grok, and OpenCode each offer a Chat view. Sessions running in a Pitline or Herdr terminal also give you the agent’s own TUI in Terminal. Install and sign in to your agent separately, then bring it into Pitline.</p>
 </div>
 <div class="agent-grid">
 <article>
@@ -162,7 +162,7 @@
 <p>Managed conversations, live updates, approval requests, and interruption.</p>
 </article>
 </div>
-<p class="section-note">Both views are available across these agents. Chat actions such as sending messages, steering, and approvals depend on the integration and session ownership. <a href="/guide.html#agents">Read the compatibility guide</a>.</p>
+<p class="section-note">Terminal is available when the session runs in a Pitline or Herdr terminal; sessions started elsewhere open in Chat. Chat actions such as sending messages, steering, and approvals depend on the integration and session ownership. <a href="/guide.html#agents">Read the compatibility guide</a>.</p>
 </section>
 <section class="section section-border shell terminal-section" aria-labelledby="terminal-title">
 <div class="section-heading">
@@ -224,11 +224,11 @@
 </li>
 <li>
 <strong>Start the service</strong>
-<span>Run <code>pitline install-service</code>, then <code>pitline doctor</code>.</span>
+<span>Run <code>pitline install-service</code> and choose who can open Pitline, then run <code>pitline doctor</code>.</span>
 </li>
 <li>
 <strong>Open your browser</strong>
-<span>Visit <code>127.0.0.1:7337</code>. Start an agent, then use Chat or open its TUI in Terminal.</span>
+<span>Visit <code>127.0.0.1:7337</code>. If you chose private-network access, open the address the installer printed and sign in with <code>pitline token</code>. Start an agent, then use Chat or open its TUI in Terminal.</span>
 </li>
 </ol>
 <a class="button" href="/install.html">Follow the installation guide <span aria-hidden="true">↗</span>
@@ -251,11 +251,11 @@
 </details>
 <details>
 <summary>Can I use my agent’s original terminal interface?</summary>
-<p>Yes. Every supported agent offers both Chat and its own terminal UI (TUI). Choose Chat for the conversation or Terminal for the agent’s original interactive interface, all in your browser. This is separate from Pitline’s ordinary shell sessions.</p>
+<p>Yes, when the session runs in a Pitline or Herdr terminal. Sessions you start in Pitline offer both Chat and the agent’s own terminal UI (TUI); sessions started elsewhere open in Chat. Choose Chat for the conversation or Terminal for the agent’s original interactive interface, all in your browser. This is separate from Pitline’s ordinary shell sessions.</p>
 </details>
 <details>
 <summary>Can I approve every request from every agent?</summary>
-<p>Approval support depends on the agent, the request, and who owns the session. Start a managed session in Pitline for supported controls. External Claude hook approvals require separate setup. These limits concern approval controls in Chat; you can also interact with the agent through its own TUI. <a href="/guide.html#agents">Compare integrations</a>.</p>
+<p>Approval support depends on the agent, the request, and who owns the session. Start a managed session in Pitline for supported controls. External Claude hook approvals require separate setup. These limits concern approval controls in Chat; when the session runs in a Pitline or Herdr terminal, you can also interact with the agent through its own TUI. <a href="/guide.html#agents">Compare integrations</a>.</p>
 </details>
 <details>
 <summary>What happens when I close my browser?</summary>

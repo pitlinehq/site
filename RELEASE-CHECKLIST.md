@@ -9,7 +9,7 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Confirm release notes state actual platform requirements, signing/notarization status, known limitations, and upgrade instructions. Add tested OS/agent versions only after recording evidence.
 - [ ] Reconcile installer destination/PATH output with the installation instructions. Verify manual archive installation and checksum instructions against the final assets.
 - [ ] Confirm release history, contact, privacy and terms links are publicly accessible.
-- [ ] Keep the private source repository unlinked. Do not add public source links or open-source licensing claims without separate authorization; refer to the notices shipped with the binaries where needed.
+- [ ] Keep the private source repository unlinked and do not describe Pitline as open source until the source is public. The binaries are licensed under Apache-2.0 (decided September 26, 2026); the site may state that license and refer to the LICENSE, NOTICE and THIRD-PARTY-NOTICES shipped with the binaries.
 - [ ] Keep Homebrew off the public instructions unless a working formula is published and independently tested.
 
 ## Clean-machine installation

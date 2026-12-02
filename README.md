@@ -4,7 +4,7 @@ Marketing site for [Pitline](https://pitline.dev). Static HTML, CSS and JavaScri
 
 This checkout is the launch draft on `draft/operating-company-pages`. Keep it unpublished until the [release checklist](RELEASE-CHECKLIST.md) passes. Download links are prepared for the launch binaries; their current availability is not a readiness claim. Homebrew is omitted until a formula is available.
 
-Pitline’s source repository is private. Do not add public source-repository links or open-source licensing claims without separate authorization. Binary downloads use the public release repository.
+Pitline’s source repository is private. The release binaries are licensed under Apache-2.0 (owner decision, September 26, 2026), and the site may state that license. Until the source repository is public, do not link it and do not describe Pitline as open source. Binary downloads use the public release repository.
 
 ## Preview
 
