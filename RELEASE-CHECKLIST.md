@@ -51,20 +51,14 @@ The website draft assumes release binaries will be published. This checklist is 
 ## Launch refresh — December 2, 2026
 
 The holding page on `master` was made indexable on December 2 (f7501fc): robots.txt, sitemap, canonical, social tags
-and Organization/WebSite/SoftwareApplication JSON-LD. The draft below predates three months of product changes.
+and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
-- [ ] Rewrite the homepage around which agents need you, and add Antigravity, helper agents, jobs and schedules,
-  artifacts and usage. Leave out paired nodes, the secrets store and image description until they are ready.
-- [ ] Add per-agent pages (`/claude-code`, `/codex`, `/grok`, `/antigravity`) with an honest started-here versus
-  started-elsewhere table for each.
-- [ ] Add Antigravity to the guide's compatibility table and short sections on jobs, schedules, artifacts, usage,
-  agents starting agents, and the agent skill and MCP tools. Add `/changelog` with release entries only.
-- [ ] Apply the technical SEO to every page:
-  - per-page social tags with `og:site_name` and image size and alt;
-  - JSON-LD (BreadcrumbList on the agent pages);
-  - rename the JPEG screenshots that carry `.png` names;
-  - a 32 px favicon and `theme-color`;
-  - sitemap `lastmod`, and `.nojekyll`.
+- [ ] Confirm the claims marked `<!-- verify: … -->` against a real run, then remove the comments:
+  - `index.html`: whether OpenCode stays promoted, and which agents report quotas;
+  - `claude-code.html`: steering;
+  - `antigravity.html` and `guide.html`: the managed controls, terminal-free start and TUI, and what shows for
+    conversations started in the Antigravity app. That page currently says "awaiting confirmation".
+- [ ] Fill `changelog.html` with the first public release and add it to `sitemap.xml`.
 - [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
 - [ ] Recheck the tmux label. A tmux provider on Pitline's own tmux server exists; check whether existing tmux sessions
   can be attached before changing "Coming soon".
