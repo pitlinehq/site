@@ -62,7 +62,7 @@ pitline job run --name tests -- npm test
 pitline job logs tests
 ```
 
-**What Pitline keeps.** Agents, terminals and jobs continue when you close the browser. Terminals and jobs also continue when Pitline's main process restarts, is updated or crashes; we tested the restart and a forced kill. An agent in Chat may be interrupted by that, but its conversation is kept. So update Pitline when no agent is in the middle of something.
+**What Pitline keeps.** Agents, terminals and jobs continue when you close the browser. Terminals and jobs also continue when Pitline's main process restarts, is updated or crashes; we tested the restart and a forced kill. A Claude or OpenCode chat in the middle of an answer is cut off by that; its conversation is kept, and you send a message to continue. So update Pitline when no chat is in the middle of an answer.
 
 **What it does not keep.** A computer restart ends terminals and running agents and interrupts jobs. The history stays, and you can continue a conversation where the agent supports it. Pitline does not keep the computer awake. The full table is in [Terminals and what survives](/docs/terminals/).
 
