@@ -1,0 +1,7 @@
+# No dependency may run an install script. Nothing here needs one.
+onlyBuiltDependencies: []
+strictDepBuilds: true
+savePrefix: ""
+# Starlight 0.43 needs markdown-satteri 0.4; mdx 8.2 moved to 0.5. Drop this when Starlight does too.
+overrides:
+  "@astrojs/mdx": 8.1.6

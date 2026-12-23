@@ -1,0 +1,16 @@
+---
+import { agents, footerLinks, site } from '../data/site.mjs';
+---
+
+<footer class="site-footer shell" data-pagefind-ignore>
+  <nav aria-label="Footer navigation">
+    {footerLinks.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
+  </nav>
+  <nav aria-label="Agents">
+    {agents.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
+  </nav>
+  <div class="footer-meta">
+    <div>{site.company}, {site.companyKind}<br>{site.address}</div>
+    <div><a href={`mailto:${site.email}`}>{site.email}</a><br>© 2026 {site.company}</div>
+  </div>
+</footer>

@@ -1,0 +1,49 @@
+---
+// The one <head> for marketing and documentation pages.
+// Title and description limits are enforced for every page at the end of the build
+// (src/integrations/site-files.mjs).
+import { site } from '../data/site.mjs';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Share image: a file in public/, 1200 × 630 unless width and height say otherwise. */
+  image?: { src: string; alt: string; width?: number; height?: number };
+  type?: 'website' | 'article';
+  jsonLd?: object;
+  noindex?: boolean;
+  /** Path of the plain Markdown copy, when the page has one. */
+  markdown?: string;
+}
+
+const { title, description, type = 'website', jsonLd, noindex, markdown } = Astro.props;
+const image = { ...site.image, ...Astro.props.image };
+const is404 = /^\/404(\/|\.html)?$/.test(Astro.url.pathname);
+const url = new URL(is404 ? '/404.html' : Astro.url.pathname, site.url).href;
+---
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content={description}>
+<link rel="canonical" href={url}>
+{noindex && <meta name="robots" content="noindex">}
+<meta name="theme-color" content={site.themeColor}>
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/pitline-app-icon.png">
+<meta property="og:title" content={title}>
+<meta property="og:description" content={description}>
+<meta property="og:url" content={url}>
+<meta property="og:type" content={type}>
+<meta property="og:image" content={new URL(image.src, site.url).href}>
+<meta property="og:image:width" content={String(image.width)}>
+<meta property="og:image:height" content={String(image.height)}>
+<meta property="og:image:alt" content={image.alt}>
+<meta property="og:site_name" content={site.name}>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content={title}>
+<meta name="twitter:description" content={description}>
+<meta name="twitter:image" content={new URL(image.src, site.url).href}>
+{markdown && <link rel="alternate" type="text/markdown" href={markdown}>}
+{jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
+{/* Analytics: a tag for every page goes here. Nothing is loaded today. Update /privacy/ before adding one. */}

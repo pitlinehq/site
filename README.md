@@ -1,25 +1,58 @@
 # pitline.dev
 
-Marketing site for [Pitline](https://pitline.dev). Static HTML, CSS and JavaScript, served via GitHub Pages from `master`; no build step or package dependencies.
+Marketing site and documentation for [Pitline](https://pitline.dev), built by [Astro](https://astro.build) with [Starlight](https://starlight.astro.build) for `/docs/`. The result is plain static files in `dist/` that work on any static host. Every page reads fully with JavaScript off.
 
-This checkout is the launch draft on `draft/operating-company-pages`. Keep it unpublished until the [release checklist](RELEASE-CHECKLIST.md) passes. Download links are prepared for the launch binaries; their current availability is not a readiness claim. Homebrew is omitted until a formula is available.
+This checkout is the launch draft. Keep it unpublished until the [release checklist](RELEASE-CHECKLIST.md) passes. Download links are prepared for the launch binaries; their current availability is not a readiness claim. Homebrew is omitted until a formula is available.
 
 Pitline’s source repository is private. The release binaries are licensed under Apache-2.0 (owner decision, September 26, 2026), and the site may state that license. Until the source repository is public, do not link it and do not describe Pitline as open source. Binary downloads use the public release repository.
 
-## Preview
+## Run and build
 
-Run `python3 -m http.server 8769 --bind 127.0.0.1` from this directory and open `http://127.0.0.1:8769`.
+Needs Node 22.23.4 or newer and pnpm (the version is pinned in `package.json`).
 
-## Content
+```sh
+pnpm install --frozen-lockfile
+pnpm dev       # live preview on http://localhost:7431 (search works only in a build)
+pnpm build     # writes dist/ (--force: a config change must not reuse old rendered Markdown)
+pnpm check     # checks links, anchors, assets, canonicals, headings, images, JSON-LD and the sitemap in dist/
+pnpm preview   # serves dist/ on http://localhost:7431
+```
 
-- `index.html`: agent supervision, workflow, product screenshots, integrations, background work, artifacts, usage, terminal support and FAQ.
-- `install.html`: platform-specific installation and first session.
-- `guide.html`: integration details, private network access, troubleshooting and updates.
-- `claude-code.html`, `codex.html`, `grok.html`, `antigravity.html`: agent setup, views and controls by session origin.
-- `changelog.html`: user-facing changes starting with the first public release.
-- `site.js`: keyboard-accessible platform tabs and command copying with error feedback.
-- `contact.html`, `privacy.html`, `terms.html`: company and support information.
+Dependencies have exact versions, and no package may run an install script (`pnpm-workspace.yaml`).
 
-Keep `robots.txt`, `sitemap.xml` and the JSON-LD in step with the public pages.
+## Add a page
 
-The product screenshots show the real compiled Pitline interface with fictional sample sessions. They are not evidence of live vendor behavior. See `assets/SCREENSHOTS.md` for provenance and `RELEASE-CHECKLIST.md` for final validation.
+**Documentation:** add `src/content/docs/docs/<name>.md`, then list `<name>` in `docsGroups` in `src/data/site.mjs`. It appears at `/docs/<name>/`.
+
+```md
+---
+title: Page heading
+description: "One sentence for search results, up to 165 characters."
+sidebar:
+  label: Short menu name
+---
+
+Text, starting with ## headings. The title is the page's only h1.
+```
+
+Optional: `seoTitle` replaces the default browser title “<title> · Pitline docs”, and `image` (`src`, `alt`) sets the share image. Commands are fenced blocks with a label: ` ```sh title="Create a plain terminal" `.
+
+**Marketing:** add `src/pages/<name>.md` with `layout: ../layouts/Page.astro`, `title` and `description`, and write the heading as `# Heading`. `breadcrumb` adds breadcrumb data, `image` a share image and `noindex: true` keeps the page out of search and the sitemap. Pages that need components are `.astro` files, like `index.astro` and `install.astro`.
+
+Links are root-relative with a trailing slash: `/docs/terminals/`. The build stops when a title or description is missing, repeated or too long (65 and 165 characters).
+
+## Where things are
+
+- `src/data/site.mjs`: company facts, header and footer links, and the docs sidebar.
+- `src/data/jsonld.mjs`: structured data.
+- `src/components/SeoHead.astro`: the `<head>` of every page, with a marked place for an analytics tag.
+- `src/components/starlight/`: the Starlight parts this site replaces, including search.
+- `src/styles/site.css`: marketing pages. `src/styles/docs.css`: documentation colours and type.
+- `src/scripts/`: copy buttons, operating system tabs and the approval walkthrough.
+- `src/assets/`: images that are resized and converted at build. See `src/assets/SCREENSHOTS.md` for where they come from: the real compiled interface with fictional sample sessions, not evidence of live vendor behavior.
+- `src/integrations/site-files.mjs`: checks page metadata and writes `sitemap.xml`, `llms.txt` and a Markdown copy of each docs page (`/docs/<name>/index.md`). Sitemap dates are the last commit of each page's source file, so CI needs the full git history.
+- `public/`: files copied as they are, including `CNAME`, `.nojekyll` and `robots.txt`.
+
+## Publish
+
+`.github/workflows/ci.yml` builds and checks pull requests. `.github/workflows/pages.yml` deploys to GitHub Pages, only when started by hand; the repository's Pages source must be “GitHub Actions”. On S3 website hosting, upload `dist/` with `index.html` as the index document and `404.html` as the error document.

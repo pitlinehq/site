@@ -1,0 +1,12 @@
+---
+import Logo from './Logo.astro';
+import { headerLinks } from '../data/site.mjs';
+---
+
+<header class="site-header shell">
+  <a class="brand" href="/" aria-label="Pitline home"><Logo /></a>
+  <nav aria-label="Main navigation">
+    {headerLinks.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
+    <a class="button button-small" href="/install/">Install</a>
+  </nav>
+</header>

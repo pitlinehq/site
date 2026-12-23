@@ -1,0 +1,58 @@
+---
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+
+const install =
+  "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pitlinehq/releases/releases/latest/download/pitline-installer.sh | sh";
+const service = 'pitline install-service\npitline doctor';
+---
+
+<Base
+  title="Install — Pitline"
+  description="Install Pitline on macOS or Linux, start the local service, and launch your first coding agent in the browser."
+>
+    <h1>Install Pitline</h1>
+    <p class="lede install-lede">Start supervising your coding agents from your browser. Pitline runs on your machine, with no Pitline account required.</p>
+    <p>Use macOS or Linux. Install and sign in to your preferred coding agent on the same machine first; Pitline uses that local agent installation and its existing provider account.</p>
+    <div class="os-tabs" role="tablist" aria-label="Operating system">
+      <button type="button" class="os-tab is-active" role="tab" id="tab-macos" aria-selected="true" aria-controls="panel-macos" data-os="macos">macOS</button>
+      <button type="button" class="os-tab" role="tab" id="tab-linux" aria-selected="false" aria-controls="panel-linux" data-os="linux" tabindex="-1">Linux</button>
+    </div>
+    <section class="os-panel is-active" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos" tabindex="0">
+<p class="eyebrow os-name">macOS</p>
+<h2>1. Install the binary</h2><p>Run the installer in your terminal, then follow its PATH instructions. Open a new terminal if needed.</p>
+<Command label="Shell installer" code={install} /><p>Prefer a manual install? Download the archive for your operating system and processor from <a href="https://github.com/pitlinehq/releases/releases/latest">the latest release</a>, verify it against the accompanying checksum, then extract <code>pitline</code> into a directory on your PATH.</p>
+<details class="more"><summary>If macOS blocks an unsigned build</summary><p>Pitline’s macOS builds are not signed or notarized, so macOS may block the binary the first time it runs. If you trust the download, try launching it once, then use <strong>System Settings → Privacy &amp; Security → Open Anyway</strong> if macOS offers that option. Allow the binary before installing the service.</p></details>
+<h2>2. Start the service</h2>
+<Command label="Start and check Pitline" code={service} /><p>The service installer sets up launchd agents for Pitline and its terminal keeper.</p>
+<p>The service installer asks <strong>Who can open Pitline?</strong> Choose <strong>Only this computer</strong>, then open <a href="http://127.0.0.1:7337">http://127.0.0.1:7337</a> on this computer. Choose <strong>My devices on a private network</strong> to reach Pitline over Tailscale or your LAN: confirm the <strong>Address to listen on</strong>, which suggests your Tailscale IP when one is detected, then open the address the installer prints and sign in with the token from <code>pitline token</code>. Pitline then listens only on that address, so <code>127.0.0.1:7337</code> no longer answers. Press Enter to keep the current setting. For unattended installs, run <code>pitline install-service --yes</code> to skip the question.</p>
+</section>
+    <section class="os-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" tabindex="0">
+<p class="eyebrow os-name">Linux</p>
+<h2>1. Install the binary</h2><p>Run the installer in your terminal, then follow its PATH instructions. Open a new terminal if needed.</p>
+<Command label="Shell installer" code={install} /><p>Prefer a manual install? Download the archive for your operating system and processor from <a href="https://github.com/pitlinehq/releases/releases/latest">the latest release</a>, verify it against the accompanying checksum, then extract <code>pitline</code> into a directory on your PATH. The standard Linux builds need glibc 2.34 or newer; on older systems, use a musl build (<code>pitline-*-unknown-linux-musl</code>).</p>
+<h2>2. Start the service</h2>
+<Command label="Start and check Pitline" code={service} /><p>The service installer sets up systemd user services and attempts to enable linger so they survive logout. If it reports a linger warning, follow the command it prints. Linux installations without systemd user services need a separate process supervisor.</p>
+<p>The service installer asks <strong>Who can open Pitline?</strong> Choose <strong>Only this computer</strong>, then open <a href="http://127.0.0.1:7337">http://127.0.0.1:7337</a> on this computer. Choose <strong>My devices on a private network</strong> to reach Pitline over Tailscale or your LAN: confirm the <strong>Address to listen on</strong>, which suggests your Tailscale IP when one is detected, then open the address the installer prints and sign in with the token from <code>pitline token</code>. Pitline then listens only on that address, so <code>127.0.0.1:7337</code> no longer answers. Press Enter to keep the current setting. For unattended installs, run <code>pitline install-service --yes</code> to skip the question.</p>
+</section>
+    <section id="first-session">
+      <h2>3. Start your first agent</h2>
+      <ol>
+        <li>Choose <strong>＋ Agent</strong>. Under <strong>Agent</strong>, pick your agent’s managed conversation entry, such as <strong>Claude · managed conversation</strong>.</li>
+        <li>Choose your project under <strong>Launch folder</strong>, select <strong>Chat</strong> under <strong>Open with</strong>, then choose <strong>Start</strong> for your agent, such as <strong>Start Claude</strong>.</li>
+        <li>Send a small task, such as “Explain this project’s structure.” Follow the response and tool activity in Chat.</li>
+        <li>When a supported permission request appears, inspect it and approve or deny it. Available controls depend on the agent and how the session was started.</li>
+        <li>Switch to <strong>Terminal</strong> to use the agent’s own terminal UI (TUI), then switch back to <strong>Chat</strong>. Sessions you start in Pitline offer both views for Claude Code, Codex, Grok and OpenCode. Sessions started elsewhere open in Chat, with Terminal only when they run in a Pitline terminal.</li>
+      </ol>
+      <p>Use <a href="/docs/agents/">the agent compatibility guide</a> to understand managed and external sessions. If your project is missing, see <a href="/docs/troubleshooting/">launch-folder setup</a>.</p>
+    </section>
+    <section>
+      <h2>4. Open Pitline on your phone</h2>
+      <p>Connect your computer and phone over a private network, enable token authentication, and open your computer’s private address in the phone’s browser. Follow the <a href="/docs/phone-access/">remote-access guide</a> before changing the listening address.</p>
+    </section>
+    <p class="note">Need help? See <a href="/docs/troubleshooting/">troubleshooting</a>, <a href="/docs/update-and-remove/">updates and removal</a>, or <a href="/contact/">contact us</a>.</p>
+    <p>Read the <a href="/changelog/">Pitline changelog</a> for release updates.</p>
+  
+</Base>
+
+<script src="../scripts/os-tabs.js"></script>

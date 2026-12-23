@@ -1,0 +1,91 @@
+---
+// Documentation search over the Pagefind index that Starlight builds. The index and its script
+// load when the dialog opens, so pages that are only read cost nothing extra. Starlight's own
+// search loads about 30 kB (compressed) of interface code on every page.
+---
+
+<button type="button" class="search-open" data-search-open aria-keyshortcuts="Control+K Meta+K">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="4.75"/><path d="m10.6 10.6 3.4 3.4"/></svg>
+  <span>Search</span>
+</button>
+
+<dialog class="search-dialog" data-search-dialog aria-label="Search the guide">
+  <form method="dialog">
+    <input type="search" placeholder="Search the guide" aria-label="Search the guide" autocomplete="off" spellcheck="false">
+    <button type="submit">Close</button>
+  </form>
+  <p role="status"></p>
+  <ol></ol>
+</dialog>
+
+<script>
+  const dialog = document.querySelector<HTMLDialogElement>('[data-search-dialog]')!;
+  const input = dialog.querySelector('input')!;
+  const status = dialog.querySelector('p')!;
+  const list = dialog.querySelector('ol')!;
+  const bundle = '/pagefind/pagefind.js';
+  let pagefind: Promise<any> | undefined;
+
+  const load = () => (pagefind ??= import(/* @vite-ignore */ bundle));
+
+  async function search() {
+    const query = input.value.trim();
+    if (!query) {
+      list.replaceChildren();
+      status.textContent = '';
+      return;
+    }
+    try {
+      const found = await (await load()).debouncedSearch(query, {}, 150);
+      if (!found) return; // A newer search replaced this one.
+      const pages = await Promise.all(found.results.slice(0, 8).map((result: any) => result.data()));
+      if (query !== input.value.trim()) return;
+      list.replaceChildren(
+        ...pages.map((page: any) => {
+          // The part of the page with the best match, when it has its own heading.
+          const part = page.sub_results?.[0] ?? page;
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          const title = document.createElement('strong');
+          const excerpt = document.createElement('span');
+          link.href = part.url.replace(/#_top$/, '');
+          title.textContent = part.title && part.title !== page.meta.title ? `${page.meta.title}: ${part.title}` : page.meta.title;
+          excerpt.innerHTML = part.excerpt; // Escaped text with <mark> around the matches.
+          link.append(title, excerpt);
+          item.append(link);
+          return item;
+        }),
+      );
+      status.textContent = pages.length ? '' : `Nothing found for “${query}”.`;
+    } catch {
+      pagefind = undefined;
+      list.replaceChildren();
+      status.textContent = 'Search could not load. Every page is in the menu.';
+    }
+  }
+
+  function open() {
+    dialog.showModal();
+    input.select();
+    load().catch(() => (pagefind = undefined));
+  }
+
+  document.querySelector('[data-search-open]')!.addEventListener('click', open);
+  input.addEventListener('input', search);
+  input.addEventListener('keydown', (event) => {
+    if (event.key !== 'Enter' && event.key !== 'Escape') return;
+    event.preventDefault();
+    // Without this, Chrome uses the first Escape to clear the field.
+    if (event.key === 'Escape') dialog.close();
+    else list.querySelector('a')?.click();
+  });
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog || (event.target as Element).closest('a')) dialog.close();
+  });
+  addEventListener('keydown', (event) => {
+    if (event.key.toLowerCase() !== 'k' || !(event.ctrlKey || event.metaKey)) return;
+    event.preventDefault();
+    if (dialog.open) dialog.close();
+    else open();
+  });
+</script>

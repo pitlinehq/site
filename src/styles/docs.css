@@ -1,0 +1,321 @@
+/* Starlight in Pitline's colours and type. Values match :root in site.css. Dark only. */
+:root {
+  color-scheme:dark;
+  --sl-font:system-ui;
+  --sl-font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sl-color-white:#f4f1e8;
+  --sl-color-gray-1:#e4e3dc;
+  --sl-color-gray-2:#c5c9c4;
+  --sl-color-gray-3:#aaaead;
+  --sl-color-gray-4:#7d8482;
+  --sl-color-gray-5:#303637;
+  --sl-color-gray-6:#191d1f;
+  --sl-color-black:#101315;
+  --sl-color-accent-low:#27310f;
+  --sl-color-accent:#cfff3d;
+  --sl-color-accent-high:#cfff3d;
+  --sl-color-text-invert:#101315;
+  --sl-color-bg-nav:#101315;
+  --sl-color-bg-sidebar:#101315;
+  --sl-color-bg-inline-code:#242a2b;
+  --sl-color-hairline:#303637;
+  --sl-color-hairline-shade:#303637;
+  --sl-text-h1:2.25rem;
+  --sl-text-h2:1.5rem;
+  --sl-text-h3:1.2rem;
+  --sl-text-h4:1.05rem;
+  --sl-content-gap-y:1.1rem;
+}
+
+@media(min-width:50em) {
+  :root {
+    --sl-nav-height:5rem;
+    --sl-text-h1:3rem;
+    --sl-text-h2:1.7rem;
+  }
+}
+
+h1,.sl-markdown-content :is(h2,h3,h4) {
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+
+.sl-markdown-content a {
+  text-decoration-thickness:1px;
+  text-underline-offset:.25em;
+}
+
+.sl-markdown-content a:hover {
+  color:var(--sl-color-text-accent);
+  text-decoration-thickness:2px;
+}
+
+.sl-markdown-content :is(th,td) {
+  min-width:9rem;
+  font-size:.875rem;
+  line-height:1.65;
+  padding-block:.8rem;
+}
+
+.sl-markdown-content td:first-child {
+  min-width:6.5rem;
+  font-weight:600;
+}
+
+@media(max-width:49.99em) {
+  .sl-markdown-content :is(th,td):nth-child(n+3) {
+    min-width:15rem;
+  }
+}
+
+/* A page without headings has nothing to list under "On this page". */
+:root:not(:has(mobile-starlight-toc li + li)) {
+  --sl-mobile-toc-height:0rem;
+}
+
+:is(mobile-starlight-toc,starlight-toc):not(:has(li + li)) {
+  display:none;
+}
+
+:focus-visible {
+  outline:2px solid var(--sl-color-accent);
+  outline-offset:3px;
+}
+
+.docs-header {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:1.5rem;
+  height:100%;
+}
+
+.docs-brand {
+  flex:none;
+  width:118px;
+}
+
+.docs-brand img {
+  display:block;
+  width:100%;
+  height:auto;
+}
+
+.docs-search {
+  display:flex;
+}
+
+.search-open {
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  min-width:2.75rem;
+  height:2.75rem;
+  padding-inline:.85rem;
+  border:1px solid var(--sl-color-gray-5);
+  border-radius:6px;
+  background:var(--sl-color-gray-6);
+  color:var(--sl-color-gray-2);
+  font:inherit;
+  font-size:.88rem;
+  cursor:pointer;
+}
+
+.search-open:hover {
+  border-color:var(--sl-color-gray-4);
+  color:var(--sl-color-white);
+}
+
+.search-dialog {
+  width:min(40rem,calc(100vw - 2rem));
+  max-height:min(36rem,calc(100dvh - 4rem));
+  margin:2rem auto auto;
+  padding:1rem;
+  border:1px solid var(--sl-color-gray-5);
+  border-radius:10px;
+  background:var(--sl-color-black);
+  color:var(--sl-color-gray-2);
+  overflow-y:auto;
+}
+
+.search-dialog::backdrop {
+  background:#000a;
+}
+
+.search-dialog form {
+  display:flex;
+  gap:.6rem;
+}
+
+.search-dialog :is(input,button) {
+  min-height:2.75rem;
+  border:1px solid var(--sl-color-gray-5);
+  border-radius:6px;
+  background:var(--sl-color-gray-6);
+  color:var(--sl-color-white);
+  font:inherit;
+  padding-inline:.9rem;
+}
+
+.search-dialog input {
+  flex:1;
+  min-width:0;
+}
+
+.search-dialog button {
+  font-size:.88rem;
+  cursor:pointer;
+}
+
+.search-dialog p:not(:empty) {
+  padding:1rem .25rem .25rem;
+}
+
+.search-dialog ol {
+  list-style:none;
+  padding:0;
+}
+
+.search-dialog li {
+  border-bottom:1px solid var(--sl-color-hairline);
+}
+
+.search-dialog li:last-child {
+  border:0;
+}
+
+.search-dialog li a {
+  display:block;
+  padding:.9rem .25rem;
+  color:inherit;
+  text-decoration:none;
+}
+
+.search-dialog li a:hover strong {
+  text-decoration:underline;
+  text-underline-offset:.25em;
+}
+
+.search-dialog li strong {
+  display:block;
+  color:var(--sl-color-text-accent);
+  font-weight:600;
+}
+
+.search-dialog li span {
+  font-size:.88rem;
+}
+
+.search-dialog mark {
+  background:none;
+  color:var(--sl-color-white);
+  font-weight:600;
+}
+
+@media (scripting:none) {
+  .search-open {
+    display:none;
+  }
+}
+
+.docs-nav {
+  display:none;
+}
+
+.docs-menu-links {
+  display:flex;
+  flex-wrap:wrap;
+  gap:.5rem 1.5rem;
+  padding-block:1rem;
+  border-top:1px solid var(--sl-color-hairline);
+}
+
+.docs-menu-links a {
+  color:var(--sl-color-white);
+  font-size:.95rem;
+  padding-block:.5rem;
+  text-decoration:none;
+}
+
+@media(min-width:50rem) {
+  .docs-brand {
+    width:162px;
+  }
+  .docs-search,.search-open {
+    flex:1;
+  }
+  .docs-search {
+    max-width:20rem;
+  }
+  .docs-nav {
+    display:flex;
+    align-items:center;
+    gap:30px;
+    font-size:.88rem;
+    font-weight:550;
+  }
+  .docs-nav a {
+    color:var(--sl-color-white);
+    text-decoration:none;
+  }
+  .docs-nav a:hover {
+    text-decoration:underline;
+    text-underline-offset:.25em;
+  }
+  .docs-nav .docs-button {
+    background:var(--sl-color-accent);
+    color:var(--sl-color-black);
+    border-radius:6px;
+    padding:9px 17px;
+    font-size:.85rem;
+    font-weight:650;
+    line-height:1.6;
+  }
+  .docs-nav .docs-button:hover {
+    background:#dcff72;
+    text-decoration:none;
+  }
+  .docs-menu-links {
+    display:none;
+  }
+}
+
+.docs-pagination {
+  margin-top:3.5rem;
+}
+
+.site-footer {
+  margin-top:3.5rem;
+  padding-block:2rem 1rem;
+  border-top:1px solid var(--sl-color-hairline);
+  color:var(--sl-color-gray-3);
+  font-size:.76rem;
+  line-height:1.8;
+}
+
+.site-footer nav {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 26px;
+  margin-bottom:26px;
+}
+
+.site-footer a {
+  color:var(--sl-color-text-accent);
+  text-decoration:none;
+}
+
+.site-footer nav a {
+  color:var(--sl-color-white);
+}
+
+.site-footer a:hover {
+  text-decoration:underline;
+}
+
+.footer-meta {
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:space-between;
+  gap:1rem 25px;
+}

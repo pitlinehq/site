@@ -4,7 +4,7 @@ The website draft assumes release binaries will be published. This checklist is 
 
 ## Release artifacts and public destinations
 
-- [ ] Publish the intended release, then verify the shell installer URL used on `install.html` returns the intended script and installs that release.
+- [ ] Publish the intended release, then verify the shell installer URL used on `src/pages/install.astro` returns the intended script and installs that release.
 - [ ] Verify every advertised OS/architecture archive exists, downloads successfully, and matches the published checksum. Test the advertised Linux libc variants as applicable.
 - [ ] Confirm release notes state actual platform requirements, signing/notarization status, known limitations, and upgrade instructions. Add tested OS/agent versions only after recording evidence.
 - [ ] Reconcile installer destination/PATH output with the installation instructions. Verify manual archive installation and checksum instructions against the final assets.
@@ -42,10 +42,10 @@ The website draft assumes release binaries will be published. This checklist is 
 ## Website and product proof
 
 - [ ] Check desktop and phone layouts, keyboard navigation, OS-tab arrow/Home/End controls, focus visibility and command-copy feedback, including unavailable clipboard handling.
-- [ ] Check all local links, anchors, external destinations, metadata, icons and any sitemap/robots settings on the final public origin.
+- [ ] Run `pnpm build` and `pnpm check`, then check all local links, anchors, external destinations, metadata, icons and any sitemap/robots settings on the final public origin.
 - [ ] Replace or supplement any labeled product-preview fixture with captures of the release build showing an actual task, permission request, browser response and resumed work; include a phone capture.
 - [ ] Keep fixture or illustrative images visibly labeled until replaced. Never present a staged preview as a recorded live run or test evidence.
-- [ ] Reconcile all homepage and guide claims with the release build; agent management remains primary and terminals supporting. Relay, mobile apps and push are planned.
+- [ ] Reconcile all homepage and docs (`src/content/docs/docs/`) claims with the release build; agent management remains primary and terminals supporting. Relay, mobile apps and push are planned.
 - [ ] Review business/legal details and support destination. Record the tested release tag, date, platforms and agent versions below.
 
 ## Launch refresh — December 2, 2026
@@ -53,7 +53,7 @@ The website draft assumes release binaries will be published. This checklist is 
 The holding page on `master` was made indexable on December 2 (f7501fc): robots.txt, sitemap, canonical, social tags
 and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
-- [ ] Fill `changelog.html` with the first public release and add it to `sitemap.xml`.
+- [ ] Fill `src/pages/changelog.md` with the first public release. The build adds every page to `sitemap.xml`.
 - [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
@@ -71,7 +71,7 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
 
 Completed locally before release artifacts exist:
 
-- All seven HTML pages: local links, fragment targets, referenced assets, unique IDs and one main heading validated; sitemap XML parsed.
+- All seven HTML pages of the earlier hand-written site: local links, fragment targets, referenced assets, unique IDs and one main heading validated; sitemap XML parsed.
 - Shared JavaScript syntax and git whitespace checks passed.
 - Homepage inspected at 320px, 390px, 768px and desktop widths without page overflow; installation and guide inspected at phone width. Supporting pages also checked for phone-width overflow.
 - OS-tab ArrowLeft/End navigation and selected-panel state, sample approval walkthrough state changes, FAQ keyboard disclosure, and copy success feedback exercised in the browser. Independent clipboard contents and permission-denied behavior remain final checks.

@@ -1,0 +1,16 @@
+---
+// Layout for Markdown pages in src/pages. Frontmatter: title, description, and optionally
+// image, noindex and breadcrumb (this page's name in the breadcrumb trail).
+import Base from './Base.astro';
+import { breadcrumbJsonLd } from '../data/jsonld.mjs';
+
+const { title, description, image, noindex, breadcrumb } = Astro.props.frontmatter;
+const jsonLd =
+  breadcrumb &&
+  breadcrumbJsonLd([
+    { name: 'Home', path: '/' },
+    { name: breadcrumb, path: Astro.url.pathname },
+  ]);
+---
+
+<Base {title} {description} {image} {noindex} {jsonLd}><slot /></Base>
