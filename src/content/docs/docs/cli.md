@@ -1600,8 +1600,6 @@ pitline db vacuum-into [OPTIONS] <OUTPUT>
 
 ## Several computers
 
-For an outside agent fleet that you connect with a webhook and a token. Every command here also takes `--bridge`, `--as` (the peer name), `--token-file` and `--url`, or the matching `PITLINE_BRIDGE…` variable.
-
 ### pitline node
 
 Manage paired execution nodes on this master

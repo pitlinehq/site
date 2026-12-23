@@ -73,8 +73,8 @@ The holding page on `master` was made indexable on December 2 (f7501fc): robots.
 and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
 - [ ] Fill `src/pages/changelog.md` with the first public release. The build adds every page to `sitemap.xml`.
-- [ ] Set `privacyEffectiveDate` in `src/data/notices.mjs` to the release date, and check `filePermissionLimit` and `macServiceNote` there against the release.
-- [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there to the day the page goes live. Do the same for the privacy notice in `src/data/notices.mjs`.
+- [ ] Check `filePermissionLimit` and `macServiceNote` in `src/data/notices.mjs` against the release.
+- [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there to the day the page goes live. Do the same for the privacy notice: `privacyEffectiveDate` in `src/data/notices.mjs`.
 - [ ] `src/pages/privacy.mdx` names AWS as the host and says what the access logs hold. Publish it only on AWS, and change it when the log settings change.
 - [ ] Recheck what a restart of Pitline does to chats against the release: with a real Claude and a real OpenCode chat on Linux, and all kinds on a Mac. The text is on the homepage table, `/docs/terminals/#what-survives`, `/docs/update-and-remove/`, `/guides/keep-agents-running/` and the Claude Code page. It was tested on Linux with test programs on December 23, 2026. Promise nothing about Claude background jobs on a Mac before that is checked.
 - [ ] Take the installer's last lines from the release for "You should see" on `/install/`.

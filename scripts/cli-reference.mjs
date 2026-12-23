@@ -15,7 +15,7 @@ if (!bin) {
   process.exit(1);
 }
 
-// Top-level commands by task. `see` is the page that explains them.
+// Top-level commands by task. `see` is the page that explains them, `intro` a text of the group's own.
 const groups = [
   { title: 'Agents', see: ['Teams and helpers', '/docs/teams/'], commands: ['agents', 'launch', 'agent', 'whoami', 'route'] },
   { title: 'Approvals', see: ['Approvals and questions', '/docs/approvals/'], commands: ['approvals'] },
@@ -31,7 +31,7 @@ const groups = [
   { title: 'Hooks, skill and MCP', see: ['Tools for your agents', '/docs/agent-tools/'], commands: ['integration', 'skill', 'mcp'] },
   { title: 'Service, access and settings', see: ['Configuration', '/docs/configuration/'], commands: ['install-service', 'uninstall-service', 'run', 'bind', 'token', 'doctor', 'settings', 'errors', 'db'] },
   { title: 'Several computers', commands: ['node'] },
-  { title: 'External bridges', commands: ['bridge'] },
+  { title: 'External bridges', intro: 'For an outside agent fleet that you connect with a webhook and a token. Every command here also takes `--bridge`, `--as` (the peer name), `--token-file` and `--url`, or the matching `PITLINE_BRIDGE…` variable.', commands: ['bridge'] },
 ];
 const leftOut = ['provider', 'help'];
 const banned = /herdr|tmux|voice|§|https?:\/\/github/i;
@@ -233,9 +233,10 @@ for (const name of top.commands) if (!known.includes(name)) problems.push(`in no
 for (const name of known) if (name !== 'help' && !top.commands.includes(name)) problems.push(`not in the binary: ${name}`);
 
 const version = execFileSync(bin, ['--version'], { encoding: 'utf8' }).trim().replace(/^pitline /, '');
-const body = groups.flatMap(({ title, see, commands }) => [
+const body = groups.flatMap(({ title, see, intro, commands }) => [
   `## ${title}`, '',
-  ...(see ? [`Explained in [${see[0]}](${see[1]}).`, ''] : ['For an outside agent fleet that you connect with a webhook and a token. Every command here also takes `--bridge`, `--as` (the peer name), `--token-file` and `--url`, or the matching `PITLINE_BRIDGE…` variable.', '']),
+  ...(see ? [`Explained in [${see[0]}](${see[1]}).`, ''] : []),
+  ...(intro ? [intro, ''] : []),
   ...commands.flatMap((name) => walk([name]).flatMap(render)),
 ]);
 rmdirSync(home);
