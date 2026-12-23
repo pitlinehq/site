@@ -47,7 +47,7 @@ If you installed [the skill](/docs/agent-tools/), run `pitline skill install` ag
 
 First close the terminals you opened after the update. The earlier version does not know them: they would keep running, but no list would show them any more.
 
-To go back to v0.1.0-rc.1, first run `rm ~/.local/bin/pitline`. That version installs into another folder, and otherwise the newer program starts again.
+To go back to v0.1.0-rc.1, first run `rm ~/.local/bin/pitline`. That version installs into another folder, and otherwise the newer program starts again. After step 1, open a new terminal.
 
 1. Run the installer of that version. Put its number in place of `VERSION`:
 
