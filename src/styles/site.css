@@ -1048,6 +1048,24 @@ th {
   }
 }
 
+/* /privacy/: the state of Google Analytics and the button beside it. */
+.analytics-switch {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  margin:16px 0;
+}
+
+.analytics-switch p {
+  flex:1 1 260px;
+  margin:0;
+}
+
+.analytics-switch [hidden] {
+  display:none;
+}
+
 /* The tabs show one system at a time only when scripts can switch them. */
 @media not (scripting:none) {
   .os-panel:not(.is-active),.os-panel .os-name {

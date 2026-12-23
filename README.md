@@ -48,7 +48,7 @@ Links are root-relative with a trailing slash: `/docs/terminals/`. The build sto
 - `src/data/site.mjs`: company facts, header and footer links, and the docs sidebar.
 - `src/data/notices.mjs`: statements to check at each release: the privacy date, the file permission limit, the macOS service note, and the table of what leaves the computer (used by `/privacy/` and `/security/`).
 - `src/data/jsonld.mjs`: structured data.
-- `src/components/SeoHead.astro`: the `<head>` of every page, with a marked place for an analytics tag.
+- `src/components/SeoHead.astro`: the `<head>` of every page. It loads `src/scripts/analytics.js`, which adds the Google tag (`analyticsId` in `src/data/site.mjs`) only on https://pitline.dev, and only for browsers whose time zone is clearly outside the EEA, the UK and Switzerland, that send no privacy signal, and where the visitor has not turned it off on `/privacy/`. Change these rules and `/privacy/` together.
 - `src/components/starlight/`: the Starlight parts this site replaces, including search.
 - `src/styles/site.css`: marketing pages. `src/styles/docs.css`: documentation colours and type.
 - `src/scripts/`: copy buttons and operating system tabs.

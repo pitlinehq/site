@@ -32,7 +32,7 @@ const service = 'pitline install-service';
       <p class="os-name">{name}</p>
       <h2>1. Install the program</h2>
       <p>Run this in a terminal:</p>
-      <Command label="Shell installer" code={installCommand} />
+      <Command label="Shell installer" code={installCommand} event="copy_install" />
       <p class="result"><strong>You should see</strong> <code>installing to</code> with a folder, then <code>everything's installed!</code></p>
       <p>The installer checks the download against a SHA-256 checksum. It puts the program in <code>~/.local/bin</code> and, if your shell doesn’t find it there yet, adds a line to your shell startup files. Open a new terminal, then check that your shell finds it:</p>
       <Command label="Find the program" code="command -v pitline" />

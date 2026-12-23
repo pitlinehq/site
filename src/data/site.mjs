@@ -15,6 +15,9 @@ export const site = {
   },
 };
 
+/** The Google Analytics tag of pitline.dev. An empty string turns analytics off. Rules: src/scripts/analytics.js. */
+export const analyticsId = 'G-7K1BB9DV9H';
+
 /** The shell installer, shown on the homepage and /install/. */
 export const installCommand =
   "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pitlinehq/releases/releases/latest/download/pitline-installer.sh | sh";

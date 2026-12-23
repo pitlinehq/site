@@ -39,6 +39,7 @@ document.querySelectorAll('.cmd[data-copy]').forEach((wrap) => {
     button.textContent = copied ? 'Copied' : 'Try again';
     button.classList.toggle('is-copied', copied);
     status.textContent = copied ? 'Command copied.' : 'Could not copy. Select and copy the command manually.';
+    if (copied && wrap.dataset.event) window.gtag?.('event', wrap.dataset.event);
     if (copied) reset = setTimeout(() => {
       button.textContent = 'Copy';
       button.classList.remove('is-copied');

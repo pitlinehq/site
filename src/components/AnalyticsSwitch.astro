@@ -1,0 +1,36 @@
+---
+// Says on /privacy/ whether Google Analytics runs in this browser, and turns it off and on.
+---
+
+<div class="analytics-switch">
+  <button type="button" class="button button-quiet" hidden>Turn off Google Analytics</button>
+  <p role="status"><noscript>Google Analytics needs JavaScript, so it doesn’t run in this browser.</noscript></p>
+</div>
+
+<script>
+  import { analyticsState, setAnalytics } from '../scripts/analytics.js';
+
+  const messages = {
+    on: 'Google Analytics is on in this browser.',
+    off: 'Google Analytics is off, because you turned it off in this browser.',
+    zone: 'Google Analytics isn’t running here, because of your device’s time zone.',
+    signal: 'Google Analytics isn’t running here, because your browser sends a privacy signal.',
+    address: 'Google Analytics isn’t running here, because this isn’t pitline.dev.',
+    storage: 'Google Analytics isn’t running here, because your browser doesn’t let this site store your choice.',
+    unset: 'Google Analytics isn’t running on this website.',
+  };
+  const button = document.querySelector<HTMLButtonElement>('.analytics-switch button')!;
+  const status = document.querySelector('.analytics-switch [role="status"]')!;
+
+  function show() {
+    const state = analyticsState();
+    button.hidden = state !== 'on' && state !== 'off';
+    button.textContent = `Turn ${state === 'off' ? 'on' : 'off'} Google Analytics`;
+    status.textContent = messages[state];
+  }
+  button.addEventListener('click', () => {
+    setAnalytics(analyticsState() === 'off');
+    show();
+  });
+  show();
+</script>

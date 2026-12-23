@@ -46,4 +46,5 @@ const url = new URL(is404 ? '/404.html' : Astro.url.pathname, site.url).href;
 <meta name="twitter:image" content={new URL(image.src, site.url).href}>
 {markdown && <link rel="alternate" type="text/markdown" href={markdown}>}
 {jsonLd && <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
-{/* Analytics: a tag for every page goes here. Nothing is loaded today. Update /privacy/ before adding one. */}
+{/* Google Analytics, where its rules allow it. Update /privacy/ before changing them. */}
+<script src="../scripts/analytics.js"></script>
