@@ -1,0 +1,63 @@
+---
+layout: ../../layouts/Page.astro
+title: "Run Antigravity CLI from your browser or phone · Pitline"
+description: "Run Antigravity on your Mac or Linux machine and send it messages, follow its plan and decide on each request from a browser or phone."
+breadcrumb: Antigravity
+image: { src: /assets/share-antigravity.png, alt: "Run Antigravity CLI from your browser or phone. A sample list of agents in Pitline." }
+---
+
+# Run Antigravity CLI from your browser or phone
+
+<p class="lede">Pitline starts Antigravity on your own machine and puts it in the same list as your other agents. You write to it, follow its plan and decide on each request in the browser.</p>
+
+<div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
+
+## What works in an Antigravity session
+
+<table class="stack">
+<thead><tr><th scope="col">You want to</th><th scope="col">Started in Pitline</th><th scope="col">Started elsewhere on this machine</th></tr></thead>
+<tbody>
+<tr><th scope="row">Read the conversation, tools and usage</th><td data-label="Started in Pitline"><span>Yes</span></td><td data-label="Started elsewhere"><span>Yes</span></td></tr>
+<tr><th scope="row">Send messages, steer, interrupt</th><td data-label="Started in Pitline"><span>Yes</span></td><td data-label="Started elsewhere"><span>After <strong>Continue in chat</strong></span></td></tr>
+<tr><th scope="row">Allow a request once, or deny it</th><td data-label="Started in Pitline"><span>Yes</span></td><td data-label="Started elsewhere"><span>After <strong>Continue in chat</strong></span></td></tr>
+<tr><th scope="row">Follow the plan</th><td data-label="Started in Pitline"><span>Yes, to read</span></td><td data-label="Started elsewhere"><span>After <strong>Continue in chat</strong></span></td></tr>
+<tr><th scope="row">Change model and effort</th><td data-label="Started in Pitline"><span>Yes</span></td><td data-label="Started elsewhere"><span>After <strong>Continue in chat</strong></span></td></tr>
+</tbody>
+</table>
+
+**Continue in chat** takes the conversation over from the Antigravity terminal that has it open. That terminal closes, and a reply in progress is cut off.
+
+## Start Antigravity in Pitline
+
+1. [Install the Antigravity CLI](https://antigravity.google/docs/install/?tab=cli) and sign in. Its command is `agy`.
+2. [Install Pitline](/install/) on the same machine and open it.
+3. Choose **＋ Agent**, then `Antigravity · ACP` under **Agent**.
+4. Pick a **Launch folder** and choose **Start Antigravity**. The session opens in Chat. It has no terminal until you choose `TUI`, and Chat pauses while the terminal is in use.
+
+## Limits
+
+- Every request needs its own answer. There is no “always allow” in Pitline for Antigravity.
+- You can’t answer Antigravity’s questions, attach images or fork the conversation from Chat.
+
+## Questions
+
+<div class="faq-list">
+<details>
+<summary>Why isn’t Antigravity in the agent list?</summary>
+
+The list shows only agents Pitline finds on its machine. Check that `agy` runs in a terminal there, then see [troubleshooting](/docs/troubleshooting/).
+
+</details>
+<details>
+<summary>Does Pitline show my Antigravity limits?</summary>
+
+Yes. The [Usage screen](/docs/usage/) shows them with the tokens your sessions used. To do that, Pitline runs `agy` from time to time, and `agy` may contact Google.
+
+</details>
+</div>
+
+<p class="next">
+
+Next: [answer requests from the Inbox](/docs/approvals/) or [open Pitline on your phone](/docs/phone-access/).
+
+</p>

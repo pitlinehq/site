@@ -1,0 +1,72 @@
+---
+layout: ../../layouts/Page.astro
+title: "A browser and phone view for Codex CLI · Pitline"
+description: "Read Codex diffs and plans in a browser, approve its commands, answer its questions and steer it mid-turn, on your own Mac or Linux machine."
+breadcrumb: Codex
+image: { src: /assets/share-codex.png, alt: "A browser and phone view for Codex CLI. A sample diff in Pitline." }
+---
+
+import Shot from '../../components/Shot.astro';
+import diff from '../../assets/shots/diff-desktop.webp';
+
+# A browser and phone view for Codex CLI
+
+<p class="lede">Start Codex in Pitline and you get its conversation, diffs and plans in a browser, with approvals you can answer from any device on your private network. The Codex terminal stays available and shows the same thread.</p>
+
+<div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
+
+<Shot src={diff} width="min(1200px, 100vw)" zoom="bottom" eager alt="A sample Codex session in Pitline: the diff of a Stripe SDK upgrade, followed by Codex’s summary of what changed." />
+
+## What you can do when Pitline starts Codex
+
+- Read each file change as a diff, inside the conversation that led to it.
+- Approve or deny commands, and answer Codex’s questions.
+- Send a correction while Codex works. It joins the current turn, so you don’t have to stop and start again.
+- Follow its plan, attach images, and change the model or effort.
+- Fork the thread to try a second approach.
+- Move between Chat (`Stream` in the switch) and `TUI` at any time. Both work on one thread.
+
+## What you can do with a Codex you started yourself
+
+| The Codex session is | In Pitline you can |
+| --- | --- |
+| Open in your own terminal | Read its history, tools, plans and diffs. You can’t send messages or approve. |
+| Saved and idle | Read it, and continue it by sending a message. |
+| Running in a Pitline terminal | Read it, and type into that terminal from Chat. |
+
+Pitline’s hooks for Codex only observe. They never answer an approval, so for approvals start the session in Pitline.
+
+## Start Codex in Pitline
+
+1. [Install Codex CLI](https://learn.chatgpt.com/docs/codex/cli), sign in, and [install Pitline](/install/).
+2. In Pitline, choose **＋ Agent**, then `Codex · JSON stream` under **Agent**. Plain `Codex` opens only a terminal.
+3. Pick the project under **Launch folder**, and leave **Open with** on **JSON stream**.
+4. Choose **Start Codex** and send your first task. File changes appear in Chat as Codex makes them.
+
+## Limits
+
+- Cost shows “—” for Codex until you [set a price](/docs/usage/). Tokens and your remaining limits show without that.
+- A Codex terminal that runs outside Pitline can’t be steered from Pitline while it is in use.
+
+## Questions
+
+<div class="faq-list">
+<details>
+<summary>How is this different from Codex in the ChatGPT phone app?</summary>
+
+[OpenAI’s remote connections](https://learn.chatgpt.com/docs/remote-connections) are ready-made for a phone: you scan a code, and the app notifies you when a task needs you. They need the ChatGPT desktop app on macOS or Windows, and can’t be set up from Codex CLI (checked December 23, 2026). Pitline works with the CLI on Linux and macOS and lists other companies’ agents beside Codex. It needs a private network, and has no phone notifications.
+
+</details>
+<details>
+<summary>Can Claude Code or another agent give work to Codex?</summary>
+
+Yes. An agent in Pitline can start Codex as a helper, wait for it and read its result. See [teams](/docs/teams/).
+
+</details>
+</div>
+
+<p class="next">
+
+Next: [what you see in Usage](/docs/usage/) or [open Pitline on your phone](/docs/phone-access/).
+
+</p>
