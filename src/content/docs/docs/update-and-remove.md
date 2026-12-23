@@ -69,7 +69,7 @@ If the newer version changed the database, the earlier one does not start. Its l
 2. Put the name of the copy in place of `COPY`. The newer database moves to the folder `newer`:
 
    ```sh frame="none"
-   cd ~/.local/share/pitline && ls backups/COPY && mkdir newer && mv pitline.db* newer/ && cp backups/COPY pitline.db
+   cd ~/.local/share/pitline && ls backups/COPY && mkdir -m 700 newer && mv pitline.db* newer/ && cp backups/COPY pitline.db
    ```
 
 3. Start Pitline again:

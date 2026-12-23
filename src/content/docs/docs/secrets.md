@@ -61,7 +61,7 @@ The same is in **Settings** under **Agent Secrets**.
 
 ## Limits
 
-- Values are encrypted on disk. The key to them is a file on the same disk that only your user can read.
+- Values are encrypted on disk. The key to them is a file on the same disk. Other users of the computer can't read it, an administrator can.
 - An agent that may run commands can also use a secret it has access to. The form decides who gets it, not what it is used for.
 - Hiding the value works on the output of the command. If a program writes the value to a file, it is in that file.
 - Secrets are switched off while Pitline is open to a network without login.
