@@ -40,21 +40,22 @@ The copy contains your conversations and is not encrypted. Keep it in a private 
 
 ## Remove Pitline
 
-1. Remove the skill and the MCP server, if you installed them:
+Follow this order. The hooks run the `pitline` program, so they fail once it is deleted.
+
+1. Remove the hooks, and the extensions, plugins and status lines that Pitline added to your agents:
+
+   ```sh frame="none"
+   pitline integration uninstall all
+   ```
+
+   Your own hooks and settings stay. If you installed hooks with `--project`, run the command with `--project` in that folder too.
+
+2. Remove the skill and the MCP server, if you installed them:
 
    ```sh frame="none"
    pitline skill uninstall
    pitline mcp uninstall
    ```
-
-2. Remove the hooks by hand, if you installed them. Delete the entries whose command contains `pitline hook`, or the whole file where it belongs to Pitline:
-
-   - **Claude Code**: entries in `~/.claude/settings.json`
-   - **Codex**: entries in `~/.codex/hooks.json`
-   - **Antigravity**: entries in `~/.gemini/config/hooks.json`
-   - **Grok**: the file `~/.grok/hooks/pitline.json`
-   - **Pi**: the file `~/.pi/agent/extensions/pitline-pi-hooks.ts`
-   - **OpenCode**: the file `~/.config/opencode/plugins/pitline.ts`
 
 3. Stop and remove the services. This ends every terminal, agent and job that runs in Pitline:
 
@@ -73,6 +74,12 @@ This cannot be undone. Your agents' own history is not touched, because they kee
 - **Linux:** settings in `~/.config/pitline`, history in `~/.local/share/pitline`
 - **macOS:** both in `~/Library/Application Support/pitline`
 
-The installer also leaves a small file, `~/.config/pitline/pitline-receipt.json`, on both systems.
+The installer also leaves these on both systems:
+
+- `env`, `env.fish` and `pitline-receipt.json` in `~/.config/pitline`
+- `~/.config/fish/conf.d/pitline.env.fish`
+- a line in shell startup files such as `~/.profile`, `~/.bashrc` or `~/.zshrc` that loads `~/.config/pitline/env`. It does nothing once that file is gone.
+
+On Linux, linger stays on if it was turned on for Pitline. It lets your services run while you are logged out. If no other service of yours needs it, turn it off with `loginctl disable-linger`.
 
 If something made you remove Pitline, [we would like to know](/contact/).

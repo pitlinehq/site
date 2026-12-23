@@ -48,11 +48,11 @@ Pitline keeps up to 50 MB of output per terminal on disk.
 | --- | --- |
 | You close the browser or change device | Keep running |
 | Pitline restarts, is updated or crashes | Terminals, with the agents in them, and jobs keep running. A Claude or OpenCode chat in the middle of an answer is cut off; send a message to continue. |
-| The keeper restarts | Jobs are interrupted. Terminals and agents end at the next restart of Pitline. |
+| The keeper restarts | End. With the service on Linux, this happens at once. |
 | The computer reboots or shuts down | End |
 | The computer sleeps | Do not run until it wakes |
 
-The **keeper** is a small second process that holds your terminals and jobs, so that Pitline itself can restart. `pitline install-service` sets up both. If you start Pitline with `pitline run` and no keeper, terminals end when it stops. `pitline doctor` tells you whether the keeper runs.
+The **keeper** is a small second process that holds your terminals and jobs, so that Pitline itself can restart. `pitline install-service` sets up both. An update leaves the keeper running, so you don't need to restart it. If you start Pitline with `pitline run` and no keeper, terminals end when it stops. `pitline doctor` tells you whether the keeper runs.
 
 A chat that was cut off keeps its conversation but does not go on by itself. A message you sent during that answer may need to be sent again. A request it was waiting on is lost, so answer open requests before you restart Pitline. Codex, Grok and Antigravity chats keep running, and so do Claude background jobs. We tested what happens to chats and Claude background jobs on Linux, with test programs in place of the real agents, and not yet on a Mac.
 

@@ -324,6 +324,7 @@ pitline agent switch [OPTIONS] <AGENT> <PRESET>
 - `<AGENT>`: Source agent session id, agent id, or unique prefix
 - `<PRESET>`: Target preset or integration id (e.g. agy, codex, claude, grok, opencode, pi)
 - `--option <KEY=VALUE>`: Target launch option (`key=value`); repeatable
+- `-C, --cwd <DIR>`: Folder the new session starts in (must be inside a configured launch root; default: the source session's folder). Files are not moved
 - `--foreground`: Launch the target in a foreground terminal pane
 - `--chat`: Launch the target in pane-less chat / background mode
 - `--name <TITLE>`: Title/name for the new agent session
@@ -1306,15 +1307,15 @@ pitline integration status [OPTIONS] [INTEGRATION]
 
 ### pitline integration uninstall
 
-Remove a Pitline-managed plugin/extension file or unwrap Claude's statusLine without touching foreign files
+Remove everything `install` wrote for an agent: hooks, extension or plugin, and status line. The rest of the agent's configuration stays
 
 ```sh frame="none"
 pitline integration uninstall [OPTIONS] <INTEGRATION>
 ```
 
-- `<INTEGRATION>`: Integration id (claude or opencode)
+- `<INTEGRATION>`: Integration id (claude, codex, pi, grok, agy, or opencode), or all
 - `--project`: Uninstall from project-local configuration
-- `--status-line`: claude only: explicitly target Pitline's statusLine entry (restores any wrapped custom command verbatim)
+- `--status-line`: claude and agy only: remove just Pitline's statusLine entry and keep the hooks (for claude, restores any wrapped custom command verbatim)
 
 ### pitline skill
 
@@ -1598,6 +1599,8 @@ pitline db vacuum-into [OPTIONS] <OUTPUT>
 - `--incremental`: Configure the compacted copy with `auto_vacuum = INCREMENTAL`
 
 ## Several computers
+
+For an outside agent fleet that you connect with a webhook and a token. Every command here also takes `--bridge`, `--as` (the peer name), `--token-file` and `--url`, or the matching `PITLINE_BRIDGE…` variable.
 
 ### pitline node
 
