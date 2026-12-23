@@ -1,0 +1,72 @@
+# Uploads the built site to S3 and clears the CloudFront cache. Started by hand only.
+# The "production" environment waits for an approval before anything runs.
+# To roll back, run it again with the last good commit as "ref".
+name: Deploy to AWS
+
+on:
+  workflow_dispatch:
+    inputs:
+      target:
+        description: Where to deploy
+        type: choice
+        options: [preview, production]
+        default: preview
+      ref:
+        description: Commit, tag or branch to deploy (default is the branch chosen above)
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: aws-${{ inputs.target }}
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: ${{ inputs.target }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ inputs.ref || github.ref }}
+          fetch-depth: 0 # page dates come from git history
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: pnpm check
+      - uses: aws-actions/configure-aws-credentials@789683517d297d8e6dae7a179e3ab5483a61a739 # v6.3.3
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: us-east-2
+      - name: Upload
+        env:
+          BUCKET: ${{ vars.SITE_BUCKET }}
+        run: |
+          set -euo pipefail
+          short="public, max-age=300, must-revalidate"
+          # Files with a hash in their name first, so no page ever points at a missing one.
+          aws s3 cp dist/_astro "s3://$BUCKET/_astro" --recursive --only-show-errors \
+            --cache-control "public, max-age=31536000, immutable"
+          aws s3 sync dist "s3://$BUCKET" --only-show-errors --cache-control "$short" \
+            --exclude "_astro/*" --exclude "*.md" --exclude "*.txt"
+          aws s3 cp dist "s3://$BUCKET" --recursive --only-show-errors --cache-control "$short" \
+            --exclude "*" --include "*.md" --content-type "text/markdown; charset=utf-8"
+          aws s3 cp dist "s3://$BUCKET" --recursive --only-show-errors --cache-control "$short" \
+            --exclude "*" --include "*.txt" --content-type "text/plain; charset=utf-8"
+          # Removed pages go last. Old hashed files stay for readers with an open page.
+          aws s3 sync dist "s3://$BUCKET" --only-show-errors --delete --size-only --exclude "_astro/*"
+      - name: Clear the cache
+        env:
+          DISTRIBUTION: ${{ vars.DISTRIBUTION_ID }}
+        run: |
+          set -euo pipefail
+          id=$(aws cloudfront create-invalidation --distribution-id "$DISTRIBUTION" --paths "/*" --query Invalidation.Id --output text)
+          aws cloudfront wait invalidation-completed --distribution-id "$DISTRIBUTION" --id "$id"
