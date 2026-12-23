@@ -1,6 +1,6 @@
 ---
 import SeoHead from '../SeoHead.astro';
-import { docsJsonLd } from '../../data/jsonld.mjs';
+import { articleJsonLd } from '../../data/jsonld.mjs';
 
 const { title, seoTitle, description, image } = Astro.locals.starlightRoute.entry.data;
 const path = Astro.url.pathname;
@@ -17,5 +17,5 @@ if (path !== '/docs/') trail.push({ name: title, path });
   {image}
   type="article"
   markdown={`${path}index.md`}
-  jsonLd={docsJsonLd({ title, description, path, trail })}
+  jsonLd={articleJsonLd({ title, description, path, trail })}
 />

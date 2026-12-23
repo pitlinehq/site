@@ -1,0 +1,28 @@
+---
+import Base from '../../layouts/Base.astro';
+import { breadcrumbJsonLd } from '../../data/jsonld.mjs';
+import { sections } from '../../data/site.mjs';
+
+const { path, items } = sections.find((section) => section.path === '/guides/');
+const pages = import.meta.glob('./*.md', { eager: true });
+const guides = items.map((id) => ({ ...pages[`./${id}.md`].frontmatter, href: `${path}${id}/` }));
+const jsonLd = breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path }]);
+---
+
+<Base
+  title="Guides to working with several coding agents · Pitline"
+  description="How to run several coding agents side by side, let them work together, keep them running and answer them from your phone, with and without Pitline."
+  {jsonLd}
+>
+  <h1>Working with several coding agents</h1>
+  <p class="lede">Step-by-step guides, with the commands and what they print. Most of them also show a way without Pitline.</p>
+  <ul class="article-list">
+    {guides.map(({ title, description, href }) => (
+      <li>
+        <h2><a href={href}>{title}</a></h2>
+        <p>{description}</p>
+      </li>
+    ))}
+  </ul>
+  <p>Choosing a tool? See <a href="/compare/">how Pitline compares</a>. For every feature, see the <a href="/docs/">documentation</a>.</p>
+</Base>

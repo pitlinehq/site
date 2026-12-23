@@ -28,15 +28,35 @@ export const agents = [
   { label: 'OpenCode', href: '/agents/opencode/' },
 ];
 
+/** Articles with a "checked" date, in src/pages/<path>/. The order is the order on the index page and in llms.txt. */
+export const sections = [
+  {
+    label: 'Guides',
+    path: '/guides/',
+    items: [
+      'run-several-coding-agents',
+      'claude-code-and-codex-together',
+      'agents-that-start-agents',
+      'keep-agents-running',
+      'approve-claude-code-from-your-phone',
+      'agents-over-tailscale',
+    ],
+  },
+  { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app'] },
+];
+
 export const headerLinks = [
   { label: 'Agents', href: '/#agents' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Guides', href: '/guides/' },
   { label: 'Security', href: '/security/' },
 ];
 
 export const footerLinks = [
   { label: 'Install', href: '/install/' },
   { label: 'Docs', href: '/docs/' },
+  { label: 'Guides', href: '/guides/' },
+  { label: 'Compare', href: '/compare/' },
   { label: 'Security', href: '/security/' },
   { label: 'Releases', href: site.releases },
   { label: 'Contact', href: '/contact/' },

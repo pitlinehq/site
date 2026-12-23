@@ -1,4 +1,22 @@
+# Everyone may read this site, including search engines and AI assistants.
+# A plain list of the pages for language models: https://pitline.dev/llms.txt
 User-agent: *
+Allow: /
+
+# Named so that the answer is explicit: search, answers and training are all welcome.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+User-agent: PerplexityBot
+User-agent: Perplexity-User
 Allow: /
 
 Sitemap: https://pitline.dev/sitemap.xml

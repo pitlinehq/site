@@ -2,7 +2,7 @@
 :root {
   color-scheme:dark;
   --sl-font:system-ui;
-  --sl-font-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --sl-font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
   --sl-color-white:#f4f1e8;
   --sl-color-gray-1:#e4e3dc;
   --sl-color-gray-2:#c5c9c4;

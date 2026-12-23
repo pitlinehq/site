@@ -11,13 +11,16 @@
   --line:#303637;
   --amber:#e5b04b;
   --radius:10px;
-  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"DejaVu Sans Mono",monospace;
 }
 
-* {
-  box-sizing:border-box;
-  margin:0;
-  padding:0;
+/* In a layer, so that it never overrides the code blocks' own layered styles. */
+@layer reset {
+  * {
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+  }
 }
 
 html {
@@ -92,7 +95,7 @@ h3 {
   letter-spacing:-.01em;
 }
 
-code {
+code:not(.expressive-code code) {
   font-family:var(--mono);
   font-size:.92em;
   color:var(--warm-white);
@@ -598,6 +601,60 @@ th {
   min-width:9rem;
 }
 
+/* Guides and comparisons */
+.article .crumb {
+  margin-bottom:.5rem;
+}
+
+.article .checked {
+  color:var(--muted);
+  margin-bottom:1.6rem;
+}
+
+.article h1 {
+  margin-bottom:.6rem;
+}
+
+/* A wide table scrolls inside its own box, so the page never does. */
+.article table {
+  display:block;
+  width:fit-content;
+  max-width:min(100%,72rem);
+  overflow-x:auto;
+  /* A shade at the right edge while there is more to scroll to. */
+  background:
+    linear-gradient(to left,var(--graphite) 40%,transparent) right/48px 100% no-repeat local,
+    linear-gradient(to left,#3d474c,transparent) right/20px 100% no-repeat scroll;
+}
+
+.article th,.article td {
+  min-width:7.5rem;
+}
+
+.article .expressive-code {
+  margin-block:1rem 1.3rem;
+}
+
+.prose .article-list {
+  list-style:none;
+  padding:0;
+  margin-block:2rem;
+}
+
+.article-list li {
+  padding:1.1rem 0;
+  border-top:1px solid var(--line);
+}
+
+.article-list h2 {
+  font-size:1.25rem;
+  margin:0 0 .35rem;
+}
+
+.article-list p {
+  margin:0;
+}
+
 .eyebrow {
   color:var(--signal);
   font-weight:600;
@@ -803,7 +860,7 @@ th {
   .site-footer nav {
     margin-bottom:0;
   }
-  .site-header nav>a[href='/#agents'] {
+  .site-header nav>:is(a[href='/#agents'],a[href='/guides/']) {
     display:none;
   }
   .button-small {

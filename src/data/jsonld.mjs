@@ -47,12 +47,13 @@ const breadcrumbs = (trail) => ({
 
 export const breadcrumbJsonLd = (trail) => graph(breadcrumbs(trail));
 
-export const docsJsonLd = ({ title, description, path, trail }) =>
+export const articleJsonLd = ({ title, description, path, trail, modified }) =>
   graph(organization, breadcrumbs(trail), {
     '@type': 'TechArticle',
     headline: title,
     description,
     url: abs(path),
+    ...(modified && { dateModified: modified }),
     author: { '@id': organizationId },
     publisher: { '@id': organizationId },
   });

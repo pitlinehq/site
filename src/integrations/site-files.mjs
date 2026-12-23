@@ -1,10 +1,10 @@
 // Runs after the pages are built: checks every title and description, then writes
-// sitemap.xml, llms.txt and a Markdown copy of each documentation page.
+// sitemap.xml, llms.txt and a Markdown copy of each documentation page and article.
 import { execFileSync } from 'node:child_process';
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { docsGroups, site } from '../data/site.mjs';
+import { docsGroups, sections, site } from '../data/site.mjs';
 
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 165;
@@ -81,6 +81,8 @@ export default function siteFiles() {
         const listed = pages.filter((page) => !page.noindex);
         const abs = (path) => site.url + path;
         const isDoc = ({ path }) => path.startsWith('/docs/');
+        const isArticle = ({ path }) => sections.some((section) => path.startsWith(section.path));
+        const hasCopy = (page) => (isDoc(page) || isArticle(page)) && sourceFile(root, page.path).endsWith('.md');
 
         // sitemap.xml
         const committed = lastCommit(root);
@@ -97,7 +99,7 @@ export default function siteFiles() {
         );
 
         // Markdown copies
-        for (const { path, description } of listed.filter(isDoc)) {
+        for (const { path, description } of listed.filter(hasCopy)) {
           const source = readFileSync(join(root, sourceFile(root, path)), 'utf8');
           const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
           const heading = frontmatter.match(/^title: *(["']?)(.*)\1$/m)[2];
@@ -117,16 +119,19 @@ export default function siteFiles() {
         };
         const group = (label, items) =>
           `## ${label}\n\n${items
-            .map((page) => `- [${page.title}](${abs(page.path)}${isDoc(page) ? 'index.md' : ''}): ${page.description}`)
+            .map((page) => `- [${page.title}](${abs(page.path)}${hasCopy(page) ? 'index.md' : ''}): ${page.description}`)
             .join('\n')}\n`;
         const home = take('/');
         const install = take('/install/');
         const docs = docsGroups.map(({ label, items }) =>
           group(`Docs: ${label}`, items.map((id) => take(id === 'index' ? '/docs/' : `/docs/${id}/`))),
         );
+        const articles = sections.map(({ label, path, items }) =>
+          group(label, [path, ...items.map((id) => `${path}${id}/`)].map(take)),
+        );
         const rest = [...left.values()];
-        const missing = rest.filter(isDoc).map((page) => page.path);
-        if (missing.length) throw new Error(`Add to docsGroups in src/data/site.mjs: ${missing.join(', ')}`);
+        const missing = rest.filter((page) => isDoc(page) || isArticle(page)).map((page) => page.path);
+        if (missing.length) throw new Error(`Add to docsGroups or sections in src/data/site.mjs: ${missing.join(', ')}`);
         const isAgent = ({ path }) => path.startsWith('/agents/');
         writeFileSync(
           join(dist, 'llms.txt'),
@@ -135,6 +140,7 @@ export default function siteFiles() {
             group('Product', [home, install]),
             group('Agents', rest.filter(isAgent)),
             ...docs,
+            ...articles,
             group('More', rest.filter((page) => !isAgent(page))),
           ].join('\n'),
         );
