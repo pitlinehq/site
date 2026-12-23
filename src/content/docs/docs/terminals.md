@@ -54,7 +54,7 @@ Pitline keeps up to 50 MB of output per terminal on disk.
 
 The **keeper** is a small second process that holds your terminals and jobs, so that Pitline itself can restart. `pitline install-service` sets up both. If you start Pitline with `pitline run` and no keeper, terminals end when it stops. `pitline doctor` tells you whether the keeper runs.
 
-A chat that was cut off keeps its conversation but does not go on by itself. A request it was waiting on is lost, so answer open requests before you restart Pitline. Codex, Grok and Antigravity chats keep running, and so do Claude background jobs. We tested what happens to chats and Claude background jobs on Linux, with test programs in place of the real agents, and not yet on a Mac.
+A chat that was cut off keeps its conversation but does not go on by itself. A message you sent during that answer may need to be sent again. A request it was waiting on is lost, so answer open requests before you restart Pitline. Codex, Grok and Antigravity chats keep running, and so do Claude background jobs. We tested what happens to chats and Claude background jobs on Linux, with test programs in place of the real agents, and not yet on a Mac.
 
 After a reboot the terminals are gone, but the history stays and you can continue a conversation where the agent supports it. [Schedules](/docs/schedules/) start again by themselves.
 
