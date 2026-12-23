@@ -6,6 +6,13 @@ The website draft assumes release binaries will be published. This checklist is 
 
 - [ ] Set the repository's Pages source to "GitHub Actions". The root `index.html` is gone, so the old "deploy from branch" setting breaks the live homepage. Then start "Deploy to GitHub Pages" by hand. Not needed once pitline.dev is served from AWS.
 
+## Order on release day
+
+1. Publish the release, without announcing it. The install command on the site returns 404 until then.
+2. Test the install command and the checks below against that release.
+3. Put the new site live and check `/`, `/install/` and `/docs/`. The program links to https://pitline.dev/docs/.
+4. Announce.
+
 ## Release artifacts and public destinations
 
 - [ ] Publish the intended release, then verify the shell installer URL used on `src/pages/install.astro` returns the intended script and installs that release.
