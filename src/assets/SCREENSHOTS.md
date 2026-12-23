@@ -1,6 +1,6 @@
 # Product screenshot provenance
 
-## Current set: `assets/shots/`
+## Current set: `src/assets/shots/`
 
 Captured December 23, 2026 from Pitline 0.1.0-rc.2, a local release build made that day with the source at commit `80629f64`.
 
