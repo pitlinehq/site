@@ -1,6 +1,6 @@
 ---
 title: Update or remove Pitline
-description: "Update Pitline without ending your sessions, make a copy of its history, or remove the services, hooks, program, settings and history completely."
+description: "Update Pitline and see what keeps running, make a copy of its history, or remove the services, hooks, program, settings and history completely."
 sidebar:
   label: Update and remove
 ---
