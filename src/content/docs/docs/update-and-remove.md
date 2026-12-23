@@ -62,7 +62,7 @@ The copy contains your conversations and is not encrypted. Keep it in a private 
    pitline uninstall-service
    ```
 
-4. Delete the program. The installer puts it at `~/.cargo/bin/pitline`, unless you chose another folder. `command -v pitline` shows where it is.
+4. Delete the program. `command -v pitline` shows where it is.
 
 Your settings and history are still there, so you can install Pitline again and go on.
 
