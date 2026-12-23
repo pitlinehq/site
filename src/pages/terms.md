@@ -6,7 +6,7 @@ description: "Website terms for Pitline Inc."
 
 # Terms
 
-Effective date: September 25, 2026. These terms cover the public website at pitline.dev, operated by Pitline Inc., a Delaware C-corporation.
+Effective date: September 25, 2026. These terms cover the public website at pitline.dev, operated by Pitline Inc., a Delaware corporation.
 
 ## The site
 

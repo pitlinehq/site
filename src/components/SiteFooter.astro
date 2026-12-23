@@ -10,7 +10,7 @@ import { agents, footerLinks, site } from '../data/site.mjs';
     {agents.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
   </nav>
   <div class="footer-meta">
-    <div>{site.company}, {site.companyKind}<br>{site.address}</div>
+    <div>{site.company}, {site.companyKind}</div>
     <div><a href={`mailto:${site.email}`}>{site.email}</a><br>© 2026 {site.company}</div>
   </div>
 </footer>

@@ -1,12 +1,12 @@
 ---
 layout: ../layouts/Page.astro
 title: "Contact — Pitline Inc."
-description: "Contact Pitline Inc., a Delaware C-corporation. Email max@pitline.dev."
+description: "Contact Pitline Inc., a Delaware corporation. Email max@pitline.dev."
 ---
 
 # Contact
 
-Pitline Inc. is a Delaware C-corporation. We build Pitline: software that lets you watch, control, and approve AI coding agents from a browser.
+Pitline Inc. is a Delaware corporation. We build Pitline: software that lets you watch, control, and approve AI coding agents from a browser.
 
 ## Questions or a problem?
 

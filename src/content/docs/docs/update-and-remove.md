@@ -5,12 +5,12 @@ sidebar:
   label: Update and remove
 ---
 
-Pitline does not update itself and does not tell you about new versions. Look at the [release page](https://github.com/pitlinehq/releases/releases) from time to time. Terminals and jobs keep running during an update if you use the service.
+Pitline does not update itself and does not tell you about new versions. Look at the [release page](https://github.com/pitlinehq/releases/releases) from time to time. If you use the service, terminals and jobs keep running during an update. An agent in Chat may be interrupted, but its conversation is kept.
 
 ## Update
 
 1. Read the notes of the new version on the [release page](https://github.com/pitlinehq/releases/releases).
-2. Check that no agent waits for you:
+2. Let agents that are working in Chat finish, and check that none waits for you:
 
    ```sh frame="none"
    pitline approvals
@@ -24,7 +24,7 @@ Pitline does not update itself and does not tell you about new versions. Look at
    pitline doctor
    ```
 
-The restart leaves the [keeper](/docs/terminals/#what-survives) alone, and with it your terminals and jobs. Reload the page in your browser.
+The restart leaves the [keeper](/docs/terminals/#what-survives) alone, and with it your terminals and jobs. Reload the page in your browser. If an agent in Chat was interrupted, send it a message to continue.
 
 If you installed [the skill](/docs/agent-tools/), run `pitline skill install` again so your agents learn new commands.
 

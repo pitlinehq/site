@@ -76,6 +76,8 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
 - [ ] Set `privacyEffectiveDate` in `src/data/notices.mjs` to the release date, and check `filePermissionLimit` and `macServiceNote` there against the release.
 - [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there.
 - [ ] When pitline.dev is served from AWS, replace GitHub Pages as the host in `src/pages/privacy.mdx`.
+- [ ] State for each agent whether its chat survives a restart of Pitline, once measured: homepage table, `/docs/terminals/#what-survives`, `/docs/update-and-remove/`, `/guides/keep-agents-running/` and the Claude Code page. Until then they say that an agent in Chat may be interrupted.
+- [ ] Take the installer's last lines from the release for "You should see" on `/install/`.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
   - Teams holds launch trees and marked team leads.
