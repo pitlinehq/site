@@ -43,6 +43,7 @@ const service = 'pitline install-service';
         <ul>
           <li><code>failed to download</code>: the archive couldn’t be fetched. The line above it says why. Run the command again.</li>
           <li><code>checksum mismatch</code>: the archive isn’t the published one, and nothing was installed. Run the command again, and <a href="/contact/">tell us</a> if it happens twice.</li>
+          <li><code>cannot check the download</code>: your system has no program to compare the checksum. The installer changed nothing.</li>
           <li>Only <code>curl: (22)</code> with <code>404</code>: the installer itself wasn’t found.</li>
         </ul>
       </details>

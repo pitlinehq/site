@@ -80,7 +80,7 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
 - [ ] Texts taken from code or from tests of other builds on December 23, 2026: check them with the release.
   - `/docs/update-and-remove/`: going back to an earlier version, with the service and an open terminal, then remove "We have tried this on Linux without the service". Updating the service on a Mac, then remove "We have not tested updating the service on a Mac yet".
   - `/install/`, macOS: what macOS asks, `install-service` over SSH, a copy blocked by macOS. `/docs/phone-access/`: the Mac firewall. `/docs/terminals/`: logging out of a Mac.
-  - `/install/` and `/security/`: the installer skips the checksum if there is no `sha256sum` program. Check every supported macOS version.
+  - `/install/` and `/security/`: the released installer must use `shasum` where there is no `sha256sum` (macOS 14 and older), and stop with "cannot check the download" where there is neither. Older builds skipped the check.
 - [ ] Take the installer's last lines from the release for "You should see" on `/install/`.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
