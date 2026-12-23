@@ -19,6 +19,14 @@ export const site = {
 export const installCommand =
   "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pitlinehq/releases/releases/latest/download/pitline-installer.sh | sh";
 
+/** Old addresses that Pitline's program and its NOTICE file link to, and the page each one leads to. */
+export const forwards = {
+  '/guide.html': '/docs/',
+  '/install.html': '/install/',
+  '/privacy.html': '/privacy/',
+  '/terms.html': '/terms/',
+};
+
 export const agents = [
   { label: 'Claude Code', href: '/agents/claude-code/' },
   { label: 'Codex', href: '/agents/codex/' },

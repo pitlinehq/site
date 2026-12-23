@@ -10,7 +10,7 @@ The website draft assumes release binaries will be published. This checklist is 
 
 1. Publish the release, without announcing it. The install command on the site returns 404 until then.
 2. Test the install command and the checks below against that release.
-3. Put the new site live and check `/`, `/install/` and `/docs/`. The program links to https://pitline.dev/docs/.
+3. Put the new site live and check `/`, `/install/` and `/docs/`. The program links to https://pitline.dev/docs/, or in older builds to `/guide.html`; its NOTICE links to `/install.html`, `/privacy.html` and `/terms.html`. All four `.html` addresses must forward.
 4. Announce.
 
 ## Release artifacts and public destinations

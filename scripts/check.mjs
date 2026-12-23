@@ -2,7 +2,7 @@
 // structured data, sitemap and llms.txt. Run `pnpm build` first.
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { site } from '../src/data/site.mjs';
+import { forwards, site } from '../src/data/site.mjs';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
 const read = (file) => readFileSync(join(dist, file), 'utf8');
@@ -70,7 +70,14 @@ for (const [path, { html, tags, ids }] of pages) {
   if (h1 !== 1) report(path, `${h1} h1 headings`);
 
   const canonical = find('link', 'rel', 'canonical').map((tag) => tag.attrs.href);
-  if (canonical.length !== 1 || canonical[0] !== site.url + path) report(path, `canonical is ${canonical.join(', ') || 'missing'}`);
+  const target = forwards[path];
+  if (canonical.length !== 1 || canonical[0] !== site.url + (target ?? path)) report(path, `canonical is ${canonical.join(', ') || 'missing'}`);
+
+  if (target) {
+    if (find('meta', 'http-equiv', 'refresh')[0]?.attrs.content !== `0; url=${target}`) report(path, `does not forward to ${target}`);
+    checkUrl(path, target);
+    continue;
+  }
 
   if (!find('meta', 'name', 'robots').some((tag) => tag.attrs.content.includes('noindex'))) indexable.push(site.url + path);
 
@@ -112,7 +119,7 @@ if (!read('index.html').includes('name="google-site-verification"')) report('/',
 for (const file of ['llms.txt', ...globSync('docs/**/*.md', { cwd: dist })]) {
   for (const [, url] of read(file).matchAll(/\]\((https?:[^)\s]+)\)/g)) checkUrl('/' + file, url);
 }
-for (const file of ['CNAME', '.nojekyll', '404.html']) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
+for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
 
 if (problems.length) {
   console.error(problems.join('\n'));

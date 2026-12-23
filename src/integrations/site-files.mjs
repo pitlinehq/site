@@ -1,10 +1,10 @@
 // Runs after the pages are built: checks every title and description, then writes
-// sitemap.xml, llms.txt and a Markdown copy of each documentation page and article.
+// sitemap.xml, llms.txt, a Markdown copy of each documentation page and article, and the forwards.
 import { execFileSync } from 'node:child_process';
 import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { docsGroups, sections, site } from '../data/site.mjs';
+import { docsGroups, forwards, sections, site } from '../data/site.mjs';
 
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 165;
@@ -144,7 +144,15 @@ export default function siteFiles() {
             group('More', rest.filter((page) => !isAgent(page))),
           ].join('\n'),
         );
-        logger.info(`${pages.length} pages checked; sitemap.xml, llms.txt and Markdown copies written.`);
+
+        // Forwards from old addresses. Plain files, so they work on any host.
+        for (const [from, to] of Object.entries(forwards)) {
+          writeFileSync(
+            join(dist, from),
+            `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page has moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${abs(to)}"></head><body><h1>This page has moved</h1><p><a href="${to}">Go to ${abs(to)}</a></p></body></html>\n`,
+          );
+        }
+        logger.info(`${pages.length} pages checked; sitemap.xml, llms.txt, Markdown copies and forwards written.`);
       },
     },
   };
