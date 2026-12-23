@@ -1,6 +1,6 @@
 # Product screenshot provenance
 
-## Current set: `src/assets/shots/`
+All screenshots are in `src/assets/shots/`. Pages crop them by position (`crop` in `src/components/Shot.astro` and `scripts/share-images.mjs`), so check the crops after a retake.
 
 Captured December 23, 2026 from Pitline 0.1.0-rc.2, a local release build made that day with the source at commit `80629f64`.
 
@@ -22,12 +22,3 @@ Desktop shots are 1440×900 at 2x. Phone shots are 390×844 at 3x. The files are
 - `usage-desktop.webp`: limits and a week of usage. All figures are invented.
 - `terminal-desktop.webp`: an agent's Terminal view. The terminal text comes from a sample script, not from a vendor's program.
 - `secret-request-phone.webp`: a request for a secret. The field is empty and no value was entered.
-
-## Older set, still used by some pages
-
-Captured September 7, 2026 from the compiled web interface, with fictional sessions served by an isolated static preview.
-
-- `pitline-agents.jpg`: the agents sidebar with a sample approval open.
-- `pitline-approval.jpg`: a pending sample command approval.
-- `pitline-resumed.jpg`: the sample conversation after the command was allowed.
-- `pitline-mobile.jpg`: Chat at 390×844.

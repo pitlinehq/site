@@ -8,25 +8,36 @@ export const site = {
   email: 'max@pitline.dev',
   releases: 'https://github.com/pitlinehq/releases/releases',
   themeColor: '#101315',
-  image: { src: '/assets/pitline-og.png', width: 1200, height: 630, alt: 'Pitline logo' },
+  image: {
+    src: '/assets/pitline-og.png',
+    width: 1200,
+    height: 630,
+    alt: 'Pitline: all your coding agents in one place. A sample list of agents, two of them marked “needs you”.',
+  },
 };
+
+/** The shell installer, shown on the homepage and /install/. */
+export const installCommand =
+  "curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pitlinehq/releases/releases/latest/download/pitline-installer.sh | sh";
 
 export const agents = [
   { label: 'Claude Code', href: '/agents/claude-code/' },
   { label: 'Codex', href: '/agents/codex/' },
   { label: 'Grok', href: '/agents/grok/' },
   { label: 'Antigravity', href: '/agents/antigravity/' },
+  { label: 'OpenCode', href: '/agents/opencode/' },
 ];
 
 export const headerLinks = [
-  { label: 'Features', href: '/#features' },
   { label: 'Agents', href: '/#agents' },
-  { label: 'Guide', href: '/docs/' },
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Security', href: '/security/' },
 ];
 
 export const footerLinks = [
   { label: 'Install', href: '/install/' },
-  { label: 'Guide', href: '/docs/' },
+  { label: 'Docs', href: '/docs/' },
+  { label: 'Security', href: '/security/' },
   { label: 'Releases', href: site.releases },
   { label: 'Contact', href: '/contact/' },
   { label: 'Privacy', href: '/privacy/' },

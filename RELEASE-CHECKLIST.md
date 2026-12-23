@@ -73,7 +73,9 @@ The holding page on `master` was made indexable on December 2 (f7501fc): robots.
 and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
 - [ ] Fill `src/pages/changelog.md` with the first public release. The build adds every page to `sitemap.xml`.
-- [ ] Re-capture the product screenshots from the current interface. The current ones show the September 7 UI.
+- [ ] Set `privacyEffectiveDate` in `src/data/notices.mjs` to the release date, and check `filePermissionLimit` and `macServiceNote` there against the release.
+- [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there.
+- [ ] When pitline.dev is served from AWS, replace GitHub Pages as the host in `src/pages/privacy.mdx`.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
   - Teams holds launch trees and marked team leads.

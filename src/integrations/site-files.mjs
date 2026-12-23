@@ -122,7 +122,7 @@ export default function siteFiles() {
         const home = take('/');
         const install = take('/install/');
         const docs = docsGroups.map(({ label, items }) =>
-          group(`Guide: ${label}`, items.map((id) => take(id === 'index' ? '/docs/' : `/docs/${id}/`))),
+          group(`Docs: ${label}`, items.map((id) => take(id === 'index' ? '/docs/' : `/docs/${id}/`))),
         );
         const rest = [...left.values()];
         const missing = rest.filter(isDoc).map((page) => page.path);

@@ -1,0 +1,71 @@
+---
+layout: ../layouts/Page.astro
+title: "Pitline security: who can open it and what it sends"
+description: "Who can open Pitline, what leaves your computer and who receives it, what is stored on disk, and what Pitline doesn’t protect you from."
+breadcrumb: Security
+---
+
+import DataTable from '../components/DataTable.astro';
+import { filePermissionLimit } from '../data/notices.mjs';
+
+# Who can open Pitline, and what leaves your machine
+
+<p class="lede">By default only your own computer can open Pitline, and Pitline sends nothing to us. Your agents still talk to their own companies, and a few features send data to other services. This page lists them all.</p>
+
+## Who can open Pitline
+
+Whoever can open Pitline can control your agents and terminals. You choose who that is on the host, never from a browser. The badge at the top of the sidebar shows the current mode.
+
+<table class="stack">
+<thead><tr><th scope="col">Badge</th><th scope="col">Who can open it</th><th scope="col">How to set it</th></tr></thead>
+<tbody>
+<tr><th scope="row">Local only</th><td data-label="Who can open it"><span>Any program or user on this computer, without signing in. This is the default.</span></td><td data-label="How to set it"><span><code>pitline bind 127.0.0.1:7337 --auth off</code></span></td></tr>
+<tr><th scope="row">Network · login</th><td data-label="Who can open it"><span>Any device that can reach the address and has your token.</span></td><td data-label="How to set it"><span><code>pitline bind YOUR-PRIVATE-IP:7337 --auth token</code></span></td></tr>
+<tr><th scope="row">Network · no login</th><td data-label="Who can open it"><span>Anyone who can reach the address. Avoid this mode.</span></td><td data-label="How to set it"><span>A network address with <code class="nowrap">--auth off</code></span></td></tr>
+</tbody>
+</table>
+
+- `pitline token` prints the token. There is one token for one person: no accounts, roles or sign-out for a single device.
+- Pitline serves plain HTTP. Use Tailscale or WireGuard, which encrypt the connection, or put your own HTTPS proxy in front. On an ordinary home or office network the connection isn’t encrypted.
+- Pitline checks where each browser request comes from, so another website you visit can’t use your browser to control it.
+- It refuses to run as root unless you pass <code class="nowrap">--allow-root</code>.
+
+The [phone access guide](/docs/phone-access/) has the full steps.
+
+## What leaves your machine
+
+Pitline has no telemetry, analytics, crash reports or update checks. These are the cases where data goes to someone else:
+
+<DataTable />
+
+The [privacy notice](/privacy/) covers the same list, this website and email.
+
+## What is stored, and where
+
+Pitline keeps your session history, terminal output and settings on the computer that runs it.
+
+<table class="stack">
+<thead><tr><th scope="col">What</th><th scope="col">Linux</th><th scope="col">macOS</th></tr></thead>
+<tbody>
+<tr><th scope="row">Settings</th><td data-label="Linux"><span><code>{'~/.config/pitline/config.toml'}</code></span></td><td data-label="macOS"><span><code>{'~/Library/Application Support/pitline/config.toml'}</code></span></td></tr>
+<tr><th scope="row">History, terminal output, token</th><td data-label="Linux"><span><code>{'~/.local/share/pitline'}</code></span></td><td data-label="macOS"><span><code>{'~/Library/Application Support/pitline'}</code></span></td></tr>
+</tbody>
+</table>
+
+- History isn’t encrypted. {filePermissionLimit}
+- The access token file can be read only by your user.
+- Secrets you hand to an agent through Pitline are stored encrypted. The key is a file on the same disk that only your user can read.
+- Your agents keep their own files and sign-ins, as they do without Pitline.
+
+## What Pitline doesn’t protect against
+
+- **A bad command you approve.** Pitline shows you the request. The agent then runs it with your user’s rights.
+- **Commands your agent doesn’t ask about.** You see only the requests the agent raises. What it runs without asking is up to the agent’s own settings.
+- **Malicious software under your user.** It can read what you can read, including Pitline’s files and the key for stored secrets. The secrets feature prevents accidents, such as a key printed in a chat. It doesn’t stop an attacker.
+- **A leaked token.** Anyone who has it and can reach the address has full control.
+- **Agents in your signed-in browser.** If you turn on agent browsers and import a Chrome profile, agents can use the sites you are signed in to.
+- **Changed downloads.** The installer checks a SHA-256 checksum, but releases aren’t signed.
+
+## Report a security problem
+
+Email [max@pitline.dev](mailto:max@pitline.dev) with your Pitline version, your system, and the steps to repeat the problem. Leave out tokens, keys and private code. Our postal address is on the [contact page](/contact/).

@@ -6,7 +6,7 @@ const { title, seoTitle, description, image } = Astro.locals.starlightRoute.entr
 const path = Astro.url.pathname;
 const trail = [
   { name: 'Home', path: '/' },
-  { name: 'Guide', path: '/docs/' },
+  { name: 'Docs', path: '/docs/' },
 ];
 if (path !== '/docs/') trail.push({ name: title, path });
 ---

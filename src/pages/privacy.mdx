@@ -1,0 +1,44 @@
+---
+layout: ../layouts/Page.astro
+title: "Privacy — Pitline Inc."
+description: "What Pitline sends and to whom: nothing goes to Pitline Inc. A few features send data to your agents' vendors, OpenAI or services you set up."
+---
+
+import DataTable from '../components/DataTable.astro';
+import { privacyEffectiveDate } from '../data/notices.mjs';
+
+# Privacy
+
+Effective date: {privacyEffectiveDate}. This notice is from Pitline Inc. (“Pitline,” “we”), a Delaware corporation. It covers the Pitline software you install on your computer and the website pitline.dev.
+
+## The Pitline software
+
+**Pitline sends nothing to us.** It has no analytics, telemetry, crash reports or update checks, and it works without an account. Your sessions, terminals, approvals and settings are stored on the computer that runs Pitline. We have no access to them.
+
+Some data does leave your computer, for other companies or for services you choose:
+
+<DataTable />
+
+These companies handle the data under their own terms and the account you have with them.
+
+When you open Pitline from another device, the connection goes directly to your computer over the network you chose. It does not pass through us.
+
+You download Pitline from GitHub Releases at [github.com/pitlinehq/releases](https://github.com/pitlinehq/releases/releases). GitHub’s privacy terms apply to that download.
+
+## This website (pitline.dev only)
+
+pitline.dev is a static company site. We do not ask you to create an account here. We do not run a login, payment form, or newsletter signup on these pages.
+
+These pages do not currently include Google Analytics or other analytics tags. We use Google Search Console to understand how pitline.dev appears in search; it does not receive your agent sessions. Our host, GitHub Pages, may keep ordinary request logs under its own policies. If we add website analytics, we will update this notice to describe what is collected. The Pitline client remains separate from this website.
+
+## Email
+
+If you write to [max@pitline.dev](mailto:max@pitline.dev), we use your message to respond. We do not sell contact details.
+
+## What we are not claiming
+
+A cloud subscription and a mobile app are planned. They are not available yet. When they exist, we will update this notice before collecting account or device data for those products.
+
+## Contact
+
+Pitline Inc., 3015 Equestrian Drive, Boca Raton, FL 33434-3357, United States. [max@pitline.dev](mailto:max@pitline.dev).

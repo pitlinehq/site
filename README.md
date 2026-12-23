@@ -37,19 +37,22 @@ Text, starting with ## headings. The title is the page's only h1.
 
 Optional: `seoTitle` replaces the default browser title “<title> · Pitline docs”, and `image` (`src`, `alt`) sets the share image. Commands are fenced blocks with a label: ` ```sh title="Create a plain terminal" `.
 
-**Marketing:** add `src/pages/<name>.md` with `layout: ../layouts/Page.astro`, `title` and `description`, and write the heading as `# Heading`. `breadcrumb` adds breadcrumb data, `image` a share image and `noindex: true` keeps the page out of search and the sitemap. Pages that need components are `.astro` files, like `index.astro` and `install.astro`.
+**Marketing:** add `src/pages/<name>.md` (or `.mdx`, to use components) with `layout: ../layouts/Page.astro`, `title` and `description`, and write the heading as `# Heading`. `breadcrumb` adds breadcrumb data, `image` a share image and `noindex: true` keeps the page out of search and the sitemap. Pages that need components are `.astro` files, like `index.astro` and `install.astro`.
 
 Links are root-relative with a trailing slash: `/docs/terminals/`. The build stops when a title or description is missing, repeated or too long (65 and 165 characters).
 
 ## Where things are
 
 - `src/data/site.mjs`: company facts, header and footer links, and the docs sidebar.
+- `src/data/notices.mjs`: statements to check at each release: the privacy date, the file permission limit, the macOS service note, and the table of what leaves the computer (used by `/privacy/` and `/security/`).
 - `src/data/jsonld.mjs`: structured data.
 - `src/components/SeoHead.astro`: the `<head>` of every page, with a marked place for an analytics tag.
 - `src/components/starlight/`: the Starlight parts this site replaces, including search.
 - `src/styles/site.css`: marketing pages. `src/styles/docs.css`: documentation colours and type.
-- `src/scripts/`: copy buttons, operating system tabs and the approval walkthrough.
+- `src/scripts/`: copy buttons and operating system tabs.
 - `src/assets/`: images that are resized and converted at build. See `src/assets/SCREENSHOTS.md` for where they come from: the real compiled interface with fictional sample sessions, not evidence of live vendor behavior.
+- `src/components/Shot.astro`: a screenshot, whole or cropped, with its “Sample sessions” caption. Pictures are WebP only, because AVIF made builds many times slower.
+- `scripts/share-images.mjs`: makes the share images in `public/assets/` from HTML and the screenshots. Run it by hand when a headline or screenshot changes.
 - `src/integrations/site-files.mjs`: checks page metadata and writes `sitemap.xml`, `llms.txt` and a Markdown copy of each docs page (`/docs/<name>/index.md`). Sitemap dates are the last commit of each page's source file, so CI needs the full git history.
 - `public/`: files copied as they are, including `CNAME`, `.nojekyll` and `robots.txt`.
 

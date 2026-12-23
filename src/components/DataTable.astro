@@ -1,0 +1,20 @@
+---
+// What leaves the computer, on /privacy/ and /security/. The rows are in src/data/notices.mjs.
+import { dataRecipients } from '../data/notices.mjs';
+
+const parts = (text: string) => text.split('`');
+const columns = [
+  ['what', 'What'],
+  ['who', 'Who receives it'],
+  ['when', 'When'],
+] as const;
+---
+
+<table class="stack">
+  <thead><tr>{columns.map(([, label]) => <th scope="col">{label}</th>)}</tr></thead>
+  <tbody>
+    {dataRecipients.map((row) => (
+      <tr>{columns.map(([key, label]) => <td data-label={label}><span>{parts(row[key]).map((text, i) => (i % 2 ? <code>{text}</code> : text))}</span></td>)}</tr>
+    ))}
+  </tbody>
+</table>
