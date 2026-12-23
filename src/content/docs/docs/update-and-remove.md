@@ -45,6 +45,10 @@ If you installed [the skill](/docs/agent-tools/), run `pitline skill install` ag
 
 ## Go back to an earlier version
 
+First close the terminals you opened after the update. The earlier version does not know them: they would keep running, but no list would show them any more.
+
+To go back to v0.1.0-rc.1, first run `rm ~/.local/bin/pitline`. That version installs into another folder, and otherwise the newer program starts again.
+
 1. Run the installer of that version. Put its number in place of `VERSION`:
 
    ```sh frame="none"
@@ -57,7 +61,17 @@ If you installed [the skill](/docs/agent-tools/), run `pitline skill install` ag
    pitline install-service --yes
    ```
 
-If the newer version changed the database, the earlier one does not start. Its log then says `database is from a newer pitline`. In that case, put back the copy that Pitline saved before the update. On Linux:
+Step 2 reports success even if the earlier version then fails. Look at its log:
+
+```sh title="Linux"
+journalctl --user -u pitline -n 50
+```
+
+```sh title="macOS"
+tail -n 50 ~/Library/Logs/pitline-daemon.log
+```
+
+If it says `database is from a newer pitline`, the update changed the database, and the earlier version cannot use it. In that case, put back the copy that Pitline saved before the update. On Linux:
 
 1. Stop Pitline and list the copies. Each name ends with the time of its update, in UTC:
 
@@ -66,7 +80,7 @@ If the newer version changed the database, the earlier one does not start. Its l
    ls ~/.local/share/pitline/backups
    ```
 
-2. Put the name of the copy in place of `COPY`. The newer database moves to the folder `newer`:
+2. Put the name of the copy in place of `COPY`. The newer database moves to the folder `newer`. If you have gone back before, rename the old `newer` first:
 
    ```sh frame="none"
    cd ~/.local/share/pitline && ls backups/COPY && mkdir -m 700 newer && mv pitline.db* newer/ && cp backups/COPY pitline.db
@@ -80,7 +94,7 @@ If the newer version changed the database, the earlier one does not start. Its l
 
 What Pitline recorded after the update is not in the copy. It stays in `newer`.
 
-We have tried this on Linux without the service, and not on a Mac.
+We have tried this on Linux with the service and open terminals, and not on a Mac.
 
 ## Remove Pitline
 
