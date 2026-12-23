@@ -22,4 +22,4 @@ Names of other tools or platforms on this site (for example coding agents you ma
 
 ## Contact and governing law
 
-Questions: [max@pitline.dev](mailto:max@pitline.dev). Pitline Inc., 3015 Equestrian Drive, Boca Raton, FL 33434-3357, United States. These website terms are governed by the laws of the State of Delaware, excluding conflict-of-law rules.
+Questions: Pitline Inc., [max@pitline.dev](mailto:max@pitline.dev). These website terms are governed by the laws of the State of Delaware, excluding conflict-of-law rules.

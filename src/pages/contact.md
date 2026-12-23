@@ -16,13 +16,4 @@ Start with the [troubleshooting guide](/docs/troubleshooting/). If you need help
 
 [max@pitline.dev](mailto:max@pitline.dev)
 
-## Mailing address
-
-<address class="addr">
-Pitline Inc.<br>
-3015 Equestrian Drive<br>
-Boca Raton, FL 33434-3357<br>
-United States
-</address>
-
 This is our public company site. The Pitline client is separate software you run on your own machine. It does not send analytics or telemetry to us; the website’s data practices are described in our [privacy notice](/privacy/).
