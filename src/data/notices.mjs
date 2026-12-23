@@ -5,7 +5,7 @@ export const privacyEffectiveDate = 'December 23, 2026';
 
 /** /security/: the one statement about file permissions. Check it against every release. */
 export const filePermissionLimit =
-  'Pitline creates its data files with your system’s default permissions, so on a shared computer other users may be able to read them if your home folder is open to them.';
+  'Only your user can read the files Pitline stores.';
 
 /** /install/, macOS tab. Empty it once the background service has been tested on a Mac. */
 export const macServiceNote =

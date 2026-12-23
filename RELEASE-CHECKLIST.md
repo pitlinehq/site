@@ -77,6 +77,10 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
 - [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there to the day the page goes live. Do the same for the privacy notice: `privacyEffectiveDate` in `src/data/notices.mjs`.
 - [ ] `src/pages/privacy.mdx` names AWS as the host and says what the access logs hold. Publish it only on AWS, and change it when the log settings change.
 - [ ] Recheck what a restart of Pitline does to chats against the release: with a real Claude and a real OpenCode chat on Linux, and all kinds on a Mac. The text is on the homepage table, `/docs/terminals/#what-survives`, `/docs/update-and-remove/`, `/guides/keep-agents-running/` and the Claude Code page. It was tested on Linux with test programs on December 23, 2026. Promise nothing about Claude background jobs on a Mac before that is checked.
+- [ ] Texts taken from code or from tests of other builds on December 23, 2026: check them with the release.
+  - `/docs/update-and-remove/`: going back to an earlier version, with the service and an open terminal, then remove "We have tried this on Linux without the service". Updating the service on a Mac, then remove "We have not tested updating the service on a Mac yet".
+  - `/install/`, macOS: what macOS asks, `install-service` over SSH, a copy blocked by macOS. `/docs/phone-access/`: the Mac firewall. `/docs/terminals/`: logging out of a Mac.
+  - `/install/` and `/security/`: the installer skips the checksum if there is no `sha256sum` program. Check every supported macOS version.
 - [ ] Take the installer's last lines from the release for "You should see" on `/install/`.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;

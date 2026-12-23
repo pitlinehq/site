@@ -73,7 +73,7 @@ pitline schedule rm nightly-tests
 
 ## Limits
 
-- The computer has to be on and awake. A run missed while it was off is recorded as missed and skipped. With `--catch-up once` it runs once at the next start.
+- The computer has to be on and awake. On a Mac you also have to be logged in, because Pitline starts when you log in and ends when you log out. A run missed while it was off is recorded as missed and skipped. With `--catch-up once` it runs once at the next start.
 - If the previous run is still going, the new one is skipped.
 - The shortest interval is one minute. Shorthands such as `@daily` are not accepted.
 - A schedule that cannot start, for example because its folder is gone, is paused until you resume it.

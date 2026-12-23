@@ -1,11 +1,23 @@
 ---
 title: Update or remove Pitline
-description: "Update Pitline and see what keeps running, make a copy of its history, or remove the services, hooks, program, settings and history completely."
+description: "Update Pitline and see what keeps running, copy its history, go back to an earlier version, or remove the services, hooks, program, settings and history completely."
 sidebar:
   label: Update and remove
 ---
 
 Pitline does not update itself and does not tell you about new versions. Look at the [release page](https://github.com/pitlinehq/releases/releases) from time to time. If you use the service, terminals and jobs keep running during an update. A Claude or OpenCode chat in the middle of an answer is cut off.
+
+## Copy the history first
+
+To keep your own copy of the database, make it before you run the installer. The new program may change the database before it copies it.
+
+```sh frame="none"
+pitline db vacuum-into ~/pitline-backup.sqlite
+```
+
+The copy contains your conversations and is not encrypted. Keep it in a private place.
+
+Before an update that changes the database, Pitline also saves a copy itself, in `~/.local/share/pitline/backups` on Linux or `~/Library/Application Support/pitline/backups` on macOS. It keeps the last two.
 
 ## Update
 
@@ -16,7 +28,10 @@ Pitline does not update itself and does not tell you about new versions. Look at
    pitline approvals
    ```
 
-3. Run the [installer](/install/) again, or replace the program with the one from the new archive.
+3. Run the [installer](/install/) again. If you chose your own folder with `PITLINE_INSTALL_DIR`, set it again, or you get a second copy in `~/.local/bin`.
+
+   If you installed by hand on Linux, unpack the new archive and move its `pitline` over the old one with `mv`. `cp` fails while Pitline runs. On a Mac, use the installer.
+
 4. Restart and check:
 
    ```sh frame="none"
@@ -24,19 +39,48 @@ Pitline does not update itself and does not tell you about new versions. Look at
    pitline doctor
    ```
 
-The restart leaves the [keeper](/docs/terminals/#what-survives) alone, and with it your terminals and jobs. Reload the page in your browser. If a chat was cut off, send it a message to continue.
+The restart leaves the [keeper](/docs/terminals/#what-survives) alone, and with it your terminals and jobs. Reload the page in your browser. If a chat was cut off, send it a message to continue. We have not tested updating the service on a Mac yet.
 
 If you installed [the skill](/docs/agent-tools/), run `pitline skill install` again so your agents learn new commands.
 
-## Copy the history first
+## Go back to an earlier version
 
-To keep a copy of the database, for example before an update:
+1. Run the installer of that version. Put its number in place of `VERSION`:
 
-```sh frame="none"
-pitline db vacuum-into ~/pitline-backup.sqlite
-```
+   ```sh frame="none"
+   curl --proto '=https' --tlsv1.2 -LsSf https://github.com/pitlinehq/releases/releases/download/vVERSION/pitline-installer.sh | sh
+   ```
 
-The copy contains your conversations and is not encrypted. Keep it in a private place.
+2. Restart Pitline:
+
+   ```sh frame="none"
+   pitline install-service --yes
+   ```
+
+If the newer version changed the database, the earlier one does not start. Its log then says `database is from a newer pitline`. In that case, put back the copy that Pitline saved before the update. On Linux:
+
+1. Stop Pitline and list the copies. Each name ends with the time of its update, in UTC:
+
+   ```sh frame="none"
+   systemctl --user stop pitline
+   ls ~/.local/share/pitline/backups
+   ```
+
+2. Put the name of the copy in place of `COPY`. The newer database moves to the folder `newer`:
+
+   ```sh frame="none"
+   cd ~/.local/share/pitline && ls backups/COPY && mkdir newer && mv pitline.db* newer/ && cp backups/COPY pitline.db
+   ```
+
+3. Start Pitline again:
+
+   ```sh frame="none"
+   pitline install-service --yes
+   ```
+
+What Pitline recorded after the update is not in the copy. It stays in `newer`.
+
+We have tried this on Linux without the service, and not on a Mac.
 
 ## Remove Pitline
 
@@ -72,7 +116,7 @@ Your settings and history are still there, so you can install Pitline again and 
 This cannot be undone. Your agents' own history is not touched, because they keep it in their own folders.
 
 - **Linux:** settings in `~/.config/pitline`, history in `~/.local/share/pitline`
-- **macOS:** both in `~/Library/Application Support/pitline`
+- **macOS:** both in `~/Library/Application Support/pitline`, and the logs `pitline-daemon.log` and `pitline-keeper.log` in `~/Library/Logs`
 
 The installer also leaves these on both systems:
 

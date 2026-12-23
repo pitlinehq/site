@@ -97,6 +97,7 @@ If you used Tailscale Serve, also run `tailscale serve reset`. It clears every S
 
 - **Nothing loads.** Check that Tailscale is on and connected on both devices, and that the computer is awake. Pitline does not keep it awake.
 - **Still nothing.** Run `pitline bind` on the computer. It prints the address Pitline uses. If it says `127.0.0.1`, repeat step 3.
+- **The computer is a Mac with its firewall on.** Allow incoming connections for `pitline` under **System Settings > Network > Firewall > Options**.
 - **"Pitline does not answer to the name …"** You opened a name, not an IP address. Use the address, or add the name to `allowed_hosts` as above.
 - **Login failed.** Run `pitline token` again and paste the whole line.
 - **The terminal is narrow on the computer afterwards.** The device you type on sets the size. Choose **Take control** in the terminal on the computer.

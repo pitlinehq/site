@@ -49,6 +49,7 @@ Pitline keeps up to 50 MB of output per terminal on disk.
 | You close the browser or change device | Keep running |
 | Pitline restarts, is updated or crashes | Terminals, with the agents in them, and jobs keep running. A Claude or OpenCode chat in the middle of an answer is cut off; send a message to continue. |
 | The keeper restarts | End. With the service on Linux, this happens at once. |
+| You log out of the computer | On a Mac, end. On Linux, keep running if [linger](/install/) is on. |
 | The computer reboots or shuts down | End |
 | The computer sleeps | Do not run until it wakes |
 
@@ -56,7 +57,7 @@ The **keeper** is a small second process that holds your terminals and jobs, so 
 
 A chat that was cut off keeps its conversation but does not go on by itself. A message you sent during that answer may need to be sent again. A request it was waiting on is lost, so answer open requests before you restart Pitline. Codex, Grok and Antigravity chats keep running, and so do Claude background jobs. We tested what happens to chats and Claude background jobs on Linux, with test programs in place of the real agents, and not yet on a Mac.
 
-After a reboot the terminals are gone, but the history stays and you can continue a conversation where the agent supports it. [Schedules](/docs/schedules/) start again by themselves.
+After a reboot the terminals are gone, but the history stays and you can continue a conversation where the agent supports it. [Schedules](/docs/schedules/) start again by themselves, on a Mac once you log in.
 
 To let agents work through the night, turn off sleep in your system settings. Pitline does not keep the computer awake.
 

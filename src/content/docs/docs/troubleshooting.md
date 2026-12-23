@@ -15,6 +15,16 @@ pitline doctor
 
 **Fix:** Look at the daemon and server lines of `pitline doctor`. If the daemon does not run, start it with `pitline install-service --yes`, or with `pitline run` if you do not use the service. Then run `pitline bind` and open exactly the address it prints. After you set up phone access, `127.0.0.1` no longer works.
 
+If the service does not start, its log says why:
+
+```sh title="Linux"
+journalctl --user -u pitline -n 50
+```
+
+```sh title="macOS"
+tail -n 50 ~/Library/Logs/pitline-daemon.log
+```
+
 ## Pitline does not start after I changed the configuration
 
 **Cause:** A name in `config.toml` is misspelled, or in the wrong section.
@@ -77,7 +87,7 @@ See [When the phone does not connect](/docs/phone-access/#when-the-phone-does-no
 
 ## My terminals are gone
 
-**Cause:** The computer or the keeper restarted, or Pitline ran without a keeper.
+**Cause:** The computer or the keeper restarted, you logged out of a Mac, or Pitline ran without a keeper.
 
 **Fix:** The history is still there. Open the session and continue it. To keep terminals during restarts of Pitline, use `pitline install-service`, which sets up the keeper. See [What survives](/docs/terminals/#what-survives).
 
