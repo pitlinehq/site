@@ -22,7 +22,7 @@ Dependencies have exact versions, and no package may run an install script (`pnp
 
 ## Add a page
 
-**Documentation:** add `src/content/docs/docs/<name>.md`, then list `<name>` in `docsGroups` in `src/data/site.mjs`. It appears at `/docs/<name>/`.
+**Documentation:** add `src/content/docs/docs/<name>.md`, then list `<name>` in `docsGroups` in `src/data/site.mjs`. It appears at `/docs/<name>/`. The command reference, `cli.md`, is generated: run `node scripts/cli-reference.mjs <path to pitline>` for each release and commit the result.
 
 ```md
 ---

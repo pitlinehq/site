@@ -1,26 +1,61 @@
 ---
-title: Terminals
-description: "Use plain shells in your browser, run Pi and other terminal tools, and learn what survives when you reconnect."
+title: Terminals and what survives
+description: "Open shells in the browser, arrange them in workspaces, tabs and panes, and see what keeps running when you close the page, update or reboot."
+sidebar:
+  label: Terminals
 ---
 
-Terminals holds plain shells, organised into workspaces, tabs and panes, that you can use from your browser. A terminal running an agent is listed under Agents instead, as that agent’s Terminal tab, and the shell returns to Terminals when the agent exits.
+A Pitline terminal is a real shell on your computer that you use from the browser. It keeps running when you close the page. Use it for a shell next to your agents, or for a tool that has no Chat, such as Pi.
 
-```sh title="Create a plain terminal"
-pitline new -t "Terminal" -- bash
+## Open a terminal
+
+1. Choose **＋ Workspace** at the bottom of the sidebar.
+2. Pick a folder and choose **Create Workspace**.
+
+Or from any shell on the computer:
+
+```sh title="Start a terminal that shows up in the browser"
+pitline new -t "web server" -C ~/code/my-app -- npm run dev
 ```
 
-## Pi and other terminal tools
+It prints the id of the new pane, and the terminal appears under **Terminals**.
 
-Ordinary terminals can run Pi and other CLIs. Pi’s optional extension adds lifecycle monitoring to its terminal sessions; this is separate from the Chat integrations above. Install the extension, then start a fresh Pi session:
+## Arrange workspaces, tabs and panes
 
-```sh title="Install Pi lifecycle integration"
-pitline integration install pi
+A workspace belongs to a folder. It holds tabs, and a tab holds one or more panes. Open the **⋯** menu of a workspace for **New tab**, **New pane**, **Launch agent…**, **Archive workspace** and **Close workspace**.
+
+When you start an agent in a terminal, for example by typing `claude`, its card moves to **Agents**. When the agent exits, the shell goes back to **Terminals**.
+
+The device you type on decides the size of the terminal. If your phone made it narrow, choose **Take control** on the computer. To watch without changing anything, use the watch button in the pane's header.
+
+## Read a terminal from a script
+
+```sh frame="none"
+pitline ls
 ```
 
-Other CLIs remain accessible through their terminals, with approximate activity detection where available.
+This lists the panes with their ids. Use an id to read the screen, or the last lines of the output:
 
-## What survives reconnecting?
+```sh title="Replace PANE_ID with an id from pitline ls"
+pitline pane read PANE_ID --lines 50
+```
 
-Closing a browser tab does not stop the session. Reopen Pitline to reconnect while your computer and the session remain running. Native terminal sessions can survive a Pitline daemon restart when the separate keeper service is healthy; they do not survive a computer reboot or keeper shutdown. Agent-process recovery depends on the integration.
+Pitline keeps up to 50 MB of output per terminal on disk.
 
-Retained Chat history can be replayed; it is subject to local retention settings. The active terminal viewer controls its size, so opening a pane on your phone can resize the terminal.
+## What survives
+
+| What happens | Terminals, agents and [jobs](/docs/jobs/) |
+| --- | --- |
+| You close the browser or change device | Keep running |
+| Pitline restarts, is updated or crashes | Keep running |
+| The keeper restarts | Jobs are interrupted. Terminals and agents end at the next restart of Pitline. |
+| The computer reboots or shuts down | End |
+| The computer sleeps | Do not run until it wakes |
+
+The **keeper** is a small second process that holds your terminals and jobs, so that Pitline itself can restart. `pitline install-service` sets up both. If you start Pitline with `pitline run` and no keeper, terminals end when it stops. `pitline doctor` tells you whether the keeper runs.
+
+After a reboot the terminals are gone, but the history stays and you can continue a conversation where the agent supports it. [Schedules](/docs/schedules/) start again by themselves.
+
+To let agents work through the night, turn off sleep in your system settings. Pitline does not keep the computer awake.
+
+Next: [run long commands as background jobs](/docs/jobs/), or read [what each agent supports](/docs/agents/).
