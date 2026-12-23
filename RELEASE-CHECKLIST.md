@@ -2,6 +2,10 @@
 
 The website draft assumes release binaries will be published. This checklist is the final validation gate; editing the draft does not establish download availability or authorize publication.
 
+## First: before anything here reaches `master`
+
+- [ ] Set the repository's Pages source to "GitHub Actions". The root `index.html` is gone, so the old "deploy from branch" setting breaks the live homepage. Then start "Deploy to GitHub Pages" by hand. Not needed once pitline.dev is served from AWS.
+
 ## Release artifacts and public destinations
 
 - [ ] Publish the intended release, then verify the shell installer URL used on `src/pages/install.astro` returns the intended script and installs that release.
@@ -11,6 +15,14 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Confirm release history, contact, privacy and terms links are publicly accessible.
 - [ ] Keep the private source repository unlinked and do not describe Pitline as open source until the source is public. The binaries are licensed under Apache-2.0 (decided September 26, 2026); the site may state that license and refer to the LICENSE, NOTICE and THIRD-PARTY-NOTICES shipped with the binaries.
 - [ ] Keep Homebrew off the public instructions unless a working formula is published and independently tested.
+
+## Checks against the release build
+
+- [ ] Run `node scripts/cli-reference.mjs <path to pitline>` with the released program and commit the result.
+- [ ] Compare button names on the pages with the released interface, and retake the screenshots with it.
+- [ ] Run the steps in the documentation that were written from code only: `install-service`, `uninstall-service`, agent browsers, image descriptions, switching agents. Add the page about several computers only after a test on two computers.
+- [ ] Confirm that removing the hooks works as `docs/update-and-remove` says.
+- [ ] Check every statement about another vendor's product again, and update the date beside it.
 
 ## Clean-machine installation
 
