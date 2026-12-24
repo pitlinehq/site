@@ -5,7 +5,7 @@ export const privacyEffectiveDate = 'December 23, 2026';
 
 /** /security/: the one statement about file permissions. Check it against every release. */
 export const filePermissionLimit =
-  'Other users of the computer can’t read the files Pitline stores. An administrator can.';
+  'The files are set so that only you and an administrator can open them.';
 
 /** /install/, macOS tab. Empty it once the background service has been tested on a Mac. */
 export const macServiceNote =
