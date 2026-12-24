@@ -59,7 +59,7 @@ const service = 'pitline install-service';
       )}
       <details>
         <summary>Install by hand</summary>
-        {os === 'macos' && <p>On a Mac, use the install command above instead. Pitline isn’t signed with an Apple Developer ID yet, so macOS blocks a copy you downloaded in a browser. The install command isn’t affected. To use a blocked copy anyway, compare its checksum first. Then run <code>xattr -d com.apple.quarantine</code> with the path of the program, or try to start it once and choose <strong>Open Anyway</strong> in <strong>System Settings &gt; Privacy &amp; Security</strong>.</p>}
+        {os === 'macos' && <p>On a Mac, use the install command above instead. Pitline isn’t signed with an Apple Developer ID yet, so macOS blocks a copy you downloaded in a browser, even after you unpack the archive. The install command isn’t affected. To use a blocked copy anyway, compare its checksum first. Then run <code>xattr -d com.apple.quarantine</code> with the path of the program, or try to start it once and choose <strong>Open Anyway</strong> in <strong>System Settings &gt; Privacy &amp; Security</strong>.</p>}
         <p>Download the archive for your system from the <a href={`${site.releases}/latest`}>latest release</a>, compare its checksum, and put <code>pitline</code> in a folder on your PATH.{os === 'linux' && <> The standard build needs glibc 2.34 or newer. On older systems use the build whose name ends in <code>linux-musl</code>.</>}</p>
       </details>
 
