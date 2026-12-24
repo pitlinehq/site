@@ -19,6 +19,7 @@ Entry in the **Agent** list: **Claude · JSON stream**. Needs Claude Code 2.0.0 
 
 - **Also in Chat:** steer while it works, answer its questions, approve or reject plans, attach images, change model and effort, fork the conversation.
 - **Terminal:** the conversation is open in Chat or in the terminal, not in both.
+- **Outside Chat:** to approve requests of a Claude terminal or background job, [install the hooks](/docs/approvals/#approve-claude-sessions-you-started-elsewhere), even if you started it in Pitline.
 
 ### Codex
 

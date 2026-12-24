@@ -60,6 +60,7 @@ pitline browser identity import work PROFILE_DIR --scope project
 
 ## Limits
 
+- We have not tested agent browsers on a Mac yet.
 - Up to 6 browsers run at once. One that is not used for 30 minutes stops. Both can be changed under `[browser]`.
 - The container shares your computer's network by default, so agents can reach `localhost`. Set `network = "isolated"` to prevent that.
 - It works only on the computer where Pitline runs, not on other computers you connect to it.

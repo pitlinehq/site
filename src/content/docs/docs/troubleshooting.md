@@ -53,7 +53,7 @@ tail -n 50 ~/Library/Logs/pitline-daemon.log
 
 ## A Claude request does not appear in the Inbox
 
-**Cause:** You started that session in your own terminal, and the hooks are missing or approvals are off.
+**Cause:** The session runs in a terminal or as a background job, and the hooks are missing or approvals are off. Only Claude chats in Pitline work without them.
 
 **Fix:** Follow [Approve Claude sessions you started elsewhere](/docs/approvals/#approve-claude-sessions-you-started-elsewhere) and start a new Claude session. If the agent never asks, look at its permission mode: it may be allowed to do this without asking.
 

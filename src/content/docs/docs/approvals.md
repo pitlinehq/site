@@ -3,7 +3,7 @@ title: Approvals and questions
 description: "Answer every waiting agent from one Inbox, approve Claude Code sessions you started elsewhere, and check for waiting requests from a script."
 ---
 
-Everything that waits for you is in the **Inbox**: approvals, plans, questions, requests for secrets, and prompts in a terminal. Agents you start in Pitline appear there with no setup. Claude Code sessions you started elsewhere need [hooks](#approve-claude-sessions-you-started-elsewhere).
+Everything that waits for you is in the **Inbox**: approvals, plans, questions, requests for secrets, and prompts in a terminal. Chats you start in Pitline appear there with no setup. Claude Code in a terminal or as a background job needs [hooks](#approve-claude-sessions-you-started-elsewhere), even if you started it in Pitline.
 
 ## Answer a request
 
@@ -30,7 +30,7 @@ Which requests appear is up to the agent. Pitline shows what the agent would hav
 
 ## Approve Claude sessions you started elsewhere
 
-This makes Claude Code sessions in your own terminal send their permission prompts to the Inbox. It is off by default.
+This makes Claude Code sessions in your own terminal send their permission prompts to the Inbox. Claude terminals and background jobs that you start in Pitline need it too; a Claude chat does not. It is off by default.
 
 1. Install the hooks. This adds Pitline's entries to `~/.claude/settings.json` and leaves your own settings alone.
 
@@ -62,7 +62,9 @@ The card shows how much time is left.
 
 - **A Claude session in a terminal** waits 10 minutes. Then Claude asks in its own terminal, as it would without Pitline.
 - **A Claude background job** has no terminal to fall back to. The request waits up to 7 days, or until you choose **Answer in terminal**.
-- **A session you started in Pitline** waits in Pitline for your answer.
+- **A chat you started in Pitline** waits in Pitline for your answer.
+
+You can also answer in Claude's own terminal. If you choose Yes there, the request stays in the Inbox until that command has finished.
 
 ## Get a notification
 

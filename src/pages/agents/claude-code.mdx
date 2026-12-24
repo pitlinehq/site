@@ -31,7 +31,7 @@ import question from '../../assets/shots/question-phone.webp';
 - **Attach images, change model and effort**, or fork the conversation.
 - **Use Claude’s own terminal.** The switch above the conversation reads `Stream` and `TUI`. One of them runs at a time.
 
-None of this needs extra setup. You need Claude Code 2.0.0 or newer.
+In Chat, none of this needs extra setup. You need Claude Code 2.0.0 or newer.
 
 </div>
 <Shot src={question} crop={[0, 104, 390, 420]} width="260px" alt="A sample question from Claude Code on a phone, with three answers to choose from." />
@@ -41,7 +41,7 @@ None of this needs extra setup. You need Claude Code 2.0.0 or newer.
 
 Pitline finds them on the same machine and shows their history as it grows. **Continue in chat** moves a conversation into Pitline and closes its terminal. A running background job also takes messages, with Claude Code 2.1.302 or newer.
 
-To approve requests from these sessions, set it up once:
+To approve requests from these sessions, set it up once. Claude terminals and background jobs that you start in Pitline need the same setup:
 
 1. Install Pitline’s hooks in Claude Code:
 
@@ -61,12 +61,13 @@ To approve requests from these sessions, set it up once:
 
 1. [Install Claude Code](https://code.claude.com/docs/en/setup) and sign in, then [install Pitline](/install/).
 2. Open Pitline and choose **＋ Agent**.
-3. Under **Agent**, pick `Claude · JSON stream`. The entry named only `Claude Code` opens a plain terminal instead.
+3. Under **Agent**, pick `Claude · JSON stream`. The entry named only `Claude Code` starts a background job or a terminal instead, and its requests need the setup above.
 4. Pick your project under **Launch folder** and choose **Start Claude**. The session opens in Chat, ready for your first message.
 
 ## Limits
 
 - Requests from Claude Code’s own teammates can’t be answered in Pitline.
+- If you answer Yes in Claude’s own terminal, the request stays in Pitline until that command has finished.
 - Pitline shows a request only where Claude would have asked you. Commands Claude allows by itself don’t wait.
 - Phone access is through the browser on a [private network](/docs/phone-access/). There are no push notifications.
 

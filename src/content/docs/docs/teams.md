@@ -70,7 +70,7 @@ For a single question, one command does the first three steps and prints the rep
 pitline launch codex --chat --prompt "Review the uncommitted changes. Report bugs only." --wait
 ```
 
-You can run `pitline launch` from your own shell too. The agent then belongs to you and not to a lead. Without `--chat`, Codex and Grok open in a terminal, and Claude starts as a background job.
+You can run `pitline launch` from your own shell too. The agent then belongs to you and not to a lead. Without `--chat`, Codex and Grok open in a terminal, and Claude starts as a background job. To approve requests of a Claude background job in Pitline, [install the hooks](/docs/approvals/#approve-claude-sessions-you-started-elsewhere) first.
 
 ## Start a team yourself
 
