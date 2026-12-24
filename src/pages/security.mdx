@@ -52,7 +52,7 @@ Pitline keeps your session history, terminal output and settings on the computer
 </tbody>
 </table>
 
-- History isn’t encrypted. {filePermissionLimit} But by default, every user of this computer can open the Pitline page without signing in and control your agents and terminals. If you share this computer, turn on the login: <code>pitline bind 127.0.0.1:7337 --auth token</code>.
+- History isn’t encrypted. {filePermissionLimit} But by default, every user of this computer can open the Pitline page without signing in and control your agents and terminals. If you share this computer, turn on the login: <code>pitline bind 127.0.0.1:7337 --auth token</code>. If you installed the service, it restarts by itself. If you use <code>pitline run</code>, stop it and start it again.
 - Secrets you hand to an agent through Pitline are stored encrypted. The key is a file on the same disk, protected like the other files.
 - Your agents keep their own files and sign-ins, as they do without Pitline.
 
