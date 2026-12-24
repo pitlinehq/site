@@ -1,0 +1,101 @@
+---
+layout: ../../layouts/Page.astro
+title: "Claude Code in your browser and on your phone · Pitline"
+description: "Follow Claude Code sessions in a browser, approve commands, answer questions and review plans from your desk or phone, on your own machine."
+breadcrumb: Claude Code
+image: { src: /assets/share-claude-code.png, alt: "Claude Code in your browser and on your phone. A sample approval request with the full command." }
+---
+
+import Command from '../../components/Command.astro';
+import Shot from '../../components/Shot.astro';
+import approval from '../../assets/shots/approval-desktop.webp';
+import question from '../../assets/shots/question-phone.webp';
+
+# Follow and approve Claude Code from a browser or phone
+
+<p class="lede">Pitline shows your Claude Code sessions in a browser and tells you which one needs an answer. You can approve a command, answer a question or accept a plan from your desk or your phone.</p>
+
+<div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
+
+<Shot src={approval} width="min(1200px, 100vw)" zoom="bottom" eager alt="A sample Claude Code session in Pitline: the agent explains a flaky test and asks to run a Playwright command 50 times." />
+
+## Sessions you start in Pitline
+
+<div class="with-phone">
+<div>
+
+- **Approve or deny** each tool request. When Claude suggests a rule, you can also allow that kind of command for good.
+- **Answer questions** by choosing an option or writing your own answer.
+- **Review plans.** Approve the plan or reject it.
+- **Steer** Claude while it works, or interrupt it.
+- **Attach images, change model and effort**, or fork the conversation.
+- **Use Claude’s own terminal.** The switch above the conversation reads `Stream` and `TUI`. One of them runs at a time.
+
+In Chat, none of this needs extra setup. You need Claude Code 2.0.0 or newer.
+
+</div>
+<Shot src={question} crop={[0, 104, 390, 420]} width="260px" alt="A sample question from Claude Code on a phone, with three answers to choose from." />
+</div>
+
+## Sessions you start in your own terminal
+
+Pitline finds them on the same machine and shows their history as it grows. **Continue in chat** moves a conversation into Pitline and closes its terminal. A running background job also takes messages, with Claude Code 2.1.302 or newer.
+
+To approve requests from these sessions, set it up once. Claude terminals and background jobs that you start in Pitline need the same setup:
+
+1. Install Pitline’s hooks in Claude Code:
+
+   <Command label="Install the hooks" code="pitline integration install claude" />
+
+2. Add this line at the top of Pitline’s `config.toml` ([where it is](/docs/configuration/)):
+
+   <Command label="config.toml" code={'remote_approval = "on"'} />
+
+3. Restart Pitline. Your terminals keep running, but a Claude chat in the middle of an answer is cut off, so let it finish first:
+
+   <Command label="Restart Pitline" code="pitline install-service --yes" />
+
+4. Start a new Claude Code session. Its next request appears in the **Inbox**.
+
+## Start Claude Code in Pitline
+
+1. [Install Claude Code](https://code.claude.com/docs/en/setup) and sign in, then [install Pitline](/install/).
+2. Open Pitline and choose **＋ Agent**.
+3. Under **Agent**, pick `Claude · JSON stream`. The entry named only `Claude Code` starts a background job or a terminal instead, and its requests need the setup above.
+4. Pick your project under **Launch folder** and choose **Start Claude**. The session opens in Chat, ready for your first message.
+
+## Limits
+
+- Requests from Claude Code’s own teammates can’t be answered in Pitline.
+- If you answer Yes in Claude’s own terminal, the request stays in Pitline until that command has finished.
+- Pitline shows a request only where Claude would have asked you. Commands Claude allows by itself don’t wait.
+- Phone access is through the browser on a [private network](/docs/phone-access/). There are no push notifications.
+
+## Questions
+
+<div class="faq-list">
+<details>
+<summary>What happens if I don’t answer an approval?</summary>
+
+In a terminal session, Claude asks in its own terminal after 10 minutes, and the card counts down to that. A background job waits for up to 7 days, or until you choose **Answer in terminal**.
+
+</details>
+<details>
+<summary>Should I use Remote Control instead?</summary>
+
+If you only use Claude Code, it is the simpler choice. [Remote Control](https://code.claude.com/docs/en/remote-control) works from the Claude app and claude.ai/code without a private network, serves up to 32 sessions by default in server mode, and can send notifications to your phone (checked December 23, 2026). Pitline makes sense when you also run Codex, Grok or another agent, or want the browser to connect straight to your own machine.
+
+</details>
+<details>
+<summary>Does it use my Claude plan?</summary>
+
+Yes. Pitline runs the Claude Code you installed, with the account you signed in to. The **Usage** screen shows how much of your limits is left.
+
+</details>
+</div>
+
+<p class="next">
+
+Next: [how approvals work](/docs/approvals/) or [let Claude Code start helpers](/docs/teams/).
+
+</p>

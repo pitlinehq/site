@@ -1,0 +1,9 @@
+---
+// The header links do not fit beside the logo on a phone, so the menu ends with them.
+import { headerLinks } from '../../data/site.mjs';
+---
+
+<nav class="docs-menu-links" aria-label="Site">
+  {headerLinks.filter(({ href }) => href !== '/docs/').map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
+  <a href="/install/">Install</a>
+</nav>

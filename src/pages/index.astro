@@ -1,0 +1,228 @@
+---
+import { getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+import Shot from '../components/Shot.astro';
+import { homeJsonLd } from '../data/jsonld.mjs';
+import { installCommand, site } from '../data/site.mjs';
+import approval from '../assets/shots/approval-desktop.webp';
+import approvalPhone from '../assets/shots/approval-phone.webp';
+import artifact from '../assets/shots/artifact-review-desktop.webp';
+import canvas from '../assets/shots/team-canvas-desktop.webp';
+import inbox from '../assets/shots/inbox-desktop.webp';
+import inboxPhone from '../assets/shots/inbox-phone.webp';
+import list from '../assets/shots/overview-phone.webp';
+import terminal from '../assets/shots/terminal-desktop.webp';
+import usage from '../assets/shots/usage-desktop.webp';
+
+const title = 'Pitline: all your coding agents in one place';
+const description =
+  'See Claude Code, Codex, Grok, Antigravity and OpenCode in one browser view on your own Mac or Linux machine, and answer the one that needs you.';
+
+const quality = 78;
+const heroDesktop = await getImage({ src: approval, widths: [900, 1200, 1800, 2400], width: 1200, quality });
+const heroPhone = await getImage({ src: list, widths: [240, 390, 585], width: 390, quality });
+const heroApproval = await getImage({ src: approvalPhone, widths: [240, 390, 585, 780], width: 390, quality });
+
+const agents = [
+  {
+    name: 'Claude Code',
+    href: '/agents/claude-code/',
+    text: 'Approve tools, answer questions, review plans and steer it while it works.',
+    limit: 'Approving outside Chat, in terminals and background jobs, needs a one-time setup.',
+  },
+  {
+    name: 'Codex',
+    href: '/agents/codex/',
+    text: 'Read diffs and plans, approve commands, and steer it from Chat or its terminal.',
+    limit: 'A Codex terminal opened outside Pitline is read-only here while it is in use.',
+  },
+  {
+    name: 'Grok',
+    href: '/agents/grok/',
+    text: 'Send messages, approve requests, change the model and follow its plan.',
+    limit: 'You can’t answer its questions from Chat.',
+  },
+  {
+    name: 'Antigravity',
+    href: '/agents/antigravity/',
+    text: 'Send messages, follow its plan and usage, and allow or deny each request.',
+    limit: 'No “always allow”, and no answering its questions from Chat.',
+  },
+  {
+    name: 'OpenCode',
+    href: '/agents/opencode/',
+    text: 'Send messages and approve requests, with Chat and its terminal open at the same time.',
+    limit: 'You can’t steer it mid-turn or change its model from Chat.',
+  },
+];
+
+const survives = [
+  ['Close the browser', 'Keep running'],
+  ['Restart or update Pitline', 'Terminals and jobs keep running. A Claude or OpenCode chat in the middle of an answer is cut off; send a message to continue.'],
+  ['Restart the computer', 'End. The history stays.'],
+];
+---
+
+<Base {title} {description} jsonLd={homeJsonLd(description)} mainClass="landing">
+<meta slot="head" name="google-site-verification" content="GQ0ChpXaXgn-ay-RtEQB5XUsm_oMuYf6OT4868eIXxI">
+
+<section class="hero shell" aria-labelledby="hero-title">
+  <h1 id="hero-title">All your coding agents in one place. <span class="accent">See which one needs you.</span></h1>
+  <div class="hero-copy">
+    <p class="lede">Claude Code, Codex, Grok, Antigravity and OpenCode in one browser view on your own Mac or Linux machine. Answer from your desk or your phone.</p>
+    <div class="actions">
+      <a class="button" href="/install/">Install Pitline</a>
+      <a class="button button-quiet" href="#how">See how it works</a>
+    </div>
+    <p class="hero-meta">macOS and Linux. Works without an account. Free.</p>
+  </div>
+</section>
+
+<figure class="hero-shots shell">
+  <div class="hero-stage">
+    <picture class="hero-main">
+      <source media="(max-width: 700px)" srcset={heroPhone.srcSet.attribute} sizes="45vw" width="390" height="844">
+      <img src={heroDesktop.src} srcset={heroDesktop.srcSet.attribute} sizes="(max-width: 1296px) calc(100vw - 56px), 1200px" width="1200" height="750" alt="Pitline’s list of sample agents: two are marked “needs you” and one has finished." loading="eager" fetchpriority="high">
+    </picture>
+    <img class="hero-phone" src={heroApproval.src} srcset={heroApproval.srcSet.attribute} sizes="(max-width: 700px) 45vw, 236px" width="390" height="844" alt="The same agent on a phone, with the full command that waits for approval." loading="eager">
+  </div>
+  <figcaption>Sample sessions.</figcaption>
+</figure>
+
+<section class="section shell" id="how" aria-labelledby="how-title">
+  <h2 id="how-title">Answer without hunting through terminals</h2>
+  <div class="points">
+    <article>
+      <Shot src={inboxPhone} crop={[0, 172, 390, 228]} width="380px" caption={false} alt="The Inbox with sample requests: a question about a migration and an approval for a Bash command." />
+      <h3>The Inbox holds what waits on you</h3>
+      <p>Approvals, questions and plans arrive in one list, whichever agent sent them. Start with the one that blocks work.</p>
+    </article>
+    <article>
+      <Shot src={inbox} crop={[376, 225, 600, 350]} width="380px" caption={false} alt="A sample approval request showing the full test command, with Approve, Deny and Answer in terminal." />
+      <h3>Read before you approve</h3>
+      <p>A request shows the agent, the branch and the whole command. Approve it, or deny it and say why.</p>
+    </article>
+    <article>
+      <Shot src={terminal} crop={[368, 0, 740, 432]} width="380px" caption={false} alt="An agent’s terminal view in Pitline, with the switch between Stream and TUI above it." />
+      <h3>Use Chat or the agent’s own terminal</h3>
+      <p>Read and reply in Chat. Choose <strong>TUI</strong> above the conversation when you want the agent’s own interface.</p>
+    </article>
+  </div>
+  <p class="shots-note">Sample sessions. The terminal text is scripted.</p>
+</section>
+
+<section id="agents" class="section band" aria-labelledby="agents-title">
+  <div class="shell">
+    <h2 id="agents-title">Works with the agents you already use</h2>
+    <p class="section-lede">Pitline starts the agents installed on your machine, with your own accounts and plans.</p>
+    <div class="agent-grid">
+      {agents.map(({ name, href, text, limit }) => (
+        <article>
+          <h3><a href={href}>{name}</a></h3>
+          <p>{text}</p>
+          <p class="limit"><strong>Limit:</strong> {limit}</p>
+        </article>
+      ))}
+      <p class="agent-extra">Pi runs in a <a href="/docs/terminals/">Pitline terminal</a>, without Chat or approvals. For sessions you started elsewhere, see <a href="/docs/agents/">what each agent supports</a>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section shell" aria-labelledby="team-title">
+  <div class="split">
+    <div>
+      <h2 id="team-title">Let one agent hand work to another</h2>
+      <p>An agent can start a helper, send it messages and wait for the result. Claude Code can lead while Codex and Grok each take a part. The canvas shows who started whom.</p>
+      <p>Helpers use your own plans and count toward your usage. <a href="/docs/teams/">Set up a team</a>.</p>
+    </div>
+    <Shot src={canvas} crop={[525, 165, 730, 350]} width="620px" alt="The Team canvas: a sample lead agent connected to two helpers, beside three independent agents." />
+  </div>
+  <div class="extras">
+    <article class="extra-shot">
+      <Shot src={artifact} crop={[130, 230, 1310, 490]} width="580px" alt="A sample plan open for review in Pitline, with a comment beside it." />
+      <h3><a href="/docs/artifacts/">Artifacts</a></h3>
+      <p>Review a report, plan or mockup from an agent. Your comments go back to it.</p>
+    </article>
+    <article class="extra-shot">
+      <Shot src={usage} crop={[366, 85, 1074, 402]} width="580px" alt="The Usage screen with invented figures: limits for Claude Code, Codex and Grok." caption="Invented figures." />
+      <h3><a href="/docs/usage/">Usage</a></h3>
+      <p>See tokens, estimated cost, and what is left of your subscription limits.</p>
+    </article>
+    <article>
+      <h3><a href="/docs/jobs/">Jobs</a></h3>
+      <p>Agents run builds and tests in the background, and are told when they end.</p>
+    </article>
+    <article>
+      <h3><a href="/docs/schedules/">Schedules</a></h3>
+      <p>Run a script, message an agent or start a new one at a set time, once or on repeat.</p>
+    </article>
+  </div>
+</section>
+
+<section class="section band" aria-labelledby="local-title">
+  <div class="shell split">
+    <div>
+      <h2 id="local-title">Your machine does the work</h2>
+      <p>Pitline runs beside your agents. A phone or second computer connects straight to it over a private network such as Tailscale, and signs in with a token. <a href="/docs/phone-access/">Set up phone access</a>.</p>
+      <p><strong>Pitline sends nothing to us.</strong> Your agents still talk to their own companies, and a few features send data to services you use. <a href="/security/">See what leaves your machine and who can open Pitline</a>.</p>
+    </div>
+    <div>
+      <table class="survives">
+        <caption>With the Pitline service installed</caption>
+        <thead><tr><th scope="col">When you</th><th scope="col">Agents, terminals and jobs</th></tr></thead>
+        <tbody>
+          {survives.map(([event, result]) => <tr><th scope="row">{event}</th><td>{result}</td></tr>)}
+        </tbody>
+      </table>
+      <p class="fine">Pitline doesn’t keep the computer awake.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section shell narrow" aria-labelledby="vendors-title">
+  <h2 id="vendors-title">Already using Remote Control or the ChatGPT app?</h2>
+  <p>If you use one company’s agents, its own tool is the simpler choice. Claude Code’s <a href="https://code.claude.com/docs/en/remote-control">Remote Control</a> can serve several sessions and send notifications to your phone, and <a href="https://learn.chatgpt.com/docs/remote-connections">Codex works from the ChatGPT phone app</a> when the ChatGPT desktop app runs on a Mac or Windows computer. (Both pages checked December 23, 2026.) Pitline puts agents from several companies in one list and runs on Linux and macOS.</p>
+</section>
+
+<section id="faq" class="section shell faq-section" aria-labelledby="faq-title">
+  <h2 id="faq-title">Questions</h2>
+  <div class="faq-list">
+    <details>
+      <summary>Can I see sessions I started elsewhere?</summary>
+      <p>Yes, for Claude Code, Codex, Grok and Antigravity on the same machine. You can read their history and, in many cases, continue the conversation from Pitline. OpenCode sessions appear only when they use the same OpenCode server as Pitline. <a href="/docs/agents/">Compare the agents</a>.</p>
+    </details>
+    <details>
+      <summary>What happens if I don’t answer a request?</summary>
+      <p>The agent waits. A Claude Code background job can wait up to 7 days. In a Claude Code terminal, Claude asks there again after 10 minutes. <a href="/docs/approvals/">How approvals work</a>.</p>
+    </details>
+    <details>
+      <summary>Will I get a notification?</summary>
+      <p>In a desktop browser, yes, if you turn notifications on and leave a Pitline tab open in the background. They need <code>localhost</code> or HTTPS. Phone push isn’t available yet, so on a phone you open the Inbox to check.</p>
+    </details>
+    <details>
+      <summary>Is there an app, or a Windows version?</summary>
+      <p>No. On a phone you use the browser. Native phone apps are planned. There are builds for macOS and Linux, on Intel and ARM processors. We haven’t tried the ones for Intel Macs and for Linux on ARM on a real computer yet.</p>
+    </details>
+    <details>
+      <summary>Do I still pay for my agents?</summary>
+      <p>Yes. Your plans and usage charges stay with each agent’s company. Pitline doesn’t resell or replace them.</p>
+    </details>
+    <details>
+      <summary>How is Pitline licensed?</summary>
+      <p>The binaries are under Apache-2.0. The source code isn’t public.</p>
+    </details>
+    <details>
+      <summary>Is it ready for daily work?</summary>
+      <p>It is early software, so expect rough edges and read the <a href={site.releases}>release notes</a> before you update. If you <a href="/docs/update-and-remove/">remove it</a>, your agents and projects stay.</p>
+    </details>
+  </div>
+</section>
+
+<section class="closing shell" aria-labelledby="closing-title">
+  <h2 id="closing-title">Install Pitline</h2>
+  <p>Run this where your agents work.</p>
+  <Command label="Shell installer" code={installCommand} event="copy_install" />
+  <p>Then <a href="/install/">start the service and your first agent</a>.</p>
+</section>
+</Base>

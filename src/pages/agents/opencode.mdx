@@ -1,0 +1,60 @@
+---
+layout: ../../layouts/Page.astro
+title: "OpenCode in your browser with your other agents · Pitline"
+description: "Use OpenCode in a browser next to Claude Code and Codex: send messages, approve requests, and keep its terminal open at the same time."
+breadcrumb: OpenCode
+image: { src: /assets/share-opencode.png, alt: "OpenCode in your browser with your other agents. A sample list of agents in Pitline." }
+---
+
+# OpenCode in your browser, next to your other agents
+
+<p class="lede">Pitline connects to an OpenCode server on your own machine. You can chat with OpenCode and approve its requests in a browser, while its terminal shows the same session.</p>
+
+<div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
+
+## What you can do from Chat
+
+- Send messages and interrupt a running turn.
+- Answer a request with once, always or deny.
+- Keep Chat and the OpenCode terminal open on one session at the same time.
+- Read token use and pay-as-you-go cost in [Usage](/docs/usage/).
+
+## What you can’t do yet
+
+- **Steer it mid-turn.** Interrupt it, or wait for the turn to end before you send a correction.
+- **Change the model or effort from Chat.** Set the model in OpenCode itself, as its [model documentation](https://opencode.ai/docs/models/) describes (checked December 23, 2026).
+- **Answer its questions, see plans, attach images or fork** from Chat.
+
+## Which OpenCode sessions appear
+
+Pitline runs its own OpenCode server at `127.0.0.1:4196` and lists the sessions on it. Those you didn’t start in Pitline are read-only. Sessions that use another OpenCode server don’t appear.
+
+## Start OpenCode in Pitline
+
+1. [Install OpenCode](https://opencode.ai/docs/) and connect it to a model provider.
+2. [Install Pitline](/install/) on the same machine and open it.
+3. Choose **＋ Agent**, then `opencode · JSON stream` under **Agent**.
+4. Pick the project under **Launch folder** and choose the start button. Send a task in Chat, and choose `TUI` in the switch when you want the OpenCode terminal.
+
+## Questions
+
+<div class="faq-list">
+<details>
+<summary>Why is there no limit bar for OpenCode in Usage?</summary>
+
+Usage shows subscription limits for Claude Code, Codex, Antigravity and Grok. For OpenCode it shows pay-as-you-go cost, estimated from the tokens you used.
+
+</details>
+<details>
+<summary>Can another agent start OpenCode as a helper?</summary>
+
+Not with Pitline’s built-in presets. Those cover Claude Code, Codex, Grok, Antigravity and Pi. You start OpenCode sessions yourself, from the browser.
+
+</details>
+</div>
+
+<p class="next">
+
+Next: [compare what each agent supports](/docs/agents/) or [work with terminals](/docs/terminals/).
+
+</p>

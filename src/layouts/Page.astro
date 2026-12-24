@@ -1,0 +1,39 @@
+---
+// Layout for Markdown pages in src/pages. Frontmatter: title, description, and optionally
+// image, noindex and breadcrumb (this page's name in the breadcrumb trail).
+// Articles in /guides/ and /compare/ set `checked`, the day their facts were checked. They get
+// their heading, breadcrumb and date from here, so their text starts without a # heading.
+import Base from './Base.astro';
+import { articleJsonLd, breadcrumbJsonLd } from '../data/jsonld.mjs';
+import { sections, site } from '../data/site.mjs';
+
+const { title, description, image, noindex, breadcrumb, checked } = Astro.props.frontmatter;
+const path = Astro.url.pathname;
+const home = { name: 'Home', path: '/' };
+const section = checked && sections.find((entry) => path.startsWith(entry.path));
+const isIndex = section?.path === path;
+const day = checked && new Date(checked);
+const date = day && day.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' });
+
+let jsonLd;
+if (section) {
+  const trail = [home, { name: section.label, path: section.path }];
+  if (!isIndex) trail.push({ name: title, path });
+  jsonLd = articleJsonLd({ title, description, path, trail, modified: day.toISOString().slice(0, 10) });
+} else if (breadcrumb) {
+  jsonLd = breadcrumbJsonLd([home, { name: breadcrumb, path }]);
+}
+const fullTitle = `${title} · ${site.name}`;
+const pageTitle = section && !title.includes(site.name) && fullTitle.length <= 65 ? fullTitle : title;
+---
+
+<Base title={pageTitle} type={section ? 'article' : 'website'} markdown={section && 'index.md'} mainClass={section && 'page prose article'} {description} {image} {noindex} {jsonLd}>
+  {section && (
+    <>
+      {!isIndex && <p class="crumb"><a href={section.path}>{section.label}</a></p>}
+      <h1>{title}</h1>
+      <p class="checked">Checked <time datetime={day.toISOString().slice(0, 10)}>{date}</time></p>
+    </>
+  )}
+  <slot />
+</Base>

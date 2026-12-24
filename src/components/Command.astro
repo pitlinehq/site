@@ -1,0 +1,15 @@
+---
+// A labelled command with a copy button, for marketing pages.
+// Documentation uses fenced code blocks instead: ```sh title="Label"
+interface Props {
+  label: string;
+  code: string;
+  /** Analytics event to count when the command is copied. */
+  event?: string;
+}
+const { label, code, event } = Astro.props;
+---
+
+<div class="cmd" data-copy data-event={event}><span class="command-label">{label}</span><pre><code>{code}</code></pre><button type="button" class="copy-btn" aria-label={`Copy ${label.toLowerCase()}`}>Copy</button></div>
+
+<script src="../scripts/copy.js"></script>

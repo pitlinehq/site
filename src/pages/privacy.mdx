@@ -1,0 +1,63 @@
+---
+layout: ../layouts/Page.astro
+title: "Privacy — Pitline Inc."
+description: "What Pitline sends and to whom: nothing goes to Pitline Inc. A few features send data to your agents' vendors, OpenAI or services you set up."
+---
+
+import AnalyticsSwitch from '../components/AnalyticsSwitch.astro';
+import DataTable from '../components/DataTable.astro';
+import { privacyEffectiveDate } from '../data/notices.mjs';
+
+# Privacy
+
+Effective date: {privacyEffectiveDate}. This notice is from Pitline Inc. (“Pitline,” “we”), a Delaware corporation. It covers the Pitline software you install on your computer and the website pitline.dev.
+
+## The Pitline software
+
+**Pitline sends nothing to us.** It has no analytics, telemetry, crash reports or update checks, and it works without an account. Your sessions, terminals, approvals and settings are stored on the computer that runs Pitline. We have no access to them.
+
+Some data does leave your computer, for other companies or for services you choose:
+
+<DataTable />
+
+These companies handle the data under their own terms and the account you have with them.
+
+When you open Pitline from another device, the connection goes directly to your computer over the network you chose. It does not pass through us.
+
+You download Pitline from GitHub Releases at [github.com/pitlinehq/releases](https://github.com/pitlinehq/releases/releases). GitHub’s privacy terms apply to that download.
+
+## This website (pitline.dev only)
+
+pitline.dev is a static company site. We do not ask you to create an account here. We do not run a login, payment form, or newsletter signup on these pages.
+
+We use Google Search Console to understand how pitline.dev appears in search; it does not receive your agent sessions. The site runs on Amazon Web Services (AWS). Our access logs record the page, the time, your browser and the page that linked here, but not your IP address, and we delete them after 90 days. AWS processes your IP address to deliver the page, under its own terms. The Pitline client remains separate from this website and contains no analytics.
+
+### Google Analytics
+
+We use Google Analytics on this website to count visits and to see which pages help.
+
+**When it does not run.** If your device’s time zone is in Europe, or we can’t tell where it is, nothing from Google loads and no cookie is set. This is meant to leave out visitors in the European Economic Area, the United Kingdom and Switzerland. It also doesn’t run if your browser sends a Global Privacy Control or Do Not Track signal. The time zone is only a guess: if you are in one of these places and your device is set to a zone elsewhere, you can turn Google Analytics off below.
+
+**What Google receives otherwise.** The page you open and the page that linked to it, your browser and operating system with their versions, the brand and model of your device, its screen size and language, how long you use the page and how far you scroll, which links to other websites you follow, and whether you copy the install command. Google works out your approximate location, down to the city, from your IP address. It says that Google Analytics does not store the IP address. We have turned off Google signals and personalized advertising, and we don’t use this data for ads.
+
+**Cookies.** Google Analytics sets two cookies, `_ga` and `_ga_7K1BB9DV9H`, so that several visits from one browser count as one visitor. They end at most one year after your last visit.
+
+**Who gets it, and for how long.** Google processes the data for us, and we see the reports. Data about single visits is deleted after 14 months. Totals, such as visits per page, stay longer. Google explains [how it uses information from sites that use its services](https://policies.google.com/technologies/partner-sites).
+
+**How to turn it off.**
+
+<AnalyticsSwitch />
+
+This works for the browser you are using. It also deletes the two cookies and stores your choice in this browser. If you clear the browser’s data for this site, turn it off again.
+
+## Email
+
+If you write to [max@pitline.dev](mailto:max@pitline.dev), we use your message to respond. We do not sell contact details.
+
+## What we are not claiming
+
+A cloud subscription and a mobile app are planned. They are not available yet. When they exist, we will update this notice before collecting account or device data for those products.
+
+## Contact
+
+Pitline Inc., [max@pitline.dev](mailto:max@pitline.dev).

@@ -1,0 +1,14 @@
+---
+import Search from 'virtual:starlight/components/Search';
+import Logo from '../Logo.astro';
+import { headerLinks } from '../../data/site.mjs';
+---
+
+<div class="docs-header">
+  <a class="docs-brand" href="/" aria-label="Pitline home"><Logo /></a>
+  <div class="docs-search"><Search /></div>
+  <nav class="docs-nav" aria-label="Main navigation">
+    {headerLinks.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
+    <a class="docs-button" href="/install/">Install</a>
+  </nav>
+</div>

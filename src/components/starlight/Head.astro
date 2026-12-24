@@ -1,0 +1,21 @@
+---
+import SeoHead from '../SeoHead.astro';
+import { articleJsonLd } from '../../data/jsonld.mjs';
+
+const { title, seoTitle, description, image } = Astro.locals.starlightRoute.entry.data;
+const path = Astro.url.pathname;
+const trail = [
+  { name: 'Home', path: '/' },
+  { name: 'Docs', path: '/docs/' },
+];
+if (path !== '/docs/') trail.push({ name: title, path });
+---
+
+<SeoHead
+  title={seoTitle ?? `${title} · Pitline docs`}
+  description={description ?? ''}
+  {image}
+  type="article"
+  markdown={`${path}index.md`}
+  jsonLd={articleJsonLd({ title, description, path, trail })}
+/>

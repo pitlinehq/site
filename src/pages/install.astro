@@ -1,0 +1,122 @@
+---
+import Base from '../layouts/Base.astro';
+import Command from '../components/Command.astro';
+import Shot from '../components/Shot.astro';
+import { macServiceNote } from '../data/notices.mjs';
+import { installCommand, site } from '../data/site.mjs';
+import session from '../assets/shots/diff-desktop.webp';
+
+const systems = [
+  { os: 'macos', name: 'macOS', config: '~/Library/Application Support/pitline/config.toml' },
+  { os: 'linux', name: 'Linux', config: '~/.config/pitline/config.toml' },
+];
+const service = 'pitline install-service';
+---
+
+<Base
+  title="Install Pitline on macOS or Linux"
+  description="Install Pitline with one command, start its service and open your first coding agent in the browser. Shows what you should see after each step."
+>
+  <h1>Install Pitline on macOS or Linux</h1>
+  <p class="lede">One command installs Pitline, a second starts it, and then you open it in your browser. You don’t need a Pitline account.</p>
+  <p>Before you start, install at least one coding agent on the same machine and sign in to it: <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, <a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a>, <a href="https://docs.grok.com/build/overview">Grok</a>, <a href="https://antigravity.google/docs/install/?tab=cli">Antigravity</a> or <a href="https://opencode.ai/docs/">OpenCode</a>. Pitline uses that installation and account.</p>
+
+  <div class="os-tabs" role="tablist" aria-label="Operating system">
+    {systems.map(({ os, name }, index) => (
+      <button type="button" class:list={['os-tab', index === 0 && 'is-active']} role="tab" id={`tab-${os}`} aria-selected={String(index === 0)} aria-controls={`panel-${os}`} data-os={os} tabindex={index === 0 ? undefined : -1}>{name}</button>
+    ))}
+  </div>
+
+  {systems.map(({ os, name, config }, index) => (
+    <section class:list={['os-panel', index === 0 && 'is-active']} role="tabpanel" id={`panel-${os}`} aria-labelledby={`tab-${os}`} tabindex="0">
+      <p class="os-name">{name}</p>
+      <h2>1. Install the program</h2>
+      <p>Run this in a terminal:</p>
+      <Command label="Shell installer" code={installCommand} event="copy_install" />
+      <p class="result"><strong>You should see</strong> <code>installing to</code> with a folder, then <code>everything's installed!</code></p>
+      <p>The installer checks the download against a SHA-256 checksum. It puts the program in <code>~/.local/bin</code> and, if your shell doesn’t find it there yet, adds a line to your shell startup files. Open a new terminal, then check that your shell finds it:</p>
+      <Command label="Find the program" code="command -v pitline" />
+      <p class="result"><strong>You should see</strong> the path of the program. If nothing appears, the folder isn’t on your PATH yet.</p>
+      <details>
+        <summary>If the installer stops with an error</summary>
+        <p>A version you already have stays as it was.</p>
+        <ul>
+          <li><code>failed to download</code>: the archive couldn’t be fetched. The line above it says why. Run the command again.</li>
+          <li><code>checksum mismatch</code>: the archive isn’t the published one, and nothing was installed. Run the command again, and <a href="/contact/">tell us</a> if it happens twice.</li>
+          <li><code>cannot check the download</code>: your system has no program to compare the checksum. The installer changed nothing.</li>
+          <li>Only <code>curl: (22)</code> with <code>404</code>: the installer itself wasn’t found.</li>
+        </ul>
+      </details>
+      <details>
+        <summary>Change the folder, or leave the PATH alone</summary>
+        <p>Set <code>PITLINE_INSTALL_DIR</code> to install somewhere else. Set <code>PITLINE_NO_MODIFY_PATH=1</code> to keep your startup files as they are. Put either one directly before <code>sh</code> at the end of the command. Set the folder again for every update, or the update goes to <code>~/.local/bin</code> and you have two copies.</p>
+      </details>
+      {os === 'linux' && (
+        <details>
+          <summary>Which Linux build you get</summary>
+          <p>There are builds for x86_64 and ARM64. We haven’t tried the ARM64 builds on a real ARM computer yet. With glibc 2.35 or newer the installer picks the standard build. On older systems it picks a static build by itself, so you don’t have to choose.</p>
+        </details>
+      )}
+      <details>
+        <summary>Install by hand</summary>
+        {os === 'macos' && <p>On a Mac, use the install command above instead. Pitline isn’t signed with an Apple Developer ID yet, so macOS blocks a copy you downloaded in a browser, even after you unpack the archive. The install command isn’t affected. To use a blocked copy anyway, compare its checksum first. Then run <code>xattr -d com.apple.quarantine</code> with the path of the program, or try to start it once and choose <strong>Open Anyway</strong> in <strong>System Settings &gt; Privacy &amp; Security</strong>.</p>}
+        <p>Download the archive for your system from the <a href={`${site.releases}/latest`}>latest release</a>, compare its checksum, and put <code>pitline</code> in a folder on your PATH.{os === 'linux' && <> The standard build needs glibc 2.34 or newer. On older systems use the build whose name ends in <code>linux-musl</code>.</>}</p>
+      </details>
+
+      <h2>2. Start the service</h2>
+      <Command label="Start Pitline and keep it running" code={service} />
+      <p>It asks <strong>Who can open Pitline?</strong> Press Enter for <strong>Only this computer</strong>. You can <a href="/docs/phone-access/">add your phone later</a>.</p>
+      <p class="result"><strong>You should see</strong> {os === 'macos' ? <><code>Installed:</code> with two files, <code>Reloaded daemon via launchctl</code></> : <><code>Installed:</code> with two files, <code>Restarted daemon via systemctl --user</code></>}, and at the end <code>The daemon is running at http://127.0.0.1:7337</code>.</p>
+      {os === 'macos' ? (
+        <>
+          <p>The two launchd agents are Pitline itself and its keeper, a small process that holds your terminals open while Pitline restarts. They run while you are logged in to the Mac’s desktop. If you are connected only over SSH, the command fails. {macServiceNote}</p>
+          <details>
+            <summary>What macOS may ask you</summary>
+            <p>We haven’t seen these messages with Pitline on a Mac yet. We expect them from Apple’s documentation.</p>
+            <ul>
+              <li><strong>A background item was added.</strong> Leave Pitline turned on in <a href="https://support.apple.com/guide/mac-help/mtusr003/mac">System Settings &gt; General &gt; Login Items &amp; Extensions</a>, or the service doesn’t run.</li>
+              <li><strong>Access to Desktop, Documents or Downloads.</strong> Pitline looks for projects in your home folder if you have no <code>~/code</code> folder, and your agents may work in these folders.</li>
+              <li><strong>Access to the local network.</strong> This can appear when an agent or terminal connects to <a href="https://developer.apple.com/documentation/technotes/tn3179-understanding-local-network-privacy">another device on your network</a>. Opening Pitline from your phone doesn’t need it.</li>
+              <li><strong>Incoming connections.</strong> Only if the Mac’s firewall is on. Allow them if you want to <a href="/docs/phone-access/">use your phone</a>.</li>
+            </ul>
+          </details>
+        </>
+      ) : (
+        <p>The two systemd user services are Pitline itself and its keeper, a small process that holds your terminals open while Pitline restarts. The command also tries to turn on linger, so that Pitline starts at boot and stays up after you log out. If that is refused, it prints the command to run. Without systemd, run <code>pitline run</code> in a terminal instead; terminals then end when Pitline stops.</p>
+      )}
+      <Command label="Check the installation" code="pitline doctor" />
+      <p class="result"><strong>You should see</strong> a check mark beside <code>keeper</code>, <code>daemon</code> and <code>local server</code>.</p>
+      <p>Now <a href="http://127.0.0.1:7337">open Pitline on this computer</a>. Its address is <code>http://127.0.0.1:7337</code>. The sidebar shows the badge <strong>Local only</strong>.</p>
+      <p class="fine">Settings are in <code>{config}</code>.</p>
+    </section>
+  ))}
+
+  <section id="first-session">
+    <h2>3. Start your first agent</h2>
+    <ol>
+      <li>Choose <strong>＋ Agent</strong>.</li>
+      <li>Under <strong>Agent</strong>, pick the entry for your agent: <code>Claude · JSON stream</code>, <code>Codex · JSON stream</code>, <code>Grok · ACP</code>, <code>Antigravity · ACP</code> or <code>opencode · JSON stream</code>. The list shows only the agents Pitline finds on this machine.</li>
+      <li>Pick your project under <strong>Launch folder</strong>. Leave <strong>Open with</strong> on <strong>JSON stream</strong> or <strong>ACP</strong>, which opens the session in Chat.</li>
+      <li>Choose the start button, for example <strong>Start Claude</strong>, and send a small task such as “Explain how this project is organized.”</li>
+    </ol>
+    <p class="result"><strong>You should see</strong> the agent in the sidebar and its answer in Chat. If it needs permission, a request with the command appears there and in the <strong>Inbox</strong>.</p>
+    <Shot src={session} width="736px" zoom="bottom" alt="A sample Codex session in Pitline, selected in the sidebar, with its file changes and summary in Chat." />
+    <p>If your project isn’t in the list, <a href="/docs/troubleshooting/">add its folder as a launch root</a>.</p>
+  </section>
+
+  <section>
+    <h2>4. Open it on your phone</h2>
+    <p>Connect the phone and the computer to the same private network, then let Pitline listen on that network with a sign-in token. <a href="/docs/phone-access/">Follow the phone access steps</a>.</p>
+  </section>
+
+  <section>
+    <h2>Next</h2>
+    <ul>
+      <li><a href="/docs/start/">Your first session, step by step</a></li>
+      <li><a href="/docs/update-and-remove/">Update or remove Pitline</a></li>
+      <li><a href="/docs/troubleshooting/">Fix a problem</a>, or <a href="/contact/">write to us</a></li>
+    </ul>
+  </section>
+</Base>
+
+<script src="../scripts/os-tabs.js"></script>

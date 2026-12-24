@@ -1,0 +1,67 @@
+---
+layout: ../../layouts/Page.astro
+title: "Follow and approve Grok CLI in your browser · Pitline"
+description: "Send Grok messages from a browser or phone, approve its requests, change its model and follow its plan, alongside your other coding agents."
+breadcrumb: Grok
+image: { src: /assets/share-grok.png, alt: "Follow and approve Grok CLI in your browser. A sample team of agents in Pitline." }
+---
+
+import Shot from '../../components/Shot.astro';
+import team from '../../assets/shots/overview-desktop.webp';
+
+# Follow and approve Grok CLI in your browser
+
+<p class="lede">Pitline runs Grok on your machine and shows the conversation in a browser. You can send messages, approve or deny its requests, and use it as a helper for another agent.</p>
+
+<div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
+
+<Shot src={team} width="min(1200px, 100vw)" zoom="top" eager alt="A sample team in Pitline: a Claude Code lead gives the limiter to Codex and a load test to Grok, which is listed below it in the sidebar." caption="The lead agent gives Grok the load test." />
+
+## Grok started from Pitline
+
+- **Requests:** approve or deny them in Chat or in the Inbox.
+- **Messages:** steer Grok while it works, or interrupt it.
+- **Model and effort:** change both from the message box.
+- **Plan:** see the steps Grok sets itself. There is nothing to approve or reject there.
+- **Terminal:** the switch reads `ACP` and `TUI`. The conversation runs in one of them at a time.
+
+## Grok already running elsewhere
+
+Pitline lists Grok sessions from the same machine with their live history. To write to one, choose **Continue in chat**. That moves the conversation to Pitline. If a Grok terminal has it open, the terminal closes and an answer in progress stops, so wait for Grok to finish first.
+
+You can’t approve requests for a session that stays in its own terminal.
+
+## Start Grok in Pitline
+
+1. [Install Grok’s command-line tool](https://docs.grok.com/build/overview) and sign in on the machine that runs Pitline.
+2. [Install Pitline](/install/), open it and choose **＋ Agent**.
+3. Pick `Grok · ACP` under **Agent**, and your project under **Launch folder**.
+4. Choose **Start Grok**. Chat opens, and the first message you send starts the work.
+
+## Limits
+
+- When Grok asks a question with choices, you can’t answer it from Chat.
+- You can’t attach images or fork a Grok conversation.
+
+## Questions
+
+<div class="faq-list">
+<details>
+<summary>How do I give Grok a part of a bigger task?</summary>
+
+Ask the agent that leads the work to start Grok as a helper. It uses `pitline launch grok` with a prompt, and gets the result when Grok is done. See [teams](/docs/teams/).
+
+</details>
+<details>
+<summary>Can I see how much of my Grok plan is left?</summary>
+
+Yes. The [Usage screen](/docs/usage/) shows your Grok limit, and whether you use it faster than it resets.
+
+</details>
+</div>
+
+<p class="next">
+
+Next: [set up a team](/docs/teams/) or [see how other agents compare](/docs/agents/).
+
+</p>

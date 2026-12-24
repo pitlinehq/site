@@ -1,0 +1,25 @@
+---
+// Every marketing page: shared head, header and footer around one <main>.
+import '../styles/site.css';
+import type { ComponentProps } from 'astro/types';
+import SeoHead from '../components/SeoHead.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+
+type Props = ComponentProps<typeof SeoHead> & { mainClass?: string };
+const { mainClass = 'page prose', ...head } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <SeoHead {...head} />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <SiteHeader />
+    <main class={mainClass} id="main-content"><slot /></main>
+    <SiteFooter />
+  </body>
+</html>
