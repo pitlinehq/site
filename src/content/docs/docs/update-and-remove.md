@@ -15,6 +15,8 @@ To keep your own copy of the database, make it before you run the installer. The
 pitline db vacuum-into ~/pitline-backup.sqlite
 ```
 
+v0.1.0-rc.1 does not have this command. Pitline still saves its own copy during the update, as described below.
+
 The copy contains your conversations and is not encrypted. Keep it in a private place.
 
 Before an update that changes the database, Pitline also saves a copy itself, in `~/.local/share/pitline/backups` on Linux or `~/Library/Application Support/pitline/backups` on macOS. It keeps the last two.
@@ -27,6 +29,8 @@ Before an update that changes the database, Pitline also saves a copy itself, in
    ```sh frame="none"
    pitline approvals
    ```
+
+   v0.1.0-rc.1 does not have this command either.
 
 3. Run the [installer](/install/) again. If you chose your own folder with `PITLINE_INSTALL_DIR`, set it again, or you get a second copy in `~/.local/bin`.
 
