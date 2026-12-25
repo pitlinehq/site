@@ -1,0 +1,121 @@
+---
+title: Agents on several computers
+description: "Show and start the agents of your other Mac and Linux computers in one Pitline, over a private network. The steps, the checks and the limits."
+sidebar:
+  label: Several computers
+---
+
+One Pitline can show and start agents on your other Mac and Linux computers. The one whose page you open in the browser is the main computer; the others are joined to it. To open Pitline from another device, you don't need this: see [phone and other devices](/docs/phone-access/).
+
+This is new, and you set it up in a terminal. We have tested it between Linux computers, and only briefly on a Mac: one with Apple silicon as the joined computer, with Claude Code.
+
+You need Pitline [installed](/install/) on both computers and a private network between them, such as [Tailscale](https://tailscale.com/download). On the computer you want to join, install only the program: do not run `pitline install-service` there.
+
+## Prepare the main computer
+
+1. Find its private address. With Tailscale, run `tailscale ip -4`.
+2. Add an address for joined computers to the [configuration file](/docs/configuration/#find-the-file), with your own address and a free port:
+
+   ```toml title="config.toml on the main computer"
+   [master]
+   node_bind = "100.101.102.103:7447"
+   ```
+
+3. Restart Pitline. The address works only after that:
+
+   ```sh frame="none"
+   pitline install-service --yes
+   ```
+
+4. Create a login for the other computer. On Linux, do this in an ordinary terminal window, not in one inside Pitline:
+
+   ```sh frame="none"
+   pitline node pair --label laptop
+   ```
+
+It prints a token, shown only once, and the command for the other computer.
+
+## Join the other computer
+
+Copy the `pitline node install-service` command that `pair` printed and run it on the other computer. Add `--launch-root` with the folder in which agents may start. It then looks like this:
+
+```sh frame="none"
+pitline node install-service --master 'ws://100.101.102.103:7447/node/v1/connect' --node-id NODE_ID --allow-insecure-ws --token-stdin --launch-root ~/code
+```
+
+Enter the token when it asks. You should see `Installed:` with two files, and then `connected: yes`.
+
+Pitline now runs there as a background service. It connects again by itself after a reboot, after a restart of the main computer's Pitline and after a lost network.
+
+`--allow-insecure-ws` is there because Pitline does not encrypt this connection itself. Tailscale does. On another private network it is not encrypted, so use only one you trust, and never a public address.
+
+To start an agent there, choose **＋ Agent** on the main computer. Under **Machine**, pick the other computer instead of **This Machine**.
+
+To change the folders later, run this on the joined computer. You do not have to pair again. The folders you give replace the earlier ones:
+
+```sh frame="none"
+pitline node install-service --launch-root ~/code
+```
+
+## Check the connection
+
+On the main computer:
+
+```sh frame="none"
+pitline node ls
+```
+
+The list shows each computer and its status. One that stops answering becomes `reconnecting` after about 30 seconds and `offline` a minute later. On the joined computer, `pitline node service-status` shows the same from its side, with the reason if it is not connected.
+
+## Disconnect
+
+On the joined computer, remove the service. Its settings and token stay:
+
+```sh frame="none"
+pitline node uninstall-service
+```
+
+This can stop the agents that Pitline runs there. If there are any, the command says so and asks first.
+
+To shut the computer out for good, run this on the main computer:
+
+```sh title="Replace NODE_ID"
+pitline node revoke NODE_ID
+```
+
+## When it does not connect
+
+| You see | Do this |
+| --- | --- |
+| `Nothing was paired` | The message says what is wrong with `node_bind` or the address. Change it, restart Pitline and pair again. |
+| `the input is not a node token` | The token was not copied completely. |
+| `master rejected node authentication (HTTP 401)` | The id or the token is wrong, or the login was revoked. Pair again and run the new command. |
+| `Connection refused` | Check the address, the port and that you restarted Pitline after adding `node_bind`. The joined computer keeps trying. |
+| `They cannot work together` | The two Pitline versions are too far apart. The message names the computer to update. It then connects by itself. |
+| `this computer already runs the main Pitline service` | A computer is either the main one or a joined one. The message names the command to run first. |
+
+## Limits
+
+**When the connection or the service stops**
+
+- If the connection drops, for example because the joined computer sleeps, messages waiting for its agents end and are not sent later. The sender is told.
+- After more than a short break, an open terminal of that computer stays on `The stream ended unexpectedly`. Click **Reconnect** in it.
+- **Restarting the service on the joined computer cuts off its agents in terminals.** They keep running, but Pitline no longer lists or controls them. Archiving such a card reports success, but the agent still runs, so stop it on that computer. Running `pitline node install-service` again also restarts the service. It asks before it cuts them off.
+
+**Agents on a joined computer**
+
+- Start Claude through Pitline. If you start it by hand in a shell there, it shows up as a card but can't get messages yet.
+- An agent there can't close the agents it started, and `pitline launch --foreground` starts a chat instead of a terminal. Close agents on the page. A chat you close there disappears from the page, but its program keeps running until Pitline's service restarts there.
+- Grok and Antigravity can be shown as idle while they work.
+- Agents start only in the folders you gave with `--launch-root`.
+- [Agent browsers](/docs/agent-browsers/) work only on the main computer.
+- A joined computer may use a [secret](/docs/secrets/) only if you allow it for that secret.
+
+**Requests**
+
+- Claude's own multiple-choice questions and plan approvals in a terminal there, and permission requests of Claude background jobs started outside Pitline, are answered in Claude itself.
+- Other permission requests of Claude in a terminal need `remote_approval = "on"`, as on the main computer: see [approvals](/docs/approvals/#approve-claude-sessions-you-started-elsewhere).
+
+If something does not work, [tell us](/contact/) what you tried.
+
+Next: [phone access](/docs/phone-access/), or see [every node command](/docs/cli/#several-computers).

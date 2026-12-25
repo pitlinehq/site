@@ -84,7 +84,7 @@ export const footerLinks = [
 // Documentation sidebar. Each item is a file in src/content/docs/docs/.
 export const docsGroups = [
   { label: 'Start', items: ['index', 'start', 'agents'] },
-  { label: 'Everyday use', items: ['approvals', 'phone-access', 'terminals', 'artifacts', 'usage'] },
+  { label: 'Everyday use', items: ['approvals', 'phone-access', 'several-computers', 'terminals', 'artifacts', 'usage'] },
   { label: 'Agents and automation', items: ['teams', 'team-blueprints', 'jobs', 'schedules', 'agent-tools', 'secrets', 'agent-browsers', 'image-descriptions'] },
   { label: 'Reference', items: ['configuration', 'cli', 'troubleshooting', 'update-and-remove'] },
 ];
