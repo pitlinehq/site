@@ -1,7 +1,7 @@
 // Runs after the pages are built: checks every title and description, then writes
 // sitemap.xml, llms.txt, a Markdown copy of each documentation page and article, and the forwards.
 import { execFileSync } from 'node:child_process';
-import { existsSync, globSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { docsGroups, forwards, sections, site } from '../data/site.mjs';
@@ -152,6 +152,9 @@ export default function siteFiles() {
             `<!DOCTYPE html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>This page has moved</title><meta http-equiv="refresh" content="0; url=${to}"><link rel="canonical" href="${abs(to)}"></head><body><h1>This page has moved</h1><p><a href="${to}">Go to ${abs(to)}</a></p></body></html>\n`,
           );
         }
+        // Pagefind also writes its own search boxes. The site has Starlight's and loads none of them.
+        for (const file of globSync('pagefind/pagefind-*ui.{js,css}', { cwd: dist })) rmSync(join(dist, file));
+
         logger.info(`${pages.length} pages checked; sitemap.xml, llms.txt, Markdown copies and forwards written.`);
       },
     },
