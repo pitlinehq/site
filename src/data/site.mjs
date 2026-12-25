@@ -29,12 +29,12 @@ export const forwards = {
   '/terms.html': '/terms/',
 };
 
-/**
- * Our accounts elsewhere, shown in the footer and on /contact/. Only accounts that exist.
- * One entry: { label: 'X', href: 'https://x.com/…', icon: 'x.com' }. Icon names: https://starlight.astro.build/reference/icons/
- * @type {{ label: string, href: string, icon: import('@astrojs/starlight/types').StarlightIcon }[]}
- */
-export const social = [];
+/** Our accounts elsewhere, for the footer, /contact/ and the Organization data. Only accounts that exist. */
+export const social = [
+  { label: 'X', href: 'https://x.com/pitlinehq' },
+  { label: 'YouTube', href: 'https://www.youtube.com/@pitlinehq' },
+  { label: 'Bluesky', href: 'https://bsky.app/profile/pitlinehq.bsky.social' },
+];
 
 export const agents = [
   { label: 'Claude Code', href: '/agents/claude-code/' },

@@ -1,15 +1,8 @@
 ---
-// The accounts in `social`, src/data/site.mjs. Shows nothing while that list is empty.
-import { Icon } from '@astrojs/starlight/components';
+// The accounts in `social`, src/data/site.mjs, as a sentence. Shows nothing while that list is empty.
 import { social } from '../data/site.mjs';
+
+const between = (left) => (left === 0 ? '' : left === 1 ? ' and ' : ', ');
 ---
 
-{social.map(({ label, href, icon }) => <><a class="social" href={href} rel="me"><Icon name={icon} size="1.1em" />{label}</a>{' '}</>)}
-
-<style>
-  .social {
-    display:inline-flex;
-    align-items:center;
-    gap:7px;
-  }
-</style>
+{social.length > 0 && <p>Pitline is also on {social.map(({ label, href }, index) => <Fragment><a href={href} rel="me">{label}</a>{between(social.length - 1 - index)}</Fragment>)}.</p>}

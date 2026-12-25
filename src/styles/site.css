@@ -1136,12 +1136,6 @@ th {
   left:-9999px;
 }
 
-.social-list {
-  display:flex;
-  flex-wrap:wrap;
-  gap:6px 26px;
-}
-
 /* The tabs show one system at a time only when scripts can switch them. */
 @media not (scripting:none) {
   .os-panel:not(.is-active),.os-panel .os-name {

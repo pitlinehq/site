@@ -1,5 +1,4 @@
 ---
-import SocialLinks from './SocialLinks.astro';
 import { agents, footerLinks, site, social } from '../data/site.mjs';
 ---
 
@@ -10,7 +9,9 @@ import { agents, footerLinks, site, social } from '../data/site.mjs';
   <nav aria-label="Agents">
     {agents.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
   </nav>
-  {social.length > 0 && <nav aria-label="Pitline elsewhere"><SocialLinks /></nav>}
+  {social.length > 0 && <nav aria-label="Pitline elsewhere">
+    {social.map(({ label, href }) => <><a href={href} rel="me">{label}</a>{' '}</>)}
+  </nav>}
   <div class="footer-meta">
     <div>{site.company}, {site.companyKind}</div>
     <div>© 2026 {site.company}</div>

@@ -6,7 +6,6 @@ description: "Contact Pitline Inc., a Delaware corporation. Ask a question or re
 
 import ContactForm from '../components/ContactForm.astro';
 import SocialLinks from '../components/SocialLinks.astro';
-import { social } from '../data/site.mjs';
 
 # Contact
 
@@ -20,6 +19,6 @@ Start with the [troubleshooting guide](/docs/troubleshooting/). If you need help
 
 <ContactForm />
 
-{social.length > 0 && <p class="social-list"><SocialLinks /></p>}
+<SocialLinks />
 
 This is our public company site. The Pitline client is separate software you run on your own machine. It does not send analytics or telemetry to us; the website’s data practices are described in our [privacy notice](/privacy/).
