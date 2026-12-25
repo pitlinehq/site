@@ -1,7 +1,7 @@
 // Statements that change with a release or a legal review. Each is used by the pages named beside it.
 
 /** /privacy/: set to the release date before the site is published. */
-export const privacyEffectiveDate = 'December 23, 2026';
+export const privacyEffectiveDate = 'December 25, 2026';
 
 /** /security/: the one statement about file permissions. Check it against every release. */
 export const filePermissionLimit =

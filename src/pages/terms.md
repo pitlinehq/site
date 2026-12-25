@@ -6,7 +6,7 @@ description: "The terms for using pitline.dev, run by Pitline Inc., and the lice
 
 # Terms
 
-Effective date: September 25, 2026. These terms cover the public website at pitline.dev, operated by Pitline Inc., a Delaware corporation.
+Effective date: December 25, 2026. These terms cover the public website at pitline.dev, operated by Pitline Inc., a Delaware corporation.
 
 ## The site
 
@@ -14,7 +14,7 @@ This site describes Pitline: software for watching, controlling, and approving A
 
 ## The software
 
-The Pitline client is early software you run locally. It does not include analytics, telemetry, or other data collection by Pitline Inc. The Pitline client is licensed under the Apache License, Version 2.0; that license, not this page, governs your use of the software. Each release archive includes the LICENSE. We provide the software “as is,” without warranties of merchantability, fitness, or non-infringement, to the extent Delaware law allows.
+The Pitline client is early software you run locally. It does not include analytics, telemetry, or other data collection by Pitline Inc. The Pitline client is licensed under the Apache License, Version 2.0; that license, not this page, governs your use of the software. Each release archive includes the LICENSE, NOTICE and THIRD-PARTY-NOTICES files. We provide the software “as is,” without warranties of merchantability, fitness, or non-infringement, to the extent Delaware law allows.
 
 ## No partnership claims
 

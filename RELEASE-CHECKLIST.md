@@ -15,7 +15,7 @@ The website draft assumes release binaries will be published. This checklist is 
 
 ## Release artifacts and public destinations
 
-- [ ] Publish the intended release, then verify the shell installer URL used on `src/pages/install.astro` returns the intended script and installs that release.
+- [x] Publish the intended release, then verify the shell installer URL used on `src/pages/install.astro` returns the intended script and installs that release. Done for v0.1.0, December 25, 2026.
 - [ ] Verify every advertised OS/architecture archive exists, downloads successfully, and matches the published checksum. Test the advertised Linux libc variants as applicable.
 - [ ] Confirm release notes state actual platform requirements, signing/notarization status, known limitations, and upgrade instructions. Add tested OS/agent versions only after recording evidence.
 - [ ] Reconcile installer destination/PATH output with the installation instructions. Verify manual archive installation and checksum instructions against the final assets.
@@ -25,7 +25,7 @@ The website draft assumes release binaries will be published. This checklist is 
 
 ## Checks against the release build
 
-- [ ] Run `node scripts/cli-reference.mjs <path to pitline>` with the released program and commit the result.
+- [x] Run `node scripts/cli-reference.mjs <path to pitline>` with the released program and commit the result. Done for v0.1.0, December 25, 2026.
 - [ ] Compare button names on the pages with the released interface, and retake the screenshots with it.
 - [ ] Run the steps in the documentation that were written from code only: `install-service`, `uninstall-service`, agent browsers, image descriptions, switching agents. Add the page about several computers only after a test on two computers.
 - [ ] Confirm that removing the hooks works as `docs/update-and-remove` says.
@@ -72,10 +72,10 @@ The website draft assumes release binaries will be published. This checklist is 
 The holding page on `master` was made indexable on December 2 (f7501fc): robots.txt, sitemap, canonical, social tags
 and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on December 2 (06335a6): new homepage, Claude Code, Codex, Grok and Antigravity pages, guide additions, a changelog stub and per-page SEO.
 
-- [ ] Fill `src/pages/changelog.md` with the first public release. The build adds every page to `sitemap.xml`.
+- [x] Fill `src/pages/changelog.md` with the first public release. The build adds every page to `sitemap.xml`. Done for v0.1.0, December 25, 2026.
 - [ ] Check `macServiceNote` in `src/data/notices.mjs` against the release.
 - [ ] Before `/security/` goes live, check on the final build that other users of the computer can't read what Pitline stores (`filePermissionLimit` in `src/data/notices.mjs`, also `/docs/secrets/`): files of a new installation, files left by an older version after an update, and the folder `newer` and the restored `pitline.db` after the steps for going back.
-- [ ] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there to the day the page goes live. Do the same for the privacy notice: `privacyEffectiveDate` in `src/data/notices.mjs`.
+- [x] Check whether the release archives contain NOTICE and THIRD-PARTY-NOTICES, name what they contain in `src/pages/terms.md`, and set the effective date there to the day the page goes live. Do the same for the privacy notice: `privacyEffectiveDate` in `src/data/notices.mjs`. Done for v0.1.0, December 25, 2026.
 - [ ] `src/pages/privacy.mdx` names AWS as the host and says what the access logs hold. Publish it only on AWS, and change it when the log settings change.
 - [ ] Google Analytics (`src/scripts/analytics.js`) goes live only together with the “Google Analytics” text in `src/pages/privacy.mdx`, and only after the owner has approved both.
 - [ ] Recheck what a restart of Pitline does to chats against the release: with a real Claude and a real OpenCode chat on Linux, and all kinds on a Mac. The text is on the homepage table, `/docs/terminals/#what-survives`, `/docs/update-and-remove/`, `/guides/keep-agents-running/` and the Claude Code page. It was tested on Linux with test programs on December 23, 2026. Promise nothing about Claude background jobs on a Mac before that is checked.
@@ -83,7 +83,7 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
   - `/docs/update-and-remove/`: going back to an earlier version, with the published commands on the final build. They passed on Ubuntu 24.04 with a test build on December 23, 2026. Updating the service on a Mac, then remove "We have not tested updating the service on a Mac yet".
   - `/install/`, macOS: what macOS asks, `install-service` over SSH, a copy blocked by macOS. `/docs/phone-access/`: the Mac firewall. `/docs/terminals/`: logging out of a Mac.
   - `/install/` and `/security/`: the released installer must use `shasum` where there is no `sha256sum` (macOS 14 and older), and stop with "cannot check the download" where there is neither. Older builds skipped the check.
-- [ ] Take the installer's last lines from the release for "You should see" on `/install/`.
+- [x] Take the installer's last lines from the release for "You should see" on `/install/`. Done for v0.1.0, December 25, 2026.
 - [ ] Check against the release build that each session appears in exactly one list:
   - a terminal running an agent moves to Agents, and back to Terminals when the agent exits;
   - Teams holds launch trees and marked team leads.

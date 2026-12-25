@@ -2,7 +2,7 @@
 
 All screenshots are in `src/assets/shots/`. Pages crop them by position (`crop` in `src/components/Shot.astro` and `scripts/share-images.mjs`), so check the crops after a retake.
 
-Captured December 23, 2026 from Pitline 0.1.0-rc.2, a local release build made that day with the source at commit `80629f64`.
+Captured December 24, 2026 from Pitline 0.1.0, a local release build made that day. The interface code is the same as in v0.1.0, released December 25, 2026 from commit `5adda679`.
 
 The real Pitline program and its real web interface ran in an isolated sandbox with its own home folder, settings and database. The people, projects, conversations, accounts, usage figures and jobs are invented. Small stand-in programs took the place of Claude Code, Codex and Grok, so no vendor was contacted and no real agent, project or account appears. Approvals, questions, launches, jobs, schedules, artifacts and comments went through Pitline itself. The shots show the product's interface, not a verified vendor run; label them as sample sessions.
 

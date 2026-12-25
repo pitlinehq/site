@@ -7,7 +7,7 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
-This is the text of `pitline --help` for version 0.1.0-rc.2, grouped by task. Add `--help` to any command to read the same in your terminal.
+This is the text of `pitline --help` for version 0.1.0, grouped by task. Add `--help` to any command to read the same in your terminal.
 
 These options mean the same everywhere:
 
@@ -1151,14 +1151,15 @@ pitline browser key [OPTIONS] <COMBO>
 
 ### pitline browser sign-in
 
-Ask the person to sign in through the live Browser view
+Ask the person to act in the live Browser view: sign in, enter a code, pass a check
 
 ```sh frame="none"
 pitline browser sign-in [OPTIONS] <HOST_OR_URL>
 ```
 
 - `--browser <NAME>`: Browser to operate on. Defaults to "default"
-- `--reason <REASON>`: Why. Shown to the person.
+- `--task <TEXT>`: One short sentence (at most 120 characters) saying exactly what the person has to do. For a code, never ask them to write it into the chat; they type it in the browser
+- `--reason <REASON>`: Why it is needed, shown below the task
 - `--wait`: Wait for the result.
 - `--no-wait`: Return at once; the answer arrives later.
 - `--timeout <SECONDS>`: Seconds to wait for the answer.
@@ -1604,7 +1605,7 @@ pitline db vacuum-into [OPTIONS] <OUTPUT>
 
 Manage paired execution nodes on this master
 
-Subcommands: [`pair`](#pitline-node-pair), [`ls`](#pitline-node-ls), [`revoke`](#pitline-node-revoke), [`connect`](#pitline-node-connect).
+Subcommands: [`pair`](#pitline-node-pair), [`ls`](#pitline-node-ls), [`revoke`](#pitline-node-revoke), [`connect`](#pitline-node-connect), [`install-service`](#pitline-node-install-service), [`uninstall-service`](#pitline-node-uninstall-service), [`service-status`](#pitline-node-service-status).
 
 ### pitline node pair
 
@@ -1617,6 +1618,7 @@ pitline node pair [OPTIONS] --label <LABEL>
 - `--label <LABEL>`: A name for the other computer.
 - `--trust <TRUST>`: How much the node may do. [default: trusted-remote]
 - `--parent <PARENT>`: The id of the node this one runs under.
+- `--address <HOST[:PORT]>`: The address the other computer connects to, for example an HTTPS proxy in front of the node port. It is checked before pairing
 
 ### pitline node ls
 
@@ -1651,8 +1653,46 @@ pitline node connect [OPTIONS]
 - `--token-file <TOKEN_FILE>`: Path to a 0600 file holding the paired bearer token (`pnode_...`). Preferred over environment variables; avoids exposing secrets in argv [env: PITLINE\_NODE\_TOKEN\_FILE=]
 - `--launch-root <LAUNCH_ROOTS>`: Allowed launch roots on this node (repeatable)
 - `--socket <SOCKET>`: Local Unix socket path (`pitline.sock`) for local CLI, `whoami`, and hooks
-- `--no-keeper`: Disable `pitline-keeper` and run native PTYs in-process
 - `--hostname <HOSTNAME>`: Override the hostname advertised in `Hello`
+- `--no-keeper`: Disable `pitline-keeper` and run native PTYs in-process
+- `--service`: Run under a service manager: stay up after a refusal and ask again slowly, and wait before exiting on a setup error
+
+### pitline node install-service
+
+Save the connection settings and run this node as a background service that starts at login or boot
+
+```sh frame="none"
+pitline node install-service [OPTIONS]
+```
+
+- `--allow-insecure-ws`: Permit cleartext WebSocket over an independently protected tunnel
+- `--master <MASTER_URL>`: Master WebSocket endpoint URL (e.g. `wss://host:7447/node/v1/connect`) [env: PITLINE\_MASTER\_URL=]
+- `--node-id <NODE_ID>`: Paired node ID issued by `pitline node pair` [env: PITLINE\_NODE\_ID=]
+- `--parent-node-id <PARENT_NODE_ID>`: Optional parent node ID (for nested/container nodes) [env: PITLINE\_PARENT\_NODE\_ID=]
+- `--token-file <TOKEN_FILE>`: Path to a 0600 file holding the paired bearer token (`pnode_...`). Preferred over environment variables; avoids exposing secrets in argv [env: PITLINE\_NODE\_TOKEN\_FILE=]
+- `--launch-root <LAUNCH_ROOTS>`: Allowed launch roots on this node (repeatable)
+- `--socket <SOCKET>`: Local Unix socket path (`pitline.sock`) for local CLI, `whoami`, and hooks
+- `--hostname <HOSTNAME>`: Override the hostname advertised in `Hello`
+- `--token-stdin`: Read the token from standard input and keep it in a private file in the data folder
+- `-y, --yes`: Do not ask when agents in terminals would be cut off
+
+### pitline node uninstall-service
+
+Stop and remove the node service. Settings, token and data stay
+
+```sh frame="none"
+pitline node uninstall-service [OPTIONS]
+```
+
+- `-y, --yes`: Do not ask when agents in terminals would be cut off
+
+### pitline node service-status
+
+Show whether the node service is installed, running and connected
+
+```sh frame="none"
+pitline node service-status [OPTIONS]
+```
 
 ## External bridges
 
