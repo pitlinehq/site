@@ -142,7 +142,7 @@ git branch -d document-errors
 
 - **You** can run `launch`, `wait`, `read` and `send` from your own shell too. The new agent then belongs to you and not to a lead.
 - **`close` is for the lead only.** From your shell it is refused; use the card's menu in the browser.
-- **Permission checks stay on.** `launch` refuses options that turn them off. Only you can set those, in the browser.
+- **Permission checks stay on.** `launch` refuses options that turn them off. Only you can set those, in the browser. Without the [login](/security/#who-can-open-pitline), Pitline can't tell whether you or an agent uses the page.
 - **You see everything.** Open a helper from **Teams** to read along, send it a message or stop it.
 
 ## Keep it under control

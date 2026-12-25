@@ -91,7 +91,7 @@ Missing members are started, the lead first. For members that exist, add `--appl
 
 ## Limits
 
-- Only you can save roles, export a team and run `team up`. Agents are refused.
+- Only you can save roles, export a team and run `team up`. Agents are refused. Without the [login](/security/#who-can-open-pitline), Pitline can't tell whether you or an agent uses the page.
 - A blueprint holds the members, their folders, options and souls. It does not hold conversations.
 - Every folder has to be inside your [launch folders](/docs/configuration/#add-project-folders).
 - Every member that starts uses your subscription.

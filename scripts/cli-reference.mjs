@@ -258,7 +258,7 @@ These options mean the same everywhere:
 - \`--json\`: print the result as JSON, on the commands that list it in their help.
 - \`--allow-root\`: run as root. Pitline refuses that by default.
 
-Some commands work only inside an agent's session, because they act for that agent. Others are only for you, and Pitline refuses them to agents.
+Some commands work only inside an agent's session, because they act for that agent. Others are only for you, and Pitline refuses them to agents. Without the [login](/security/#who-can-open-pitline), Pitline can't tell whether you or an agent uses the page.
 
 ${body.join('\n').trimEnd()}
 `;

@@ -96,7 +96,7 @@ Without rules, it compares all your agents by remaining quota. To set your own o
 ## Limits
 
 - Helpers use your own subscriptions. Three helpers use about as much as three sessions you start by hand.
-- An agent cannot start a helper with permission checks turned off. `pitline launch` refuses those options; only you can choose them, in the browser.
+- An agent cannot start a helper with permission checks turned off. `pitline launch` refuses those options; only you can choose them, in the browser. Without the [login](/security/#who-can-open-pitline), Pitline can't tell whether you or an agent uses the page.
 - The folder has to be inside one of your [launch folders](/docs/configuration/#add-project-folders).
 - `agent wait` and `launch --wait` stop after 10 minutes unless you set `--timeout`. The most is 7 days. `agent wait` takes `30m` or `2h`; `launch --wait` and `agent send --wait` take milliseconds.
 - A message to a busy agent is delivered into the running turn if the agent can take it, and otherwise waits in a queue.
