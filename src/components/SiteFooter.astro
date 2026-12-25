@@ -1,5 +1,6 @@
 ---
-import { agents, footerLinks, site } from '../data/site.mjs';
+import SocialLinks from './SocialLinks.astro';
+import { agents, footerLinks, site, social } from '../data/site.mjs';
 ---
 
 <footer class="site-footer shell" data-pagefind-ignore>
@@ -9,6 +10,7 @@ import { agents, footerLinks, site } from '../data/site.mjs';
   <nav aria-label="Agents">
     {agents.map(({ label, href }) => <><a href={href}>{label}</a>{' '}</>)}
   </nav>
+  {social.length > 0 && <nav aria-label="Pitline elsewhere"><SocialLinks /></nav>}
   <div class="footer-meta">
     <div>{site.company}, {site.companyKind}</div>
     <div>© 2026 {site.company}</div>

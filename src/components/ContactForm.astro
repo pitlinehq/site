@@ -1,0 +1,83 @@
+---
+// The form on /contact/. It posts to /api/contact, which sends the message to our mailbox and stores nothing
+// (pitline-cloud, infra/site/contact). The limits are the same there.
+---
+
+<form class="contact-form" novalidate>
+  <label for="contact-name">Name <span>(optional)</span></label>
+  <input id="contact-name" name="name" autocomplete="name" maxlength="100">
+
+  <label for="contact-email">Your email</label>
+  <input id="contact-email" name="email" type="email" autocomplete="email" maxlength="254" required aria-describedby="contact-status">
+
+  <label for="contact-message">Message</label>
+  <textarea id="contact-message" name="message" rows="8" maxlength="5000" required aria-describedby="contact-status"></textarea>
+
+  <div class="contact-trap" aria-hidden="true">
+    <label for="contact-subject">Leave this empty</label>
+    <input id="contact-subject" name="subject" tabindex="-1" autocomplete="off">
+  </div>
+
+  <button class="button" disabled>Send message</button>
+  <p id="contact-status" role="status"><noscript>This form needs JavaScript.</noscript></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('.contact-form')!;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector<HTMLElement>('[role="status"]')!;
+  const failed = 'Your message wasn’t sent. It is still in the form, so please try again.';
+  let opened = performance.now();
+  let sending = false;
+
+  function show(text: string, state = '') {
+    status.textContent = text;
+    form.dataset.state = state;
+  }
+
+  function firstProblem(): [HTMLInputElement | HTMLTextAreaElement, string] | undefined {
+    const { email, message } = form.elements as unknown as { email: HTMLInputElement; message: HTMLTextAreaElement };
+    for (const field of [email, message]) field.removeAttribute('aria-invalid');
+    if (!email.value.trim()) return [email, 'Please enter your email address, so that we can answer.'];
+    if (!email.validity.valid || !/@[^@]+\.[^@.]+$/.test(email.value.trim())) return [email, 'This email address doesn’t look complete.'];
+    if (!message.value.trim()) return [message, 'Please write a message.'];
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (sending) return;
+    const problem = firstProblem();
+    if (problem) {
+      problem[0].setAttribute('aria-invalid', 'true');
+      problem[0].focus();
+      return show(problem[1], 'failed');
+    }
+    sending = true;
+    button.setAttribute('aria-disabled', 'true');
+    show('Sending…', 'sending');
+    try {
+      const body = JSON.stringify({ ...Object.fromEntries(new FormData(form)), elapsed: Math.round(performance.now() - opened) });
+      // CloudFront signs the request to our function, and needs the hash of the body for that.
+      const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(body));
+      const hash = [...new Uint8Array(digest)].map((byte) => byte.toString(16).padStart(2, '0')).join('');
+      const answer = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', 'x-amz-content-sha256': hash },
+        body,
+        signal: AbortSignal.timeout(20000),
+      });
+      const { sent } = answer.ok ? await answer.json() : { sent: false };
+      if (sent === true) {
+        form.reset();
+        opened = performance.now();
+        show('Sent. Thank you for writing to us.', 'sent');
+      } else if (answer.status === 429) show('We are getting many messages right now. Yours is still in the form, so please try again in ten minutes.', 'failed');
+      else show(failed, 'failed');
+    } catch {
+      show(failed, 'failed');
+    }
+    sending = false;
+    button.removeAttribute('aria-disabled');
+  });
+  button.disabled = false;
+</script>

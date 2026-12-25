@@ -121,12 +121,12 @@ for (const file of ['llms.txt', ...globSync('docs/**/*.md', { cwd: dist })]) {
 }
 for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
 
-// Spam programs collect addresses from pages. The only address is on /contact/, put together in the browser.
+// Spam programs collect addresses, so the site shows none. People write to us with the form on /contact/.
 for (const file of globSync('**/*', { cwd: dist, withFileTypes: true }).filter((entry) => entry.isFile())) {
   const path = join(file.parentPath, file.name);
   const text = readFileSync(path, 'latin1').toLowerCase();
   const encoded = text.replace(/&#0*64;|&#x0*40;|&commat;|%40/g, '@');
-  for (const address of ['@pitline.dev', 'max@']) if (encoded.includes(address)) report(path.slice(dist.length), `contains ${address}`);
+  for (const address of ['@pitline.dev', 'max@', 'hello@', 'pitline dot dev']) if (encoded.includes(address)) report(path.slice(dist.length), `contains ${address}`);
   if (path.endsWith('.html') && text.includes('mailto:')) report(path.slice(dist.length), 'contains mailto:');
 }
 

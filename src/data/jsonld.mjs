@@ -1,4 +1,4 @@
-import { site } from './site.mjs';
+import { site, social } from './site.mjs';
 
 const abs = (path) => new URL(path, site.url).href;
 const organizationId = abs('/#organization');
@@ -8,6 +8,7 @@ const organization = {
   name: site.company,
   url: abs('/'),
   logo: abs('/assets/pitline-app-icon.png'),
+  ...(social.length > 0 && { sameAs: social.map(({ href }) => href) }),
 };
 
 const graph = (...nodes) => ({ '@context': 'https://schema.org', '@graph': nodes });

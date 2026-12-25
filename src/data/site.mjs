@@ -4,8 +4,6 @@ export const site = {
   name: 'Pitline',
   company: 'Pitline Inc.',
   companyKind: 'a Delaware corporation',
-  // Written out so that no built file holds the address. /contact/ turns it into a link in the browser.
-  email: 'hello at pitline dot dev',
   releases: 'https://github.com/pitlinehq/releases/releases',
   themeColor: '#101315',
   image: {
@@ -30,6 +28,13 @@ export const forwards = {
   '/privacy.html': '/privacy/',
   '/terms.html': '/terms/',
 };
+
+/**
+ * Our accounts elsewhere, shown in the footer and on /contact/. Only accounts that exist.
+ * One entry: { label: 'X', href: 'https://x.com/…', icon: 'x.com' }. Icon names: https://starlight.astro.build/reference/icons/
+ * @type {{ label: string, href: string, icon: import('@astrojs/starlight/types').StarlightIcon }[]}
+ */
+export const social = [];
 
 export const agents = [
   { label: 'Claude Code', href: '/agents/claude-code/' },

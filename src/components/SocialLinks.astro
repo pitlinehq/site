@@ -1,0 +1,15 @@
+---
+// The accounts in `social`, src/data/site.mjs. Shows nothing while that list is empty.
+import { Icon } from '@astrojs/starlight/components';
+import { social } from '../data/site.mjs';
+---
+
+{social.map(({ label, href, icon }) => <><a class="social" href={href} rel="me"><Icon name={icon} size="1.1em" />{label}</a>{' '}</>)}
+
+<style>
+  .social {
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+  }
+</style>

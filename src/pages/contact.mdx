@@ -4,7 +4,9 @@ title: "Contact — Pitline Inc."
 description: "Contact Pitline Inc., a Delaware corporation. Ask a question or report a problem with Pitline."
 ---
 
-import ContactEmail from '../components/ContactEmail.astro';
+import ContactForm from '../components/ContactForm.astro';
+import SocialLinks from '../components/SocialLinks.astro';
+import { social } from '../data/site.mjs';
 
 # Contact
 
@@ -12,10 +14,12 @@ Pitline Inc. is a Delaware corporation. We build Pitline: software that lets you
 
 ## Questions or a problem?
 
-Start with the [troubleshooting guide](/docs/troubleshooting/). If you need help, email your operating system, Pitline version, agent version, and the steps that led to the problem. Share only the relevant output and remove private project content or credentials.
+Start with the [troubleshooting guide](/docs/troubleshooting/). If you need help, tell us your operating system, Pitline version, agent version, and the steps that led to the problem. Share only the relevant output and remove private project content or credentials.
 
-## Email
+## Write to us
 
-<ContactEmail />
+<ContactForm />
+
+{social.length > 0 && <p class="social-list"><SocialLinks /></p>}
 
 This is our public company site. The Pitline client is separate software you run on your own machine. It does not send analytics or telemetry to us; the website’s data practices are described in our [privacy notice](/privacy/).
