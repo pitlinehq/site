@@ -1,8 +1,10 @@
 ---
 layout: ../layouts/Page.astro
 title: "Contact — Pitline Inc."
-description: "Contact Pitline Inc., a Delaware corporation. Email max@pitline.dev."
+description: "Contact Pitline Inc., a Delaware corporation. Ask a question or report a problem with Pitline."
 ---
+
+import ContactEmail from '../components/ContactEmail.astro';
 
 # Contact
 
@@ -14,6 +16,6 @@ Start with the [troubleshooting guide](/docs/troubleshooting/). If you need help
 
 ## Email
 
-[max@pitline.dev](mailto:max@pitline.dev)
+<ContactEmail />
 
 This is our public company site. The Pitline client is separate software you run on your own machine. It does not send analytics or telemetry to us; the website’s data practices are described in our [privacy notice](/privacy/).

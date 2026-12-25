@@ -22,4 +22,4 @@ Names of other tools or platforms on this site (for example coding agents you ma
 
 ## Contact and governing law
 
-Questions: Pitline Inc., [max@pitline.dev](mailto:max@pitline.dev). These website terms are governed by the laws of the State of Delaware, excluding conflict-of-law rules.
+Questions: Pitline Inc., [contact page](/contact/). These website terms are governed by the laws of the State of Delaware, excluding conflict-of-law rules.

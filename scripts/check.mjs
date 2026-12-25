@@ -1,5 +1,5 @@
 // Checks the built site in dist/: links, anchors, assets, canonicals, headings, images,
-// structured data, sitemap and llms.txt. Run `pnpm build` first.
+// structured data, sitemap, llms.txt, and that no file holds an email address. Run `pnpm build` first.
 import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { forwards, site } from '../src/data/site.mjs';
@@ -120,6 +120,15 @@ for (const file of ['llms.txt', ...globSync('docs/**/*.md', { cwd: dist })]) {
   for (const [, url] of read(file).matchAll(/\]\((https?:[^)\s]+)\)/g)) checkUrl('/' + file, url);
 }
 for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
+
+// Spam programs collect addresses from pages. The only address is on /contact/, put together in the browser.
+for (const file of globSync('**/*', { cwd: dist, withFileTypes: true }).filter((entry) => entry.isFile())) {
+  const path = join(file.parentPath, file.name);
+  const text = readFileSync(path, 'latin1').toLowerCase();
+  const encoded = text.replace(/&#0*64;|&#x0*40;|&commat;|%40/g, '@');
+  for (const address of ['@pitline.dev', 'max@']) if (encoded.includes(address)) report(path.slice(dist.length), `contains ${address}`);
+  if (path.endsWith('.html') && text.includes('mailto:')) report(path.slice(dist.length), 'contains mailto:');
+}
 
 if (problems.length) {
   console.error(problems.join('\n'));

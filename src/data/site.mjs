@@ -4,7 +4,8 @@ export const site = {
   name: 'Pitline',
   company: 'Pitline Inc.',
   companyKind: 'a Delaware corporation',
-  email: 'max@pitline.dev',
+  // Written out so that no built file holds the address. /contact/ turns it into a link in the browser.
+  email: 'hello at pitline dot dev',
   releases: 'https://github.com/pitlinehq/releases/releases',
   themeColor: '#101315',
   image: {
