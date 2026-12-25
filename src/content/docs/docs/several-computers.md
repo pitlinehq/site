@@ -11,10 +11,12 @@ This is new, and you set it up in a terminal. We have tested it between Linux co
 
 You need Pitline [installed](/install/) on both computers and a private network between them, such as [Tailscale](https://tailscale.com/download). On the computer you want to join, install only the program: do not run `pitline install-service` there.
 
+Join only computers that you trust as much as the main one. By default, a joined computer can read and message your other agents, start agents on the main computer and ask you questions. `--trust` on `pitline node pair` sets how much it may do: the default is `trusted-remote`, and `sandboxed-container` allows less.
+
 ## Prepare the main computer
 
-1. Find its private address. With Tailscale, run `tailscale ip -4`.
-2. Add an address for joined computers to the [configuration file](/docs/configuration/#find-the-file), with your own address and a free port:
+1. Find its private address. With Tailscale, run `tailscale ip -4`. On another private network, run `ip -4 addr` on Linux or look in the network settings on a Mac.
+2. Add an address for joined computers to the [configuration file](/docs/configuration/#find-the-file), with your own address and a free port. If a firewall runs on this computer, allow the port there:
 
    ```toml title="config.toml on the main computer"
    [master]
@@ -37,13 +39,15 @@ It prints a token, shown only once, and the command for the other computer.
 
 ## Join the other computer
 
-Copy the `pitline node install-service` command that `pair` printed and run it on the other computer. Add `--launch-root` with the folder in which agents may start. It then looks like this:
+Copy the `pitline node install-service` command that `pair` printed and run it on the other computer. Add `--launch-root` with the folder in which agents may start. The folder must exist. It then looks like this:
 
 ```sh frame="none"
 pitline node install-service --master 'ws://100.101.102.103:7447/node/v1/connect' --node-id NODE_ID --allow-insecure-ws --token-stdin --launch-root ~/code
 ```
 
-Enter the token when it asks. You should see `Installed:` with two files, and then `connected: yes`.
+Paste the token at `Secret value:`. It stays hidden. You should see `Installed:` with two files, and then `connected: yes`.
+
+On Linux, it may also print `Warning: could not enable linger`. Then run the `sudo loginctl enable-linger` command that it names. Without it, the service stops when you log out there and does not start after a reboot.
 
 Pitline now runs there as a background service. It connects again by itself after a reboot, after a restart of the main computer's Pitline and after a lost network.
 
@@ -89,7 +93,7 @@ On the main computer:
 pitline node ls
 ```
 
-The list shows each computer and its status. One that stops answering becomes `reconnecting` after about 30 seconds and `offline` a minute later. On the joined computer, `pitline node service-status` shows the same from its side, with the reason if it is not connected.
+The list shows each computer and its status. One that stops answering becomes `reconnecting` after about 30 seconds and `offline` a minute later. On the joined computer, `pitline node service-status` shows the same from its side, with the reason if it is not connected. It can take more than a minute to notice a lost network.
 
 ## Disconnect
 
@@ -112,6 +116,7 @@ pitline node revoke NODE_ID
 | You see | Do this |
 | --- | --- |
 | `Nothing was paired` | The message says what is wrong with `node_bind` or the address. Change it, restart Pitline and pair again. |
+| `launch root … is not a folder` | Nothing was saved. Create the folder and run the command again. |
 | `the input is not a node token` | The token was not copied completely. |
 | `master rejected node authentication (HTTP 401)` | The id or the token is wrong, or the login was revoked. Pair again and run the new command. |
 | `Connection refused` | Check the address, the port and that you restarted Pitline after adding `node_bind`. The joined computer keeps trying. |
@@ -132,6 +137,7 @@ pitline node revoke NODE_ID
 - An agent there can't close the agents it started, and `pitline launch --foreground` starts a chat instead of a terminal. Close agents on the page. A chat you close there disappears from the page, but its program keeps running until Pitline's service restarts there.
 - Grok and Antigravity can be shown as idle while they work.
 - Agents start only in the folders you gave with `--launch-root`.
+- The **Agent** list for a joined computer also shows agents that are not installed there.
 - [Agent browsers](/docs/agent-browsers/) work only on the main computer.
 - A joined computer may use a [secret](/docs/secrets/) only if you allow it for that secret.
 
