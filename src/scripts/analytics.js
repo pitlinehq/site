@@ -28,10 +28,32 @@ export function analyticsState() {
   return outside.test(zone) && !inside.includes(zone) ? 'on' : 'zone';
 }
 
+// Google's script sends some events seconds after they happened, or when the page closes, and the flag above does
+// not hold those back. Once stopped, the page reaches only its own address, until the next page load: the policy
+// covers images, scripts and XMLHttpRequest, and guard() covers fetch and sendBeacon, which some browsers let past it.
+let stopped = false;
+const held = (url) => stopped && new URL(url?.url ?? url, location.href).origin !== location.origin;
+function guard() {
+  const { fetch } = window;
+  window.fetch = (input, init) => (held(input) ? Promise.resolve(new Response(null, { status: 204 })) : fetch.call(window, input, init));
+  const { sendBeacon } = navigator;
+  navigator.sendBeacon = (url, data) => held(url) || sendBeacon.call(navigator, url, data);
+}
+function stop() {
+  window[disabled] = true;
+  if (stopped) return;
+  stopped = true;
+  const policy = document.createElement('meta');
+  policy.httpEquiv = 'Content-Security-Policy';
+  policy.content = "connect-src 'self'; img-src 'self' data:; script-src-elem 'self' 'unsafe-inline'; frame-src 'self'";
+  document.head.append(policy);
+}
+
 let started = false;
 function start() {
   if (started || analyticsState() !== 'on') return;
   started = true;
+  guard();
   window.dataLayer = window.dataLayer || [];
   // Google's script expects the arguments object, not an array.
   const gtag = (window.gtag = function () { window.dataLayer.push(arguments); });
@@ -50,7 +72,7 @@ function start() {
   gtag('config', analyticsId);
 
   // A choice made in another tab, or before coming back to this page, holds here too.
-  const follow = () => { window[disabled] = analyticsState() !== 'on'; };
+  const follow = () => { if (analyticsState() !== 'on') stop(); };
   addEventListener('storage', follow);
   addEventListener('pageshow', follow);
 
@@ -60,14 +82,15 @@ function start() {
   document.head.append(script);
 }
 
-/** The visitor's choice on /privacy/. Turning it off also stops the open page. */
+/** The visitor's choice on /privacy/. Turning it off also stops the open pages; turning it on again reloads this one. */
 export function setAnalytics(on) {
-  window[disabled] = !on;
   if (on) {
     localStorage.removeItem(choice);
-    start();
+    if (stopped) location.reload();
+    else start();
   } else {
     localStorage.setItem(choice, 'off');
+    stop();
     for (const name of cookies) document.cookie = `${name}=; path=/; max-age=0`;
   }
 }
