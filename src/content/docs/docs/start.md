@@ -11,7 +11,7 @@ This page takes you from an open Pitline to one finished small task. You need Pi
 
 1. Open [http://127.0.0.1:7337](http://127.0.0.1:7337).
 2. Choose **＋ Agent** at the bottom of the sidebar.
-3. Under **Agent**, pick the first entry for your agent: **Claude · JSON stream**, **Codex · JSON stream**, **Grok · ACP**, **Antigravity · ACP** or **opencode · JSON stream**. The names without a suffix, such as **Claude Code**, open a plain terminal instead.
+3. Under **Agent**, pick the first entry for your agent: **Claude · JSON stream**, **Codex · JSON stream**, **Grok · ACP**, **Antigravity · ACP** or **opencode · JSON stream**. The names without a suffix open a terminal instead. **Claude Code** starts as a background job unless you choose **Terminal pane**.
 4. Leave **Open with** on **JSON stream** or **ACP**. This is the conversation view, called Chat in these docs.
 5. Under **Launch folder**, pick a project.
 6. Choose **Start Claude**, or the same button with your agent's name.
@@ -37,7 +37,7 @@ Then add one missing line to the README and show me the diff.
 
 The agent's messages and tool calls appear as it works. To see more or less of the tool calls, change **Chat detail level** in **Settings** to **Conversation**, **Detailed** or **Debug**.
 
-If you write again while the agent works, your message waits until the turn ends. With Claude, Codex, Grok and Antigravity you can also steer the running turn, or interrupt it. [What each agent supports](/docs/agents/) has the full list.
+If you write again while the agent works, Claude, Codex, Grok and Antigravity get your message in the running turn. With OpenCode it waits until the turn ends. You can also interrupt the agent. [What each agent supports](/docs/agents/) has the full list.
 
 ## Answer a request
 

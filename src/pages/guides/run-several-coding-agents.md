@@ -107,7 +107,7 @@ Pitline runs on your own Mac or Linux machine and shows Claude Code, Codex, Grok
 
    It prints the id of the new session, and the agent appears under **Agents**.
 
-4. Open the **Inbox**. Approvals and questions from all your agents wait there, with the agent, folder and branch. Choose **Approve** or **Deny**.
+4. Open the **Inbox**. Approvals and questions from the agents you started here wait there, with the agent, folder and branch. Choose **Approve** or **Deny**.
 5. See the same from a terminal:
 
    ```sh frame="none"

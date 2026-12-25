@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Page.astro
 title: "A browser and phone view for Codex CLI · Pitline"
-description: "Read Codex diffs and plans in a browser, approve its commands, answer its questions and steer it mid-turn, on your own Mac or Linux machine."
+description: "Run Codex on your Mac or Linux computer. Read its diffs and plans, approve commands, answer questions and steer it from a browser or phone."
 breadcrumb: Codex
 image: { src: /assets/share-codex.png, alt: "A browser and phone view for Codex CLI. A sample diff in Pitline." }
 ---
@@ -20,7 +20,7 @@ import diff from '../../assets/shots/diff-desktop.webp';
 ## What you can do when Pitline starts Codex
 
 - Read each file change as a diff, inside the conversation that led to it.
-- Approve or deny commands, and answer Codex’s questions.
+- Approve a command once or for this session, or deny it, and answer Codex’s questions.
 - Send a correction while Codex works. It joins the current turn, so you don’t have to stop and start again.
 - Follow its plan, attach images, and change the model or effort.
 - Fork the thread to try a second approach.
@@ -32,7 +32,7 @@ import diff from '../../assets/shots/diff-desktop.webp';
 | --- | --- |
 | Open in your own terminal | Read its history, tools, plans and diffs. You can’t send messages or approve. |
 | Saved and idle | Read it, and continue it by sending a message. |
-| Running in a Pitline terminal | Read it, and type into that terminal from Chat. |
+| Running in a Pitline terminal | Read it, and type into that terminal from Chat. On Linux, a Codex you started from Pitline without extra options can also move into Chat: choose **Switch to Stream mode** in its menu when it is idle. That closes the terminal. |
 
 Pitline’s hooks for Codex only observe. They never answer an approval, so for approvals start the session in Pitline.
 

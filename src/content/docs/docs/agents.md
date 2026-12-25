@@ -11,7 +11,9 @@ Sessions you start in Pitline can be read, answered and controlled from the brow
 
 In Chat you can read, send messages, interrupt the agent and approve or deny its requests with Claude Code, Codex, Grok, Antigravity and OpenCode. Pi has no Chat.
 
-What else works depends on the agent. For anything missing, use its own terminal: choose **TUI** in the session, or start the plain entry.
+Steering sends text only. Send an image as a normal message, when the agent is not working.
+
+What else works depends on the agent. For anything missing, use its own terminal: choose **TUI** in the session, or start the entry without a suffix. For Claude Code, also choose **Terminal pane**.
 
 ### Claude Code
 
@@ -41,7 +43,8 @@ Entry: **Grok · ACP**.
 Entry: **Antigravity · ACP**.
 
 - **Also in Chat:** steer while it works, see its plans, change model and effort. You approve one request at a time.
-- **Not in Chat:** its questions, images, forks.
+- **Questions:** answer with a normal message; there are no buttons for the choices.
+- **Not in Chat:** images, forks.
 - **Terminal:** Chat or the terminal, not both.
 
 ### OpenCode
@@ -90,4 +93,4 @@ What you pass on goes to the new agent's provider: a summary, or the newest mess
 - Requests from Codex and Grok sessions you started elsewhere cannot be approved from Pitline.
 - Prompts raised by Claude's own teammates have to be answered in Claude's terminal.
 
-More about each one: [Claude Code](/agents/claude-code/), [Codex](/agents/codex/), [Grok](/agents/grok/) and [Antigravity](/agents/antigravity/).
+More about each one: [Claude Code](/agents/claude-code/), [Codex](/agents/codex/), [Grok](/agents/grok/), [Antigravity](/agents/antigravity/) and [OpenCode](/agents/opencode/).

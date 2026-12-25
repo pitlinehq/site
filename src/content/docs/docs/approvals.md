@@ -1,9 +1,9 @@
 ---
 title: Approvals and questions
-description: "Answer every waiting agent from one Inbox, approve Claude Code sessions you started elsewhere, and check for waiting requests from a script."
+description: "Answer waiting agents from one Inbox, approve Claude Code sessions you started elsewhere, and check for waiting requests from a script."
 ---
 
-Everything that waits for you is in the **Inbox**: approvals, plans, questions, requests for secrets, and prompts in a terminal. Chats you start in Pitline appear there with no setup. Claude Code in a terminal or as a background job needs [hooks](#approve-claude-sessions-you-started-elsewhere), even if you started it in Pitline.
+The **Inbox** collects what waits for you: approvals, plans, questions, requests for secrets, and prompts in a terminal. Chats you start in Pitline appear there with no setup. Claude Code in a terminal or as a background job needs [hooks](#approve-claude-sessions-you-started-elsewhere), even if you started it in Pitline.
 
 ## Answer a request
 
@@ -14,6 +14,7 @@ Everything that waits for you is in the **Inbox**: approvals, plans, questions, 
 | Button | What it does |
 | --- | --- |
 | **Approve** | Allows this one request. |
+| **Allow always**, **Allow for this session** | Allows this and later requests of the same kind. Shown only when the agent offers it. |
 | **Deny** | Refuses it. You can add a note first, which the agent reads. |
 | **Answer in terminal** | Lets go of the prompt without answering, so you can answer in the agent's own terminal. |
 | **Open agent** | Opens the session, so you can read what led to the request. |
@@ -55,6 +56,8 @@ This makes Claude Code sessions in your own terminal send their permission promp
 Check the hooks with `pitline integration status claude`. It should say `installed`.
 
 If a Claude session in a terminal starts subagents, their requests appear only in that terminal, not in the Inbox.
+
+For Claude on a joined computer, see [its steps and limits](/docs/several-computers/#answer-claudes-terminals-there-from-the-inbox).
 
 Codex and Grok have hooks too, but theirs only report what the agent does. You cannot approve those sessions from Pitline.
 

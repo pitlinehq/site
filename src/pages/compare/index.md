@@ -43,7 +43,7 @@ Checked December 23, 2026, on each project's own pages. We make Pitline, so read
 - **Worktrees made for you, and changes reviewed in the app:** Conductor, Emdash or Paradev.
 - **Everything in one terminal:** Claude Squad, or a vendor's own list.
 - **Open source:** Claude Squad, Happy, Nimbalyst, Emdash, Paradev or CloudCLI. Not Pitline.
-- **Windows:** Happy, Nimbalyst or Emdash. Not Pitline.
+- **Agents on a Windows computer:** Happy, Nimbalyst or Emdash. Not Pitline.
 - **Work that goes on with your computer off:** a vendor's cloud, Conductor or Paradev.
 
 ## Choose Pitline if

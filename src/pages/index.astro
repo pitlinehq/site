@@ -17,7 +17,7 @@ import usage from '../assets/shots/usage-desktop.webp';
 
 const title = 'Pitline: all your coding agents in one place';
 const description =
-  'See Claude Code, Codex, Grok, Antigravity and OpenCode in one browser view on your own Mac or Linux machine, and answer the one that needs you.';
+  'Run Claude Code, Codex, Grok, Antigravity and OpenCode on your Mac or Linux computer. See and answer them in a browser there, on your phone or on another computer.';
 
 const quality = 78;
 const heroDesktop = await getImage({ src: approval, widths: [900, 1200, 1800, 2400], width: 1200, quality });
@@ -35,19 +35,18 @@ const agents = [
     name: 'Codex',
     href: '/agents/codex/',
     text: 'Read diffs and plans, approve commands, and steer it from Chat or its terminal.',
-    limit: 'A Codex terminal opened outside Pitline is read-only here while it is in use.',
   },
   {
     name: 'Grok',
     href: '/agents/grok/',
-    text: 'Send messages, approve requests, change the model and follow its plan.',
-    limit: 'You can’t answer its questions from Chat.',
+    text: 'Send messages, approve requests once or always, change the model and follow its plan.',
+    limit: 'You can’t attach images or answer its multiple-choice questions from Chat.',
   },
   {
     name: 'Antigravity',
     href: '/agents/antigravity/',
     text: 'Send messages, follow its plan and usage, and allow or deny each request.',
-    limit: 'No “always allow”, and no answering its questions from Chat.',
+    limit: 'You can’t attach images or fork a conversation from Chat.',
   },
   {
     name: 'OpenCode',
@@ -70,12 +69,12 @@ const survives = [
 <section class="hero shell" aria-labelledby="hero-title">
   <h1 id="hero-title">All your coding agents in one place. <span class="accent">See which one needs you.</span></h1>
   <div class="hero-copy">
-    <p class="lede">Claude Code, Codex, Grok, Antigravity and OpenCode in one browser view on your own Mac or Linux machine. Answer from your desk or your phone.</p>
+    <p class="lede">Claude Code, Codex, Grok, Antigravity and OpenCode run on your Mac or Linux computer. See them all in one browser page, there or on your phone, tablet or another computer.</p>
     <div class="actions">
       <a class="button" href="/install/">Install Pitline</a>
       <a class="button button-quiet" href="#how">See how it works</a>
     </div>
-    <p class="hero-meta">macOS and Linux. Works without an account. Free.</p>
+    <p class="hero-meta">Runs on macOS and Linux. Opens in any current browser. No account. Free.</p>
   </div>
 </section>
 
@@ -121,11 +120,12 @@ const survives = [
         <article>
           <h3><a href={href}>{name}</a></h3>
           <p>{text}</p>
-          <p class="limit"><strong>Limit:</strong> {limit}</p>
+          {limit && <p class="limit"><strong>Limit:</strong> {limit}</p>}
         </article>
       ))}
-      <p class="agent-extra">Pi runs in a <a href="/docs/terminals/">Pitline terminal</a>, without Chat or approvals. For sessions you started elsewhere, see <a href="/docs/agents/">what each agent supports</a>.</p>
+      <p class="agent-extra">Pi runs in a <a href="/docs/terminals/">Pitline terminal</a>, without Chat or approvals.</p>
     </div>
+    <p class="agent-note">The cards describe sessions you start in Pitline’s Chat. For sessions you started elsewhere, see <a href="/docs/agents/">what each agent supports</a>.</p>
   </div>
 </section>
 
@@ -145,7 +145,7 @@ const survives = [
       <p>Review a report, plan or mockup from an agent. Your comments go back to it.</p>
     </article>
     <article class="extra-shot">
-      <Shot src={usage} crop={[366, 85, 1074, 402]} width="580px" alt="The Usage screen with invented figures: limits for Claude Code, Codex and Grok." caption="Invented figures." />
+      <Shot src={usage} crop={[366, 85, 1074, 402]} width="580px" alt="The Usage screen with invented figures: limits for Claude Code and Codex." caption="Invented figures." />
       <h3><a href="/docs/usage/">Usage</a></h3>
       <p>See tokens, estimated cost, and what is left of your subscription limits.</p>
     </article>
@@ -164,8 +164,9 @@ const survives = [
   <div class="shell split">
     <div>
       <h2 id="local-title">Your machine does the work</h2>
-      <p>Pitline runs beside your agents. A phone or second computer connects straight to it over a private network such as Tailscale, and signs in with a token. <a href="/docs/phone-access/">Set up phone access</a>.</p>
+      <p>Pitline runs beside your agents. A phone or second computer connects straight to it over a private network such as Tailscale, and signs in with a token. <a href="/docs/phone-access/">Set up access from another device</a>.</p>
       <p><strong>Pitline sends nothing to us.</strong> Your agents still talk to their own companies, and a few features send data to services you use. <a href="/security/">See what leaves your machine and who can open Pitline</a>.</p>
+      <p>One Pitline can also show and start agents on your other computers. This is new: <a href="/docs/several-computers/">see how it works and what doesn’t work yet</a>.</p>
     </div>
     <div>
       <table class="survives">
@@ -202,7 +203,7 @@ const survives = [
     </details>
     <details>
       <summary>Is there an app, or a Windows version?</summary>
-      <p>No. On a phone you use the browser. Native phone apps are planned. There are builds for macOS and Linux, on Intel and ARM processors. We haven’t tried the ones for Intel Macs and for Linux on ARM on a real computer yet.</p>
+      <p>Pitline itself runs on macOS and Linux, not on Windows. You can open it from a Windows computer, a tablet or a phone in the browser, once you <a href="/docs/phone-access/">set up access</a>. There is no app; phone apps are planned. The builds are for Intel and ARM processors. We haven’t tried the ones for Intel Macs and for Linux on ARM on a real computer yet.</p>
     </details>
     <details>
       <summary>Do I still pay for my agents?</summary>

@@ -53,7 +53,7 @@ Pitline's sessions belong to a service on your computer, not to a terminal windo
    pitline launch codex --chat -C ~/code/acme-api --prompt "Run the tests and fix what fails."
    ```
 
-3. Close the browser. Open it again on any device, and the conversation is where the agent is now.
+3. Close the browser. Open Pitline again, here or on [another device you have set up](/docs/phone-access/), and the conversation is where the agent is now.
 
 Long commands can run as jobs, which also don't depend on a terminal:
 

@@ -27,7 +27,7 @@ Checked December 23, 2026, against Anthropic's documentation. We make Pitline.
 | **Account** | [A Pro, Max, Ultra, Team or Enterprise plan](https://code.claude.com/docs/en/remote-control#requirements); no API keys, Bedrock, Google Cloud or Foundry | None for Pitline. Claude Code uses the sign-in it has |
 | **Path of the session** | Through Anthropic's servers, which [store the transcript](https://code.claude.com/docs/en/remote-control#connection-and-security) while connected | From your computer to your browser. Pitline sends nothing to us |
 | **Several sessions** | [Up to 32 by default](https://code.claude.com/docs/en/remote-control#start-a-remote-control-session) from one `claude remote-control` server | All agents in one list, with one Inbox |
-| **Worktrees** | Automatic for [background sessions](https://code.claude.com/docs/en/agent-view#how-file-edits-are-isolated), and with `--spawn worktree` | You make them, or the agent does |
+| **Worktrees** | Automatic for [background sessions](https://code.claude.com/docs/en/agent-view#how-file-edits-are-isolated), and with `--spawn worktree` | You make them, or the agent does. For an agent in a terminal you can tick it at the start. |
 | **When the terminal closes** | Remote Control [goes offline](https://code.claude.com/docs/en/remote-control#limitations). [Background sessions](https://code.claude.com/docs/en/agent-view#how-background-sessions-are-hosted) go on | Sessions started in Pitline go on |
 | **The agent's own terminal** | Yes, on the computer | Yes, in the browser too |
 | **Also there** | [Cloud sessions](https://code.claude.com/docs/en/claude-code-on-the-web) that run while your computer is off | Jobs, schedules, reviewable documents, and limits of several subscriptions |
@@ -59,6 +59,6 @@ In both cases your prompts and code go to Anthropic when Claude works on them, a
 - You run Claude Code next to other agents and want one list.
 - Your plan, provider or company rules out Remote Control.
 - You want a browser view on your own network, and accept that you have to look for requests yourself.
-- You use Linux or a Mac. There is no Windows version.
+- Your agents run on Linux or a Mac. Pitline doesn't run on Windows, but you can open it from a Windows browser.
 
 You can have both on one computer. Next: [set up either one on your phone](/guides/approve-claude-code-from-your-phone/), or [install Pitline](/install/).

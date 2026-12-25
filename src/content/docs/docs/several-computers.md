@@ -57,6 +57,30 @@ To change the folders later, run this on the joined computer. You do not have to
 pitline node install-service --launch-root ~/code
 ```
 
+## Answer Claude's terminals there from the Inbox
+
+A Claude chat that you start there from Pitline asks in the Inbox without any setup. Claude in a terminal there does so only after these steps:
+
+1. On the main computer, open the [configuration file](/docs/configuration/#find-the-file) and add this line at the top, above any `[section]`. The setting of the main computer counts for the joined ones too:
+
+   ```toml title="config.toml on the main computer"
+   remote_approval = "on"
+   ```
+
+2. Restart Pitline on the main computer:
+
+   ```sh frame="none"
+   pitline install-service --yes
+   ```
+
+3. On the joined computer, install the hooks. This adds Pitline's entries to `~/.claude/settings.json` there and leaves your own settings alone:
+
+   ```sh frame="none"
+   pitline integration install claude
+   ```
+
+4. Start a new Claude terminal there from the main computer. One that was already open does not have the hooks.
+
 ## Check the connection
 
 On the main computer:
@@ -113,9 +137,10 @@ pitline node revoke NODE_ID
 
 **Requests**
 
-- Claude's own multiple-choice questions and plan approvals in a terminal there, and permission requests of Claude background jobs started outside Pitline, are answered in Claude itself.
-- Other permission requests of Claude in a terminal need `remote_approval = "on"`, as on the main computer: see [approvals](/docs/approvals/#approve-claude-sessions-you-started-elsewhere).
+- With remote approval off, which is the default, a permission prompt in a Claude terminal on a joined computer isn't listed in the Inbox. Answer it in that terminal, or [turn remote approval on](#answer-claudes-terminals-there-from-the-inbox).
+- A permission prompt of a Claude background job there isn't listed in the Inbox, even with remote approval on. Answer it on that computer with `claude attach`.
+- Claude's own multiple-choice questions and plan approvals in a terminal there are answered in that terminal.
 
 If something does not work, [tell us](/contact/) what you tried.
 
-Next: [phone access](/docs/phone-access/), or see [every node command](/docs/cli/#several-computers).
+Next: [phone and other devices](/docs/phone-access/), or see [every node command](/docs/cli/#several-computers).

@@ -1,11 +1,13 @@
 ---
-title: Use Pitline from your phone
-description: "Open Pitline in your phone's browser over Tailscale with a login token, check who can reach it, add HTTPS, and go back to this computer only."
+title: Use Pitline from your phone or another computer
+description: "Open Pitline in the browser of a phone, tablet or other computer over Tailscale with a login token. Check who can reach it and add HTTPS."
 sidebar:
-  label: Phone access
+  label: Phone and other devices
 ---
 
-Your phone opens Pitline in its browser, over a private network that connects it to your computer. This guide uses Tailscale. WireGuard or your home network work the same way with a different address.
+A phone, tablet or other computer opens Pitline in its browser, over a private network that connects it to the computer Pitline runs on. The steps say "phone"; they are the same for any of them. This guide uses Tailscale. WireGuard or your home network work the same way with a different address.
+
+Open Pitline in any current browser: Chrome, Edge, Firefox or Safari, on a computer, tablet or phone. We tested v0.1.0 in Chromium, which Chrome and Edge are built on, in Firefox, and in Safari's engine, WebKit, at desktop and phone size. We have not tried every device, or Safari itself.
 
 :::caution
 Whoever can open Pitline can run commands as you. Always turn on the login token before other devices can reach it, and never forward the port on your router.
@@ -36,7 +38,7 @@ Whoever can open Pitline can run commands as you. Always turn on the login token
 
 5. On the phone, open `http://100.101.102.103:7337` with your address. Paste the token and choose **Sign in**.
 
-You now see **Teams**, **Agents**, **Inbox**, **Messages** and **More** at the bottom of the screen. The sign-in lasts until the browser ends its session, so you may have to paste the token again some days later.
+On a phone, you now see **Teams**, **Agents**, **Inbox**, **Messages** and **More** at the bottom of the screen. The sign-in lasts until the browser ends its session, so you may have to paste the token again some days later.
 
 From now on use the same address on the computer too. `http://127.0.0.1:7337` no longer answers.
 
@@ -60,7 +62,7 @@ Pitline itself serves plain HTTP. Tailscale and WireGuard encrypt the connection
 
 ## Add HTTPS
 
-You need this if you want [browser notifications](/docs/approvals/#get-a-notification) on another device, because browsers allow them only on `localhost` or HTTPS. Pitline has no HTTPS of its own, so a proxy in front of it adds it. With [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) (checked December 23, 2026):
+You need this for [browser notifications](/docs/approvals/#get-a-notification), dictation with the microphone, and the **Paste** button in a terminal on another device. Browsers allow them only on `localhost` or HTTPS. Pitline has no HTTPS of its own, so a proxy in front of it adds it. With [Tailscale Serve](https://tailscale.com/docs/features/tailscale-serve) (checked December 23, 2026):
 
 1. Let Pitline listen on the computer only, with the login on:
 

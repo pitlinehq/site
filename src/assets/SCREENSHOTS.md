@@ -19,6 +19,6 @@ Desktop shots are 1440×900 at 2x. Phone shots are 390×844 at 3x. The files are
 - `jobs-desktop.webp`: an agent's background jobs, two running and one finished.
 - `schedules-desktop.webp`: scheduled prompts, scripts and launches.
 - `artifact-review-desktop.webp`: a plan open for review in the full-page viewer, with one comment.
-- `usage-desktop.webp`: limits and a week of usage. All figures are invented.
+- `usage-desktop.webp`: limits and a week of usage. All figures are invented. Taken December 25, 2026 with the published v0.1.0. Grok shows no limit, as with Grok 1.0.116.
 - `terminal-desktop.webp`: an agent's Terminal view. The terminal text comes from a sample script, not from a vendor's program.
 - `secret-request-phone.webp`: a request for a secret. The field is empty and no value was entered.

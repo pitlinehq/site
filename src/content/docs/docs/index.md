@@ -6,7 +6,7 @@ sidebar:
   label: Overview
 ---
 
-Pitline shows the coding agents on your Mac or Linux machine in one browser page, and lets you read, answer and control them there. If you have just [installed it](/install/), start with [your first session](/docs/start/).
+Pitline runs on your Mac or Linux computer, beside your coding agents. You read, answer and control them in a browser, on that computer or on [another device](/docs/phone-access/). If you have just [installed it](/install/), start with [your first session](/docs/start/).
 
 ## Work with agents
 

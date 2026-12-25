@@ -421,6 +421,11 @@ figcaption {
   padding:6px 22px;
 }
 
+.section .agent-note {
+  margin-top:22px;
+  max-width:none;
+}
+
 .split {
   display:grid;
   grid-template-columns:1fr 1.2fr;

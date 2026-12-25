@@ -38,7 +38,7 @@ bind = "100.101.102.103:7337"
 local_auth = "token"
 ```
 
-The default is `127.0.0.1:7337` and `off`. [Phone access](/docs/phone-access/) explains the choices.
+The default is `127.0.0.1:7337` and `off`. [Phone and other devices](/docs/phone-access/) explains the choices.
 
 ## Allow a name
 
@@ -183,6 +183,10 @@ Used for the estimates on the [Usage](/docs/usage/) screen, in US dollars per mi
 input = 1.0
 output = 4.0
 ```
+
+## Turn on dictation and reading aloud
+
+**Dictation and reading replies aloud** are off by default. To turn them on, set `base_url` under `[voice]` to a speech server with an OpenAI-compatible audio API, and `stt_model`, `tts_model` and `voice` to names that server knows. Then restart Pitline. See [what Pitline sends to it](/security/#what-leaves-your-machine).
 
 ## Change settings from a shell
 

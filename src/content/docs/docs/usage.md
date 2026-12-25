@@ -21,7 +21,7 @@ The screen has the same numbers by agent, account, model, project, team and sess
 pitline usage --quotas
 ```
 
-For Claude Code, Codex, Antigravity and Grok this shows how much of each limit is used, when it resets, and whether you use it faster than it resets:
+For Claude Code, Codex and Antigravity this shows how much of each limit is used, when it resets, and whether you use it faster than it resets:
 
 | Word | Meaning |
 | --- | --- |
@@ -35,7 +35,7 @@ The numbers can be a little old. **Refresh limits** on the screen, or `pitline u
 
 To make Pitline choose the agent with the most room left, see [Let Pitline pick the agent](/docs/teams/#let-pitline-pick-the-agent).
 
-![The Usage screen with the limits of Claude Code, Codex and Grok, the estimated API value, and a week of tokens by agent](../../../assets/shots/usage-desktop.webp)
+![The Usage screen with the limits of Claude Code and Codex, the estimated API value, and a week of tokens by agent](../../../assets/shots/usage-desktop.webp)
 
 *Sample sessions.*
 
@@ -47,7 +47,7 @@ For a model that is missing from the list, or one with another price, add your o
 
 ## Limits
 
-- Limits are shown for Claude Code, Codex, Antigravity and Grok only. OpenCode shows cost.
+- Limits are shown for Claude Code, Codex and Antigravity. Grok's command-line tool doesn't give its limit to other programs yet. OpenCode shows cost.
 - To read limits, Pitline asks the agents' own programs, which may contact their providers. It does this after usage changes and when you refresh.
 - History is kept for 30 days. Change `usage_retention_days` in the [configuration](/docs/configuration/#keep-history-longer) to keep up to 3,650.
 

@@ -26,7 +26,7 @@ Checked December 23, 2026, against OpenAI's documentation. We make Pitline.
 | **Reaching it from outside** | Through [OpenAI's relay](https://learn.chatgpt.com/docs/remote-connections) | Over your private network |
 | **Account** | The same ChatGPT account on both devices; a workspace admin may have to allow it | None for Pitline. Codex uses the sign-in it has |
 | **From the phone** | [Start, steer and approve; see diffs, tests and screenshots](https://learn.chatgpt.com/docs/remote-connections) | Start, steer and approve; see changes, and use the terminal |
-| **Worktrees** | [Built into the app](https://learn.chatgpt.com/docs/environments/git-worktrees) | You make them, or the agent does |
+| **Worktrees** | [Built into the app](https://learn.chatgpt.com/docs/environments/git-worktrees) | You make them, or the agent does. For an agent in a terminal you can tick it at the start. |
 | **Computer asleep** | Stops. The app has a [setting to keep it awake](https://learn.chatgpt.com/docs/remote-connections) | Stops. Pitline has no such setting |
 | **Without your computer** | [Codex Cloud](https://learn.chatgpt.com/docs/cloud) | No |
 
@@ -38,7 +38,7 @@ The Codex CLI also has a [`codex remote-control`](https://learn.chatgpt.com/docs
 
 - It notifies your phone. Pitline has no push; it is planned.
 - It is a native app and works without a private network. For Pitline both are planned.
-- It works on Windows. Pitline doesn't.
+- It can control Codex on a Windows computer. Pitline can't: its agents run on macOS or Linux.
 - It can keep the computer awake, move a chat between computers, and run tasks in the cloud.
 
 ## Where Pitline is ahead
