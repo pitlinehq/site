@@ -47,6 +47,20 @@ The restart leaves the [keeper](/docs/terminals/#what-survives) alone, and with 
 
 If you installed [the skill](/docs/agent-tools/), run `pitline skill install` again so your agents learn new commands.
 
+### Coming from v0.1.0-rc.1
+
+The release candidate is in another folder, `~/.cargo/bin`. The installer does not delete it, because Rust's own tools use that folder too. After you run the installer:
+
+1. Open a new terminal, then restart and check as in step 4. The services now start the new program.
+2. On a Mac, log out and in. The keeper uses the old program until then. Logging out ends open terminals.
+3. Remove the old program:
+
+   ```sh frame="none"
+   rm ~/.cargo/bin/pitline
+   ```
+
+`pitline doctor` names an old copy that is still there.
+
 ## Go back to an earlier version
 
 First close the terminals you opened after the update. The earlier version does not know them: they would keep running, but no list would show them any more.

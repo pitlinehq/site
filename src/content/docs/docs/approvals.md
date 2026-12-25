@@ -54,6 +54,8 @@ This makes Claude Code sessions in your own terminal send their permission promp
 
 Check the hooks with `pitline integration status claude`. It should say `installed`.
 
+If a Claude session in a terminal starts subagents, their requests appear only in that terminal, not in the Inbox.
+
 Codex and Grok have hooks too, but theirs only report what the agent does. You cannot approve those sessions from Pitline.
 
 ## If nobody answers
