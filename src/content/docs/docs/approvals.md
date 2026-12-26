@@ -55,7 +55,7 @@ This makes Claude Code sessions in your own terminal send their permission promp
 
 Check the hooks with `pitline integration status claude`. It should say `installed`.
 
-If a Claude session in a terminal starts subagents, their requests appear only in that terminal, not in the Inbox.
+If a Claude session in a terminal starts subagents, their requests appear only in that terminal, not in the Inbox. On a [joined computer](/docs/several-computers/) they appear in Pitline first, for up to 10 minutes, and then in the terminal.
 
 For Claude on a joined computer, see [its steps and limits](/docs/several-computers/#answer-claudes-terminals-there-from-the-inbox).
 

@@ -61,6 +61,24 @@ The release candidate is in another folder, `~/.cargo/bin`. The installer does n
 
 `pitline doctor` names an old copy that is still there.
 
+### Update a joined computer from 0.1.0
+
+Version 0.1.1 closes a security weakness between joined computers. We recommend this update to everyone who [joins other computers](/docs/several-computers/).
+
+1. Update the main computer first.
+2. Before you update the joined one, type `/exit` in the Claude agents running there. Don't archive them.
+3. Run the [installer](/install/) on the joined computer and restart Pitline there:
+
+   ```sh frame="none"
+   pitline node install-service --yes
+   ```
+
+4. Start a new Claude there from Pitline in the same folder, type `/resume` and pick the conversation. It keeps its card and history.
+
+If you archived an agent, restore it in Pitline first. If an agent was still running during the update, it goes on working, but Pitline can't reach it. End its old program on that computer, then do step 4.
+
+We have tried this with Claude Code only, not with other agents.
+
 ## Go back to an earlier version
 
 First close the terminals you opened after the update. The earlier version does not know them: they would keep running, but no list would show them any more.

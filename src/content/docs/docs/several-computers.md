@@ -55,7 +55,19 @@ Pitline now runs there as a background service. It connects again by itself afte
 
 To start an agent there, choose **＋ Agent** on the main computer. Under **Machine**, pick the other computer instead of **This Machine**.
 
-To change the folders later, run this on the joined computer. You do not have to pair again. The folders you give replace the earlier ones:
+## Start an agent there from a terminal
+
+You, or another agent, can also do it with a command. `-C` is needed: the full path of a folder on that computer, inside one of its `--launch-root` folders.
+
+```sh title="Replace NAME and the folder"
+pitline launch claude --node NAME -C /home/you/code/project
+```
+
+`pitline launch --list` shows the computers.
+
+## Change the folders
+
+To change the folders in which agents may start, run this on the joined computer. You do not have to pair again. The folders you give replace the earlier ones:
 
 ```sh frame="none"
 pitline node install-service --launch-root ~/code
@@ -63,7 +75,7 @@ pitline node install-service --launch-root ~/code
 
 ## Answer Claude's terminals there from the Inbox
 
-A Claude chat that you start there from Pitline asks in the Inbox without any setup. Claude in a terminal there does so only after these steps:
+A Claude chat that you start there from Pitline asks in the Inbox without any setup. Claude in a terminal or in a background job there does so only after these steps:
 
 1. On the main computer, open the [configuration file](/docs/configuration/#find-the-file) and add this line at the top, above any `[section]`. The setting of the main computer counts for the joined ones too:
 
@@ -83,7 +95,9 @@ A Claude chat that you start there from Pitline asks in the Inbox without any se
    pitline integration install claude
    ```
 
-4. Start a new Claude terminal there from the main computer. One that was already open does not have the hooks.
+4. Start a new Claude terminal there from the main computer, or a new background job on that computer. Those that were already running do not have the hooks.
+
+A request of a background job there waits for your answer for up to seven days, also through a lost connection.
 
 ## Check the connection
 
@@ -127,14 +141,15 @@ pitline node revoke NODE_ID
 
 **When the connection or the service stops**
 
-- If the connection drops, for example because the joined computer sleeps, messages waiting for its agents end and are not sent later. The sender is told.
-- After more than a short break, an open terminal of that computer stays on `The stream ended unexpectedly`. Click **Reconnect** in it.
-- **Restarting the service on the joined computer cuts off its agents in terminals.** They keep running, but Pitline no longer lists or controls them. Archiving such a card reports success, but the agent still runs, so stop it on that computer. Running `pitline node install-service` again also restarts the service. It asks before it cuts them off.
+- If the connection drops, for example because the joined computer sleeps, messages that already wait for its agents are kept and delivered when it is back. If the agent changed its conversation meanwhile, for example with `/clear`, such a message can arrive in the old one.
+- A new message to a computer that is offline is refused at once, and the sender is told why.
+- Terminals on a joined computer survive a restart of Pitline there. This starts with version 0.1.1. The update from 0.1.0 still cuts them off, so follow [its steps](/docs/update-and-remove/#update-a-joined-computer-from-010).
 
 **Agents on a joined computer**
 
 - Start Claude through Pitline. If you start it by hand in a shell there, it shows up as a card but can't get messages yet.
-- An agent there can't close the agents it started, and `pitline launch --foreground` starts a chat instead of a terminal. Close agents on the page. A chat you close there disappears from the page, but its program keeps running until Pitline's service restarts there.
+- An agent there can't close the agents it started. Close them on the page.
+- A chat you archive there keeps running if it was busy or the computer was offline.
 - Grok and Antigravity can be shown as idle while they work.
 - Agents start only in the folders you gave with `--launch-root`.
 - The **Agent** list for a joined computer also shows agents that are not installed there.
@@ -143,8 +158,7 @@ pitline node revoke NODE_ID
 
 **Requests**
 
-- With remote approval off, which is the default, a permission prompt in a Claude terminal on a joined computer isn't listed in the Inbox. Answer it in that terminal, or [turn remote approval on](#answer-claudes-terminals-there-from-the-inbox).
-- A permission prompt of a Claude background job there isn't listed in the Inbox, even with remote approval on. Answer it on that computer with `claude attach`.
+- With remote approval off, which is the default, a permission prompt in a Claude terminal or background job on a joined computer isn't listed in the Inbox. Answer it on that computer, or [turn remote approval on](#answer-claudes-terminals-there-from-the-inbox).
 - Claude's own multiple-choice questions and plan approvals in a terminal there are answered in that terminal.
 
 If something does not work, [tell us](/contact/) what you tried.
