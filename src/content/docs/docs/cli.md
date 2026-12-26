@@ -7,7 +7,7 @@ tableOfContents:
   maxHeadingLevel: 2
 ---
 
-This is the text of `pitline --help` for version 0.1.0, grouped by task. Add `--help` to any command to read the same in your terminal.
+This is the text of `pitline --help` for version 0.1.1, grouped by task. Add `--help` to any command to read the same in your terminal.
 
 These options mean the same everywhere:
 
@@ -43,8 +43,9 @@ pitline launch [OPTIONS] [PRESET]
 
 - `[PRESET]`: Preset id, as `--list` prints it
 - `--task <TASK>`: Route this kind of work to a preset by quota pace (see `pitline route`)
-- `--list`: List the configured presets and the options each accepts
-- `-C, --cwd <CWD>`: Folder to launch in (must be inside a configured launch root; default: the folder this command runs in, unless the preset sets one)
+- `--list`: List the configured presets and the options each accepts, and the joined computers `--node` can name (with --json only the presets)
+- `--node <COMPUTER>`: Computer to launch on: a joined computer's id or label (see `--list`), or `main` for the main computer. A hostname works only if no label matches, and never for a sandboxed computer. Default: the computer this command runs on. Another computer needs -C and starts a chat session (add --foreground for a pane, without a prompt). Not with --task, --secret, --tab, --beside, or a role or soul
+- `-C, --cwd <CWD>`: Folder to launch in (must be inside a configured launch root; default: the folder this command runs in, unless the preset sets one). With --node for another computer: required, an absolute path on that computer
 - `-t, --title <TITLE>`: Pane title. Keeps agent-launched Codex and Grok in a pane. Claude and Antigravity (`agy`) need --foreground for a pane title
 - `--name <NAME>`: Name for the agent's conversation, where the preset supports it
 - `--option <KEY=VALUE>`: A launch option, `key=value`; repeatable. Validated by the agent integration; `--list` shows what each preset accepts
@@ -166,7 +167,7 @@ pitline agent read [OPTIONS] <ID>
 
 ### pitline agent send
 
-Send one message to an agent through its message lane (what the Chat composer uses); with --terminal, type it into the agent's terminal instead. A lane the agent does not offer is an error, never swapped for the other. Prints the command id; sending the same --command-id again never delivers twice. Refuses your own session. When the agent cannot take the message yet (it waits on a person's answer, is restarting, or is not ready), the message is queued, delivered in order when it can be, and the command prints `queued` and exits 0; `pitline agent sent` and `agent command` show where it stands, and Pitline tells you if it fails or waits too long. --no-queue refuses instead
+Send one message to an agent through its message lane (what the Chat composer uses); with --terminal, type it into the agent's terminal instead. A lane the agent does not offer is an error, never swapped for the other. Prints the command id; sending the same --command-id again never delivers twice. Refuses your own session. When the agent cannot take the message yet (it waits on a person's answer, is restarting, or is not ready), the message is queued, delivered in order when it can be, and the command prints `queued` and exits 0; `pitline agent sent` and `agent command` show where it stands, and Pitline tells you if it fails or waits too long. --no-queue refuses instead. From a joined computer --wait and --reply-to do not work
 
 ```sh frame="none"
 pitline agent send [OPTIONS] <ID> <TEXT>
@@ -176,7 +177,7 @@ pitline agent send [OPTIONS] <ID> <TEXT>
 - `--reply-to <REPLY_TO>`: Answer this exact open Pitline question with the message text
 - `--confirmation-id <QUESTION>`: Attach the person's Pitline Ask answer for the same scope, including refusals
 - `--terminal`: Type into the bound terminal and press Enter, instead of the message lane
-- `--command-id <COMMAND_ID>`: Idempotency key, to retry a send safely (default: a fresh id)
+- `--command-id <COMMAND_ID>`: Idempotency key, to retry a send safely (default: a fresh id). If the outcome is unknown, send the same text to the same agent again with the id you were given
 - `--no-queue`: Refuse (exit 1) when the agent cannot take the message now, instead of queueing it
 - `--notify-after <DURATION>`: Tell the sender if the message is still queued after this long, e.g. 90s, 30m, 2h (default 30m; 0 = never). The message stays queued; this only sends the notice
 - `--wait`: After delivery, wait for the turn this message starts to end (the agent leaves idle, then is idle, blocked, done or stopped). Exits 1 on timeout, printing the last status. See --timeout
@@ -204,7 +205,7 @@ pitline agent ask [OPTIONS] [QUESTION]
 - `--timeout <SECS>`: Wait timeout in seconds when --wait is set (default 300; 0 = up to 7d)
 - `--cancel-on-timeout`: On timeout with --wait, expire/cancel the question instead of detaching to async
 - `--supersedes <SUPERSEDES>`: Replace this open question of the same asking session
-- `--idempotency-key <ID>`: Caller idempotency key to prevent duplicate Inbox cards on retries [aliases: --question-id]
+- `--idempotency-key <ID>`: Caller idempotency key to prevent duplicate Inbox cards on retries. If the outcome is unknown, ask the same question again with the key you were given [aliases: --question-id]
 
 ### pitline agent ask-show
 
@@ -1836,7 +1837,7 @@ pitline bridge ask [OPTIONS] [QUESTION]
 - `--timeout <SECS>`: Wait timeout in seconds when --wait is set (default 300; 0 = up to 7d)
 - `--cancel-on-timeout`: On timeout with --wait, expire/cancel the question instead of detaching to async
 - `--supersedes <SUPERSEDES>`: Replace this open question of the same asking session
-- `--idempotency-key <ID>`: Caller idempotency key to prevent duplicate Inbox cards on retries [aliases: --question-id]
+- `--idempotency-key <ID>`: Caller idempotency key to prevent duplicate Inbox cards on retries. If the outcome is unknown, ask the same question again with the key you were given [aliases: --question-id]
 
 ### pitline bridge launch
 
