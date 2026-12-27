@@ -64,4 +64,4 @@ A Codex session you run in your own terminal can be read in Pitline, but not app
 - You work with the command line and don't want the desktop app.
 - You accept that you have to look for requests yourself.
 
-Next: [reach Pitline from your phone](/guides/agents-over-tailscale/) or [compare more tools](/compare/).
+Next: see [how Pitline works with Codex](/agents/codex/), [reach Pitline from your phone](/guides/agents-over-tailscale/), [install Pitline](/install/), or [compare more tools](/compare/).

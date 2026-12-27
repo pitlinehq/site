@@ -61,4 +61,4 @@ In both cases your prompts and code go to Anthropic when Claude works on them, a
 - You want a browser view on your own network, and accept that you have to look for requests yourself.
 - Your agents run on Linux or a Mac. Pitline doesn't run on Windows, but you can open it from a Windows browser.
 
-You can have both on one computer. Next: [set up either one on your phone](/guides/approve-claude-code-from-your-phone/), or [install Pitline](/install/).
+You can have both on one computer. Next: see [how Pitline works with Claude Code](/agents/claude-code/), [set up either one on your phone](/guides/approve-claude-code-from-your-phone/), or [install Pitline](/install/).
