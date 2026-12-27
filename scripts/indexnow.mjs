@@ -2,8 +2,10 @@
 // Run it by hand after an upload to pitline.dev. Nothing else calls it, so a build or a preview sends nothing.
 //
 //   node scripts/indexnow.mjs https://pitline.dev <dist of the build that was live before> [--dry-run]
+//   node scripts/indexnow.mjs https://pitline.dev --all [--dry-run]
 //
-// It compares the live pages with that earlier build and sends the addresses that are new, changed or gone.
+// The first form compares the live pages with that earlier build and sends the addresses that are new, changed
+// or gone. --all sends every page of the live sitemap.xml, for search engines that don't know the site yet.
 // --dry-run only lists them. The key is the name of the one file public/<32 hex digits>.txt, which
 // search engines read to see that the message comes from us. Rules: https://www.indexnow.org/documentation
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
@@ -19,9 +21,12 @@ function stop(message) {
 
 const args = process.argv.slice(2);
 const dryRun = args.includes('--dry-run');
-const [address, before, ...rest] = args.filter((arg) => arg !== '--dry-run');
-if (address !== site.url || !before || rest.length) stop(`usage: node scripts/indexnow.mjs ${site.url} <earlier dist> [--dry-run]\nOnly the live address is accepted.`);
-if (!existsSync(join(before, 'sitemap.xml'))) stop(`${before} is not a build: it has no sitemap.xml.`);
+const all = args.includes('--all');
+const [address, before, ...rest] = args.filter((arg) => arg !== '--dry-run' && arg !== '--all');
+if (address !== site.url || all === Boolean(before) || before?.startsWith('-') || rest.length) {
+  stop(`usage: node scripts/indexnow.mjs ${site.url} <earlier dist> | --all  [--dry-run]\nOnly the live address is accepted.`);
+}
+if (before && !existsSync(join(before, 'sitemap.xml'))) stop(`${before} is not a build: it has no sitemap.xml.`);
 
 const keyFile = readdirSync(new URL('../public/', import.meta.url)).find((name) => /^[\da-f]{32}\.txt$/.test(name));
 if (!keyFile) stop('public/ has no key file.');
@@ -44,11 +49,14 @@ const content = (html) =>
 
 const now = listed(await live(`${site.url}/sitemap.xml`));
 if (!now.length) stop('The live sitemap.xml lists no pages. Nothing was sent.');
-const earlier = listed(readFileSync(join(before, 'sitemap.xml'), 'utf8'));
+const earlier = before ? listed(readFileSync(join(before, 'sitemap.xml'), 'utf8')) : [];
+const foreign = [...now, ...earlier].find((url) => !url.startsWith(`${site.url}/`));
+if (foreign) stop(`${foreign} is not a page of ${site.url}. Nothing was sent.`);
 
 const changes = await Promise.all(
   now.map(async (url) => {
     const html = await live(url);
+    if (all) return ['listed', url];
     const file = join(before, new URL(url).pathname, 'index.html');
     if (!earlier.includes(url) || !existsSync(file)) return ['new', url];
     return content(html) === content(readFileSync(file, 'utf8')) ? undefined : ['changed', url];
