@@ -2,6 +2,8 @@ import { site, social } from './site.mjs';
 
 const abs = (path) => new URL(path, site.url).href;
 const organizationId = abs('/#organization');
+const websiteId = abs('/#website');
+const softwareId = abs('/#software');
 const organization = {
   '@type': 'Organization',
   '@id': organizationId,
@@ -18,19 +20,29 @@ export const homeJsonLd = (description) =>
     organization,
     {
       '@type': 'WebSite',
-      '@id': abs('/#website'),
+      '@id': websiteId,
       name: site.name,
       url: abs('/'),
       publisher: { '@id': organizationId },
     },
     {
       '@type': 'SoftwareApplication',
-      '@id': abs('/#software'),
+      '@id': softwareId,
       name: site.name,
       applicationCategory: 'DeveloperApplication',
       operatingSystem: 'macOS, Linux',
+      softwareVersion: site.version,
       url: abs('/'),
+      installUrl: abs('/install/'),
+      downloadUrl: site.releases,
+      releaseNotes: abs('/changelog/'),
+      sameAs: site.releases,
       description,
+      offers: {
+        '@type': 'Offer',
+        price: '0',
+        priceCurrency: 'USD',
+      },
       publisher: { '@id': organizationId },
     },
   );
@@ -47,6 +59,16 @@ const breadcrumbs = (trail) => ({
 });
 
 export const breadcrumbJsonLd = (trail) => graph(breadcrumbs(trail));
+
+export const softwarePageJsonLd = ({ title, description, path, trail }) =>
+  graph(breadcrumbs(trail), {
+    '@type': 'WebPage',
+    url: abs(path),
+    name: title,
+    description,
+    isPartOf: { '@id': websiteId },
+    about: { '@id': softwareId },
+  });
 
 export const articleJsonLd = ({ title, description, path, trail, modified }) =>
   graph(organization, breadcrumbs(trail), {

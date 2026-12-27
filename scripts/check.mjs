@@ -75,6 +75,7 @@ for (const [path, { html, tags, ids }] of pages) {
 
   if (target) {
     if (find('meta', 'http-equiv', 'refresh')[0]?.attrs.content !== `0; url=${target}`) report(path, `does not forward to ${target}`);
+    if (!find('meta', 'name', 'robots').some((tag) => tag.attrs.content.includes('noindex'))) report(path, 'forward stub missing noindex');
     checkUrl(path, target);
     continue;
   }
@@ -116,7 +117,7 @@ if (new Set(sitemap).size !== sitemap.length) report('sitemap.xml', 'repeated UR
 if (!read('robots.txt').includes(`Sitemap: ${site.url}/sitemap.xml`)) report('robots.txt', 'does not name the sitemap');
 if (!read('index.html').includes('name="google-site-verification"')) report('/', 'no google-site-verification tag');
 
-for (const file of ['llms.txt', ...globSync('docs/**/*.md', { cwd: dist })]) {
+for (const file of ['llms.txt', ...globSync('**/*.md', { cwd: dist })]) {
   for (const [, url] of read(file).matchAll(/\]\((https?:[^)\s]+)\)/g)) checkUrl('/' + file, url);
 }
 for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');

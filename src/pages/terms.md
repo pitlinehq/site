@@ -2,6 +2,7 @@
 layout: ../layouts/Page.astro
 title: "Terms — Pitline Inc."
 description: "The terms for using pitline.dev, run by Pitline Inc., and the license and warranty terms that apply to the Pitline software you install."
+breadcrumb: Terms
 ---
 
 # Terms

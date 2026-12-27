@@ -2,9 +2,23 @@
 import Base from '../layouts/Base.astro';
 import Command from '../components/Command.astro';
 import Shot from '../components/Shot.astro';
+import { softwarePageJsonLd } from '../data/jsonld.mjs';
 import { macServiceNote } from '../data/notices.mjs';
 import { installCommand, site } from '../data/site.mjs';
 import session from '../assets/shots/diff-desktop.webp';
+
+const title = 'Install Pitline on macOS or Linux';
+const description =
+  'Install Pitline with one command, start its service and open your first coding agent in the browser. Shows what you should see after each step.';
+const jsonLd = softwarePageJsonLd({
+  title,
+  description,
+  path: '/install/',
+  trail: [
+    { name: 'Home', path: '/' },
+    { name: 'Install', path: '/install/' },
+  ],
+});
 
 const systems = [
   { os: 'macos', name: 'macOS', config: '~/Library/Application Support/pitline/config.toml' },
@@ -13,10 +27,7 @@ const systems = [
 const service = 'pitline install-service';
 ---
 
-<Base
-  title="Install Pitline on macOS or Linux"
-  description="Install Pitline with one command, start its service and open your first coding agent in the browser. Shows what you should see after each step."
->
+<Base {title} {description} markdown="/install/index.md" {jsonLd}>
   <h1>Install Pitline on macOS or Linux</h1>
   <p class="lede">One command installs Pitline, a second starts it, and then you open it in your browser. You don’t need a Pitline account.</p>
   <p>Before you start, install at least one coding agent on the same machine and sign in to it: <a href="https://code.claude.com/docs/en/setup">Claude Code</a>, <a href="https://learn.chatgpt.com/docs/codex/cli">Codex</a>, <a href="https://docs.grok.com/build/overview">Grok</a>, <a href="https://antigravity.google/docs/install/?tab=cli">Antigravity</a> or <a href="https://opencode.ai/docs/">OpenCode</a>. Pitline uses that installation and account.</p>

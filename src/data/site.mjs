@@ -2,6 +2,7 @@
 export const site = {
   url: 'https://pitline.dev',
   name: 'Pitline',
+  version: '0.1.1',
   company: 'Pitline Inc.',
   companyKind: 'a Delaware corporation',
   releases: 'https://github.com/pitlinehq/releases/releases',

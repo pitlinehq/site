@@ -2,6 +2,7 @@
 layout: ../layouts/Page.astro
 title: "Changelog — Pitline"
 description: "What changed in each public Pitline release, newest first: new features, fixes, and what to know before you update."
+breadcrumb: Changelog
 ---
 
 # Changelog
