@@ -4,7 +4,7 @@ Marketing site and documentation for [Pitline](https://pitline.dev), built by [A
 
 This checkout is the launch draft. Keep it unpublished until the [release checklist](RELEASE-CHECKLIST.md) passes. Download links are prepared for the launch binaries; their current availability is not a readiness claim. Homebrew is omitted until a formula is available.
 
-Pitline’s source repository is private. The release binaries are licensed under Apache-2.0 (owner decision, September 26, 2026), and the site may state that license. Until the source repository is public, do not link it and do not describe Pitline as open source. Binary downloads use the public release repository.
+Pitline’s source repository is private and stays private (owner decision, December 26, 2026). The release binaries are licensed under Apache-2.0 (owner decision, September 26, 2026), and the site may state that license. Do not link it, and do not describe Pitline as open source. Binary downloads use the public release repository.
 
 ## Run and build
 

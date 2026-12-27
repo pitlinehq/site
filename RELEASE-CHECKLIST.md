@@ -20,7 +20,7 @@ The website draft assumes release binaries will be published. This checklist is 
 - [ ] Confirm release notes state actual platform requirements, signing/notarization status, known limitations, and upgrade instructions. Add tested OS/agent versions only after recording evidence.
 - [ ] Reconcile installer destination/PATH output with the installation instructions. Verify manual archive installation and checksum instructions against the final assets.
 - [ ] Confirm release history, contact, privacy and terms links are publicly accessible.
-- [ ] Keep the private source repository unlinked and do not describe Pitline as open source until the source is public. The binaries are licensed under Apache-2.0 (decided September 26, 2026); the site may state that license and refer to the LICENSE, NOTICE and THIRD-PARTY-NOTICES shipped with the binaries.
+- [ ] Keep the private source repository unlinked and do not describe Pitline as open source: the source stays private (decided December 26, 2026). The binaries are licensed under Apache-2.0 (decided September 26, 2026); the site may state that license and refer to the LICENSE, NOTICE and THIRD-PARTY-NOTICES shipped with the binaries.
 - [ ] Keep Homebrew off the public instructions unless a working formula is published and independently tested.
 
 ## Checks against the release build
@@ -93,7 +93,7 @@ and Organization/WebSite/SoftwareApplication JSON-LD. The draft was refreshed on
   - confirm which Google account owns the Search Console property (the DNS TXT and the homepage meta tag carry
     different verification tokens);
   - submit the sitemap to Google and Bing.
-- [ ] Keep the binaries-only wording: Apache-2.0 binaries, no source link, no "open source", until the source is public
+- [ ] Keep the binaries-only wording: Apache-2.0 binaries, no source link, no "open source"; the source stays private
   (owner decision, December 2, 2026).
 
 ## Draft verification — September 7, 2026
