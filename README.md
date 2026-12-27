@@ -61,3 +61,5 @@ Links are root-relative with a trailing slash: `/docs/terminals/`. The build sto
 ## Publish
 
 `.github/workflows/ci.yml` builds and checks pull requests. `.github/workflows/pages.yml` deploys to GitHub Pages, only when started by hand; the repository's Pages source must be “GitHub Actions”. `.github/workflows/aws.yml` deploys to S3 and CloudFront, also by hand; `production` waits for an approval. It uses `scripts/upload-aws.sh`, which also uploads a preview from your own machine. Only one of the two serves pitline.dev.
+
+After an upload to pitline.dev, `node scripts/indexnow.mjs https://pitline.dev <dist that was live before>` tells Bing and other search engines which pages changed, through [IndexNow](https://www.indexnow.org/). Add `--dry-run` to only list them. Nothing runs it automatically. Its key is the file `public/<32 hex digits>.txt`.

@@ -121,6 +121,10 @@ for (const file of ['llms.txt', ...globSync('docs/**/*.md', { cwd: dist })]) {
 }
 for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
 
+// The key of scripts/indexnow.mjs: one file whose name and content are the same.
+const keys = globSync('*.txt', { cwd: dist }).filter((file) => /^[\da-f]{32}\.txt$/.test(file));
+if (keys.length !== 1 || read(keys[0]) !== keys[0].slice(0, -4)) report('IndexNow', 'needs exactly one key file that contains its own name');
+
 // Spam programs collect addresses, so the site shows none. People write to us with the form on /contact/.
 for (const file of globSync('**/*', { cwd: dist, withFileTypes: true }).filter((entry) => entry.isFile())) {
   const path = join(file.parentPath, file.name);
