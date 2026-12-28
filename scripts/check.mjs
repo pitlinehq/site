@@ -117,10 +117,10 @@ if (new Set(sitemap).size !== sitemap.length) report('sitemap.xml', 'repeated UR
 if (!read('robots.txt').includes(`Sitemap: ${site.url}/sitemap.xml`)) report('robots.txt', 'does not name the sitemap');
 if (!read('index.html').includes('name="google-site-verification"')) report('/', 'no google-site-verification tag');
 
-for (const file of ['llms.txt', ...globSync('**/*.md', { cwd: dist })]) {
+for (const file of ['llms.txt', 'llms-full.txt', ...globSync('**/*.md', { cwd: dist })]) {
   for (const [, url] of read(file).matchAll(/\]\((https?:[^)\s]+)\)/g)) checkUrl('/' + file, url);
 }
-for (const file of ['CNAME', '.nojekyll', '404.html', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
+for (const file of ['CNAME', '.nojekyll', '404.html', 'llms.txt', 'llms-full.txt', ...Object.keys(forwards)]) if (!existsSync(join(dist, file))) report(file, 'missing from dist/');
 
 // The key of scripts/indexnow.mjs: one file whose name and content are the same.
 const keys = globSync('*.txt', { cwd: dist }).filter((file) => /^[\da-f]{32}\.txt$/.test(file));

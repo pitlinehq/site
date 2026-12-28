@@ -423,23 +423,24 @@ export default function siteFiles() {
         );
 
         // Markdown copies
+        const copies = new Map();
         for (const page of listed.filter(hasCopy)) {
           const { path, description } = page;
+          let markdown;
           if (isMarkdownSource(page)) {
             const source = readFileSync(join(root, sourceFile(root, path)), 'utf8');
             const [, frontmatter, body] = source.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
             const heading = frontmatter.match(/^title: *(["']?)(.*)\1$/m)[2];
-            writeFileSync(
-              join(dist, path, 'index.md'),
-              `# ${heading}\n\n> ${description}\n\n${body.trim().replaceAll('](/', `](${site.url}/`)}\n`,
-            );
+            markdown = `# ${heading}\n\n> ${description}\n\n${body.trim().replaceAll('](/', `](${site.url}/`)}\n`;
           } else {
             const html = readFileSync(join(dist, path, 'index.html'), 'utf8');
-            writeFileSync(join(dist, path, 'index.md'), htmlToMarkdown(html, description, path));
+            markdown = htmlToMarkdown(html, description, path);
           }
+          copies.set(path, markdown);
+          writeFileSync(join(dist, path, 'index.md'), markdown);
         }
 
-        // llms.txt
+        // llms.txt and llms-full.txt
         const left = new Map(listed.map((page) => [page.path, page]));
         const take = (path) => {
           const page = left.get(path);
@@ -453,25 +454,59 @@ export default function siteFiles() {
             .join('\n')}\n`;
         const home = take('/');
         const install = take('/install/');
-        const docs = docsGroups.map(({ label, items }) =>
-          group(`Docs: ${label}`, items.map((id) => take(id === 'index' ? '/docs/' : `/docs/${id}/`))),
-        );
-        const articles = sections.map(({ label, path, items }) =>
-          group(label, [path, ...items.map((id) => `${path}${id}/`)].map(take)),
-        );
+        const docGroups = docsGroups.map(({ label, items }) => ({
+          label,
+          pages: items.map((id) => take(id === 'index' ? '/docs/' : `/docs/${id}/`)),
+        }));
+        const articleGroups = sections.map(({ label, path, items }) => ({
+          label,
+          pages: [path, ...items.map((id) => `${path}${id}/`)].map(take),
+        }));
+        const docs = docGroups.map(({ label, pages: items }) => group(`Docs: ${label}`, items));
+        const articles = articleGroups.map(({ label, pages: items }) => group(label, items));
         const rest = [...left.values()];
         const missing = rest.filter((page) => isDoc(page) || isArticle(page)).map((page) => page.path);
         if (missing.length) throw new Error(`Add to docsGroups or sections in src/data/site.mjs: ${missing.join(', ')}`);
         const isAgent = ({ path }) => path.startsWith('/agents/');
+        const agentPages = rest.filter(isAgent);
+        const morePages = rest.filter((page) => !isAgent(page));
+        const keyFacts = [
+          '## Key facts\n',
+          `- Current public release: v${site.version} (see [Changelog](${abs('/changelog/')}))`,
+          '- Price and license: Free binaries under Apache-2.0; the source code is private (not open source)',
+          '- Platforms: macOS and Linux (x86-64 and ARM; Intel Mac and Linux ARM builds not yet tested on real hardware); no Windows version',
+          '- Agents: Claude Code, Codex, Grok, Antigravity and OpenCode; Pi in a terminal',
+          '- Privacy: Runs on your own computer; no Pitline account and no telemetry; Pitline sends nothing to Pitline Inc. (your agents still contact their own vendors)',
+          '- Phone access: Browser over a private network such as Tailscale; no native phone app and no phone push notifications yet\n',
+        ].join('\n');
         writeFileSync(
           join(dist, 'llms.txt'),
           [
-            `# ${site.name}\n\n> ${home.description}\n`,
+            `# ${site.name}\n\n> ${home.description}\n\nFull Markdown text of the core pages, guides, comparisons and docs (excluding the CLI reference): [llms-full.txt](${abs('/llms-full.txt')})\n`,
+            keyFacts,
             group('Product', [home, install]),
-            group('Agents', rest.filter(isAgent)),
+            group('Agents', agentPages),
             ...docs,
             ...articles,
-            group('More', rest.filter((page) => !isAgent(page))),
+            group('More', morePages),
+          ].join('\n'),
+        );
+
+        const fullPages = [
+          home,
+          install,
+          ...agentPages,
+          ...articleGroups.flatMap(({ pages: items }) => items),
+          ...morePages.filter(hasCopy),
+          ...docGroups.flatMap(({ pages: items }) => items).filter(({ path }) => path !== '/docs/cli/'),
+        ];
+        writeFileSync(
+          join(dist, 'llms-full.txt'),
+          [
+            `# ${site.name}\n\n> ${home.description}\n\nThis file concatenates the Markdown copies of Pitline’s core product, agent, guide, comparison, security and documentation pages. For the full command reference, see [Command reference](${abs('/docs/cli/index.md')}).\n`,
+            keyFacts,
+            ...fullPages.map(({ path }) => `---\nSource: ${abs(path)}index.md\n\n${copies.get(path).trim()}\n`),
+            `---\nSource: ${abs('/docs/cli/index.md')}\n\n# Command reference\n\nFor every \`pitline\` command and option, read [Command reference](${abs('/docs/cli/index.md')}).\n`,
           ].join('\n'),
         );
 
@@ -485,7 +520,7 @@ export default function siteFiles() {
         // Pagefind also writes its own search boxes. The site has Starlight's and loads none of them.
         for (const file of globSync('pagefind/pagefind-*ui.{js,css}', { cwd: dist })) rmSync(join(dist, file));
 
-        logger.info(`${pages.length} pages checked; sitemap.xml, llms.txt, Markdown copies and forwards written.`);
+        logger.info(`${pages.length} pages checked; sitemap.xml, llms.txt, llms-full.txt, Markdown copies and forwards written.`);
       },
     },
   };

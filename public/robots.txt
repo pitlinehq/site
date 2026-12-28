@@ -1,5 +1,6 @@
 # Everyone may read this site, including search engines and AI assistants.
 # A plain list of the pages for language models: https://pitline.dev/llms.txt
+# Full Markdown text of the core pages and guides: https://pitline.dev/llms-full.txt
 User-agent: *
 Allow: /
 
