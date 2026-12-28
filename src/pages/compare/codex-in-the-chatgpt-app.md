@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Page.astro
-title: Pitline and Codex in the ChatGPT app
+title: Pitline vs Codex in the ChatGPT app
 description: "Controlling Codex from the ChatGPT phone app compared with Pitline: setup, supported computers, notifications, agents and limits, checked December 23, 2026."
 checked: 2026-12-23
 ---

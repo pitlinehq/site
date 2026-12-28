@@ -1,6 +1,6 @@
 ---
 layout: ../../layouts/Page.astro
-title: Pitline and Claude Code Remote Control
+title: Pitline vs Claude Code Remote Control
 description: "Claude Code Remote Control and agent view compared with Pitline: phone notifications, setup, agents, data path and limits, checked December 23, 2026."
 checked: 2026-12-23
 ---
