@@ -1,10 +1,10 @@
 // Runs after the pages are built: checks every title and description, then writes
 // sitemap.xml, llms.txt, a Markdown copy of each documentation page and article, and the forwards.
-import { execFileSync } from 'node:child_process';
-import { existsSync, globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { docsGroups, forwards, sections, site } from '../data/site.mjs';
+import { lastCommit, sourceFile } from '../data/source.mjs';
 
 const TITLE_MAX = 65;
 const DESCRIPTION_MAX = 165;
@@ -364,26 +364,6 @@ function checkMetadata(pages) {
     }
   }
   if (problems.length) throw new Error(`Page metadata:\n  ${problems.join('\n  ')}`);
-}
-
-/** The file in src/ a page is written in. */
-function sourceFile(root, path) {
-  const name = path === '/' ? 'index' : path.replace(/^\/|\/$|\.html$/g, '');
-  const bases = [`src/pages/${name}`, `src/pages/${name}/index`, `src/content/docs/${name}`, `src/content/docs/${name}/index`];
-  const file = bases.flatMap((base) => ['.astro', '.md', '.mdx'].map((ext) => base + ext)).find((f) => existsSync(join(root, f)));
-  if (!file) throw new Error(`No source file found for ${path}`);
-  return file;
-}
-
-/** Returns a function giving the date of the last commit that changed a file, or '' when git cannot tell. */
-function lastCommit(root) {
-  const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim();
-  let usable = false;
-  try {
-    // A shallow clone reports its one commit as the date of every file.
-    usable = git('rev-parse', '--is-shallow-repository') === 'false';
-  } catch {}
-  return (file) => (usable ? git('log', '-1', '--format=%cs', '--', file) : '');
 }
 
 export default function siteFiles() {

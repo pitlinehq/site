@@ -23,7 +23,7 @@ let jsonLd;
 if (section) {
   const trail = [home, { name: section.label, path: section.path }];
   if (!isIndex) trail.push({ name: title, path });
-  jsonLd = articleJsonLd({ title, description, path, trail, modified: day.toISOString().slice(0, 10) });
+  jsonLd = articleJsonLd({ title, description, path, trail, modified: day.toISOString().slice(0, 10), image });
 } else if (breadcrumb) {
   const trail = [home, { name: breadcrumb, path }];
   jsonLd = isSoftwarePage ? softwarePageJsonLd({ title: pageTitle, description, path, trail }) : breadcrumbJsonLd(trail);

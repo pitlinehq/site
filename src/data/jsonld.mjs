@@ -70,12 +70,17 @@ export const softwarePageJsonLd = ({ title, description, path, trail }) =>
     about: { '@id': softwareId },
   });
 
-export const articleJsonLd = ({ title, description, path, trail, modified }) =>
+export const articleJsonLd = ({ title, description, path, trail, modified, image }) =>
   graph(organization, breadcrumbs(trail), {
     '@type': 'TechArticle',
     headline: title,
     description,
     url: abs(path),
+    mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
+    image: abs(image?.src ?? site.image.src),
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': softwareId },
     ...(modified && { dateModified: modified }),
     author: { '@id': organizationId },
     publisher: { '@id': organizationId },
