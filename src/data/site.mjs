@@ -59,7 +59,7 @@ export const sections = [
       'agents-over-tailscale',
     ],
   },
-  { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app'] },
+  { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app', 'agent-of-empires'] },
 ];
 
 export const headerLinks = [
