@@ -4,9 +4,10 @@
 // Articles in /guides/ and /compare/ set `checked`, the day their facts were checked. They get
 // their heading, breadcrumb and date from here, so their text starts without a # heading.
 import Base from './Base.astro';
-import { articleJsonLd, breadcrumbJsonLd, softwarePageJsonLd } from '../data/jsonld.mjs';
+import { articleJsonLd, breadcrumbJsonLd, contactPageJsonLd, softwarePageJsonLd } from '../data/jsonld.mjs';
 import { sections, site } from '../data/site.mjs';
 
+const comparePages = import.meta.glob('../pages/compare/*.md', { eager: true }) as Record<string, { frontmatter: { title: string } }>;
 const { title, description, image, noindex, breadcrumb, checked } = Astro.props.frontmatter;
 const path = Astro.url.pathname;
 const home = { name: 'Home', path: '/' };
@@ -17,16 +18,25 @@ const date = day && day.toLocaleDateString('en-US', { dateStyle: 'long', timeZon
 const fullTitle = `${title} · ${site.name}`;
 const pageTitle = section && !title.includes(site.name) && fullTitle.length <= 65 ? fullTitle : title;
 const isSoftwarePage = path === '/security/' || path === '/changelog/' || path.startsWith('/agents/');
-const hasMarkdown = Boolean(section) || path === '/security/' || path.startsWith('/agents/');
+const markdownPages = new Set(['/security/', '/changelog/', '/privacy/', '/terms/', '/contact/']);
+const hasMarkdown = Boolean(section) || markdownPages.has(path) || path.startsWith('/agents/');
 
 let jsonLd;
 if (section) {
   const trail = [home, { name: section.label, path: section.path }];
   if (!isIndex) trail.push({ name: title, path });
-  jsonLd = articleJsonLd({ title, description, path, trail, modified: day.toISOString().slice(0, 10), image });
+  const items =
+    isIndex && section.path === '/compare/'
+      ? section.items.map((id) => ({
+          name: comparePages[`../pages/compare/${id}.md`].frontmatter.title,
+          path: `${section.path}${id}/`,
+        }))
+      : undefined;
+  jsonLd = articleJsonLd({ title, description, path, trail, modified: day.toISOString().slice(0, 10), image, items });
 } else if (breadcrumb) {
   const trail = [home, { name: breadcrumb, path }];
-  jsonLd = isSoftwarePage ? softwarePageJsonLd({ title: pageTitle, description, path, trail }) : breadcrumbJsonLd(trail);
+  if (path === '/contact/') jsonLd = contactPageJsonLd({ title: pageTitle, description, path, trail });
+  else jsonLd = isSoftwarePage ? softwarePageJsonLd({ title: pageTitle, description, path, trail }) : breadcrumbJsonLd(trail);
 }
 ---
 

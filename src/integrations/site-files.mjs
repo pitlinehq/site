@@ -103,11 +103,12 @@ const shouldSkip = (node) =>
   node.type === 'element' &&
   (node.tag === 'figure' ||
     node.tag === 'button' ||
+    node.tag === 'form' ||
     node.tag === 'script' ||
     node.tag === 'style' ||
     node.tag === 'h1' ||
     (node.tag === 'p' && node.classes.has('shots-note')) ||
-    (node.tag === 'div' && node.classes.has('os-tabs')));
+    (node.tag === 'div' && (node.classes.has('os-tabs') || node.classes.has('analytics-switch'))));
 
 function findFirst(node, predicate) {
   if (predicate(node)) return node;
@@ -384,7 +385,7 @@ export default function siteFiles() {
         const isDoc = ({ path }) => path.startsWith('/docs/');
         const isArticle = ({ path }) => sections.some((section) => path.startsWith(section.path));
         const isMarkdownSource = (page) => (isDoc(page) || isArticle(page)) && sourceFile(root, page.path).endsWith('.md');
-        const htmlCopyPaths = new Set(['/', '/install/', '/security/', '/guides/']);
+        const htmlCopyPaths = new Set(['/', '/install/', '/security/', '/guides/', '/changelog/', '/privacy/', '/terms/', '/contact/']);
         const isHtmlCopy = ({ path }) => htmlCopyPaths.has(path) || path.startsWith('/agents/');
         const hasCopy = (page) => isMarkdownSource(page) || isHtmlCopy(page);
 
@@ -483,7 +484,7 @@ export default function siteFiles() {
         writeFileSync(
           join(dist, 'llms-full.txt'),
           [
-            `# ${site.name}\n\n> ${home.description}\n\nThis file concatenates the Markdown copies of Pitline’s core product, agent, guide, comparison, security and documentation pages. For the full command reference, see [Command reference](${abs('/docs/cli/index.md')}).\n`,
+            `# ${site.name}\n\n> ${home.description}\n\nThis file concatenates the Markdown copies of Pitline’s pages (excluding the CLI reference). For the full command reference, see [Command reference](${abs('/docs/cli/index.md')}).\n`,
             keyFacts,
             ...fullPages.map(({ path }) => `---\nSource: ${abs(path)}index.md\n\n${copies.get(path).trim()}\n`),
             `---\nSource: ${abs('/docs/cli/index.md')}\n\n# Command reference\n\nFor every \`pitline\` command and option, read [Command reference](${abs('/docs/cli/index.md')}).\n`,

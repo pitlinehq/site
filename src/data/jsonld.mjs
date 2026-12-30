@@ -37,6 +37,16 @@ export const homeJsonLd = (description) =>
       downloadUrl: site.releases,
       releaseNotes: abs('/changelog/'),
       sameAs: site.releases,
+      screenshot: abs(site.image.src),
+      featureList: [
+        'Browser UI for Claude Code, Codex, Grok, Antigravity and OpenCode, plus Pi in a terminal',
+        'Unified Inbox for tool approvals, questions and plan reviews across agents',
+        'Switch between Chat and each agent’s own terminal on one session',
+        'Cross-vendor agent orchestration where one agent can start, message and wait for helpers',
+        'Built-in background jobs, schedules, reviewable artifacts and inbox secret forms',
+        'Remote browser access over a private network with token login and multi-machine nodes',
+        'Runs locally on macOS and Linux with no Pitline account and no telemetry',
+      ],
       description,
       offers: {
         '@type': 'Offer',
@@ -58,6 +68,17 @@ const breadcrumbs = (trail) => ({
   })),
 });
 
+/** @param {{ name: string, path: string }[]} items */
+const itemList = (items) => ({
+  '@type': 'ItemList',
+  itemListElement: items.map(({ name, path }, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    url: abs(path),
+  })),
+});
+
 export const breadcrumbJsonLd = (trail) => graph(breadcrumbs(trail));
 
 export const softwarePageJsonLd = ({ title, description, path, trail }) =>
@@ -70,18 +91,47 @@ export const softwarePageJsonLd = ({ title, description, path, trail }) =>
     about: { '@id': softwareId },
   });
 
-export const articleJsonLd = ({ title, description, path, trail, modified, image }) =>
-  graph(organization, breadcrumbs(trail), {
-    '@type': 'TechArticle',
-    headline: title,
-    description,
+export const collectionPageJsonLd = ({ title, description, path, trail, items }) =>
+  graph(breadcrumbs(trail), {
+    '@type': 'CollectionPage',
     url: abs(path),
-    mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
-    image: abs(image?.src ?? site.image.src),
+    name: title,
+    description,
     inLanguage: 'en',
     isPartOf: { '@id': websiteId },
     about: { '@id': softwareId },
-    ...(modified && { dateModified: modified }),
-    author: { '@id': organizationId },
-    publisher: { '@id': organizationId },
+    mainEntity: itemList(items),
   });
+
+export const contactPageJsonLd = ({ title, description, path, trail }) =>
+  graph(organization, breadcrumbs(trail), {
+    '@type': 'ContactPage',
+    url: abs(path),
+    name: title,
+    description,
+    inLanguage: 'en',
+    isPartOf: { '@id': websiteId },
+    about: { '@id': organizationId },
+    mainEntity: { '@id': organizationId },
+  });
+
+export const articleJsonLd = ({ title, description, path, trail, modified, image, items }) =>
+  graph(
+    organization,
+    breadcrumbs(trail),
+    {
+      '@type': 'TechArticle',
+      headline: title,
+      description,
+      url: abs(path),
+      mainEntityOfPage: { '@type': 'WebPage', '@id': abs(path) },
+      image: abs(image?.src ?? site.image.src),
+      inLanguage: 'en',
+      isPartOf: { '@id': websiteId },
+      about: { '@id': softwareId },
+      ...(modified && { dateModified: modified }),
+      author: { '@id': organizationId },
+      publisher: { '@id': organizationId },
+    },
+    ...(items?.length ? [itemList(items)] : []),
+  );

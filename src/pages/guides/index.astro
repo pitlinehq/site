@@ -1,20 +1,24 @@
 ---
 import Base from '../../layouts/Base.astro';
-import { breadcrumbJsonLd } from '../../data/jsonld.mjs';
+import { collectionPageJsonLd } from '../../data/jsonld.mjs';
 import { sections } from '../../data/site.mjs';
 
+const title = 'Guides to working with several coding agents · Pitline';
+const description =
+  'How to run several coding agents side by side, let them work together, keep them running and answer them from your phone, with and without Pitline.';
 const { path, items } = sections.find((section) => section.path === '/guides/');
 const pages = import.meta.glob('./*.md', { eager: true });
 const guides = items.map((id) => ({ ...pages[`./${id}.md`].frontmatter, href: `${path}${id}/` }));
-const jsonLd = breadcrumbJsonLd([{ name: 'Home', path: '/' }, { name: 'Guides', path }]);
+const jsonLd = collectionPageJsonLd({
+  title,
+  description,
+  path,
+  trail: [{ name: 'Home', path: '/' }, { name: 'Guides', path }],
+  items: guides.map(({ title: name, href }) => ({ name, path: href })),
+});
 ---
 
-<Base
-  title="Guides to working with several coding agents · Pitline"
-  description="How to run several coding agents side by side, let them work together, keep them running and answer them from your phone, with and without Pitline."
-  markdown="/guides/index.md"
-  {jsonLd}
->
+<Base {title} {description} markdown="/guides/index.md" {jsonLd}>
   <h1>Working with several coding agents</h1>
   <p class="lede">Step-by-step guides, with the commands and what they print. Most of them also show a way without Pitline.</p>
   <ul class="article-list">
