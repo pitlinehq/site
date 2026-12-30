@@ -66,6 +66,7 @@ export const headerLinks = [
   { label: 'Agents', href: '/#agents' },
   { label: 'Docs', href: '/docs/' },
   { label: 'Guides', href: '/guides/' },
+  { label: 'Compare', href: '/compare/' },
   { label: 'Security', href: '/security/' },
 ];
 
