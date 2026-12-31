@@ -60,7 +60,7 @@ export const sections = [
       'run-agents-on-a-vps',
     ],
   },
-  { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app', 'agent-of-empires'] },
+  { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app', 'agent-of-empires', 'orca'] },
 ];
 
 export const headerLinks = [

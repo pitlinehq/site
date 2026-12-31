@@ -65,6 +65,7 @@ Pitline has no native app, push notifications or Windows version today. Its sour
 - [Pitline vs Claude Code Remote Control](/compare/claude-code-remote-control/)
 - [Pitline vs Codex in the ChatGPT app](/compare/codex-in-the-chatgpt-app/)
 - [Pitline vs Agent of Empires](/compare/agent-of-empires/)
+- [Pitline vs Orca](/compare/orca/)
 - [How to run several coding agents at once](/guides/run-several-coding-agents/), with or without any of these
 
 Something wrong or out of date? [Tell us](/contact/), and we will check it against the project's page and correct it.
