@@ -122,4 +122,4 @@ Two system settings decide whether background programs survive when you log out:
 3. Add [permission rules](/guides/approve-claude-code-from-your-phone/#have-fewer-questions-first) for the commands it needs. An agent that waits for an answer all night is running, but not working.
 4. Restart for system updates before you start, not after.
 
-Next: [approve requests from your phone](/guides/approve-claude-code-from-your-phone/) or [run several agents at once](/guides/run-several-coding-agents/).
+Next: [run coding agents on a Linux server or VPS](/guides/run-agents-on-a-vps/), [approve requests from your phone](/guides/approve-claude-code-from-your-phone/), or [run several agents at once](/guides/run-several-coding-agents/).

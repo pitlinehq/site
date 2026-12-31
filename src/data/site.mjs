@@ -57,6 +57,7 @@ export const sections = [
       'keep-agents-running',
       'approve-claude-code-from-your-phone',
       'agents-over-tailscale',
+      'run-agents-on-a-vps',
     ],
   },
   { label: 'Compare', path: '/compare/', items: ['claude-code-remote-control', 'codex-in-the-chatgpt-app', 'agent-of-empires'] },

@@ -109,4 +109,4 @@ To go back to this computer only:
 pitline bind 127.0.0.1:7337 --auth off
 ```
 
-Next: [approve Claude Code from your phone](/guides/approve-claude-code-from-your-phone/).
+Next: [run coding agents on a Linux server or VPS](/guides/run-agents-on-a-vps/) or [approve Claude Code from your phone](/guides/approve-claude-code-from-your-phone/).
