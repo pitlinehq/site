@@ -1,7 +1,7 @@
 ---
 layout: ../../layouts/Page.astro
 title: "Follow and approve Grok CLI in your browser · Pitline"
-description: "Send Grok messages from a browser or phone, approve its requests, change its model and follow its plan, alongside your other coding agents."
+description: "Use Grok CLI from a local web UI on your browser or phone: approve requests, change its model, follow its plan and run it beside your other coding agents."
 breadcrumb: Grok
 image: { src: /assets/share-grok.png, alt: "Follow and approve Grok CLI in your browser. A sample team of agents in Pitline." }
 ---
@@ -11,7 +11,7 @@ import team from '../../assets/shots/overview-desktop.webp';
 
 # Follow and approve Grok CLI in your browser
 
-<p class="lede">Pitline runs Grok on your machine and shows the conversation in a browser. You can send messages, approve or deny its requests, and use it as a helper for another agent.</p>
+<p class="lede">Pitline gives Grok CLI a local web UI on your Mac or Linux machine. You can send messages, approve or deny its requests in the Inbox, and use Grok as a helper for another agent.</p>
 
 <div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
 
@@ -47,6 +47,12 @@ You can’t approve requests for a session that stays in its own terminal.
 
 <div class="faq-list">
 <details>
+<summary>How does Pitline compare with Grok’s own Remote Control and other multi-agent tools?</summary>
+
+[Grok Build Remote Control](https://docs.grok.com/build/features/remote-control) (Grok Build 2.0+) connects Grok sessions on your computer to the Grok Build iOS and Android apps (checked January 1, 2027). Pitline instead gives you structured ACP Chat and unified Inbox approvals for Grok right beside Claude Code, Codex, Antigravity and OpenCode in one browser page over your [private network](/docs/phone-access/)—without adding a plugin or falling back to a terminal-only view, and with cross-vendor [teams](/docs/teams/), [jobs](/docs/jobs/) and [schedules](/docs/schedules/) built in (Pitline has no phone push notifications yet). See how multi-agent tools compare on our [comparison page](/compare/), or read [how to run several coding agents at once](/guides/run-several-coding-agents/).
+
+</details>
+<details>
 <summary>How do I give Grok a part of a bigger task?</summary>
 
 Ask the agent that leads the work to start Grok as a helper. It uses `pitline launch grok` with a prompt, and gets the result when Grok is done. See [teams](/docs/teams/).
@@ -62,6 +68,6 @@ Not at the moment. Grok’s command-line tool doesn’t give the plan limit to o
 
 <p class="next">
 
-Next: [set up a team](/docs/teams/) or [see how other agents compare](/docs/agents/).
+Next: [set up a team](/docs/teams/), [run agents on a Linux server or VPS](/guides/run-agents-on-a-vps/), [see how other agents compare](/docs/agents/) or [compare tools](/compare/).
 
 </p>

@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Page.astro
 title: "OpenCode in your browser with your other agents · Pitline"
-description: "Use OpenCode in a browser next to Claude Code and Codex: send messages, approve requests, and keep its terminal open at the same time."
+description: "Use OpenCode from a web UI next to Claude Code, Codex, Grok and Antigravity: send messages, approve requests and keep its terminal open at the same time."
 breadcrumb: OpenCode
 image: { src: /assets/share-opencode.png, alt: "OpenCode in your browser with your other agents. A sample list of agents in Pitline." }
 ---
 
 # OpenCode in your browser, next to your other agents
 
-<p class="lede">Pitline connects to an OpenCode server on your own machine. You can chat with OpenCode and approve its requests in a browser, while its terminal shows the same session.</p>
+<p class="lede">Pitline gives OpenCode a local web UI alongside your other coding agents. It connects to an OpenCode server on your own machine so you can chat and approve requests in a browser, while its terminal shows the same session.</p>
 
 <div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
 
@@ -40,6 +40,12 @@ Pitline runs its own OpenCode server at `127.0.0.1:4196` and lists the sessions 
 
 <div class="faq-list">
 <details>
+<summary>How is this different from OpenCode’s built-in web UI?</summary>
+
+[OpenCode’s built-in web UI](https://opencode.ai/docs/cli/web/) ships with OpenCode itself (`opencode pair` for local access, `opencode pair --remote` through OpenTunnel, or `opencode serve`; checked January 1, 2027). If you only run OpenCode, its own web UI is simpler and doesn’t have Pitline’s chat limits (no mid-turn steering or model picker in Chat, and only sessions on `127.0.0.1:4196`). Choose Pitline when you run OpenCode alongside Claude Code, Codex, Grok or Antigravity in one Inbox and want Pitline’s [background jobs](/docs/jobs/), [schedules](/docs/schedules/), [artifact reviews](/docs/artifacts/) or [multi-machine view](/docs/several-computers/). See our [tool comparison](/compare/) or [how to run several coding agents at once](/guides/run-several-coding-agents/).
+
+</details>
+<details>
 <summary>Why is there no limit bar for OpenCode in Usage?</summary>
 
 Usage shows subscription limits for Claude Code, Codex and Antigravity. For OpenCode it shows pay-as-you-go cost, estimated from the tokens you used.
@@ -55,6 +61,6 @@ Not with Pitline’s built-in presets. Those cover Claude Code, Codex, Grok, Ant
 
 <p class="next">
 
-Next: [compare what each agent supports](/docs/agents/) or [work with terminals](/docs/terminals/).
+Next: [compare what each agent supports](/docs/agents/), [run agents on a Linux server or VPS](/guides/run-agents-on-a-vps/), [work with terminals](/docs/terminals/) or [compare tools](/compare/).
 
 </p>

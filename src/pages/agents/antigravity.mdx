@@ -1,14 +1,14 @@
 ---
 layout: ../../layouts/Page.astro
 title: "Run Antigravity CLI from your browser or phone · Pitline"
-description: "Run Antigravity on your Mac or Linux machine and send it messages, follow its plan and decide on each request from a browser or phone."
+description: "Run Antigravity CLI from a local web UI on your Mac or Linux machine: send messages, follow its plan and decide on each request from a browser or phone."
 breadcrumb: Antigravity
 image: { src: /assets/share-antigravity.png, alt: "Run Antigravity CLI from your browser or phone. A sample list of agents in Pitline." }
 ---
 
 # Run Antigravity CLI from your browser or phone
 
-<p class="lede">Pitline starts Antigravity on your own machine and puts it in the same list as your other agents. You write to it, follow its plan and decide on each request in the browser.</p>
+<p class="lede">Pitline gives Antigravity CLI a local web UI on your Mac or Linux machine and puts it in the same list as your other agents. You write to it, follow its plan and decide on each request from a browser or phone over your private network.</p>
 
 <div class="actions"><a class="button" href="/install/">Install Pitline</a><a href="/docs/agents/">Compare agents</a></div>
 
@@ -27,6 +27,8 @@ image: { src: /assets/share-antigravity.png, alt: "Run Antigravity CLI from your
 
 **Continue in chat** takes the conversation over from the Antigravity terminal that has it open. That terminal closes, and a reply in progress is cut off.
 
+Because Pitline speaks to `agy` over ACP, Antigravity shares one Inbox and sidebar with Claude Code, Codex, Grok and OpenCode—and another agent can start Antigravity as a pane-less helper with `pitline launch agy` ([teams](/docs/teams/)). Several multi-agent tools on our [comparison page](/compare/) leave Antigravity out of their structured chat support, so Pitline lets you keep it beside your other agents in one workflow.
+
 ## Start Antigravity in Pitline
 
 1. [Install the Antigravity CLI](https://antigravity.google/docs/install/?tab=cli) and sign in. Its command is `agy`.
@@ -44,6 +46,12 @@ image: { src: /assets/share-antigravity.png, alt: "Run Antigravity CLI from your
 
 <div class="faq-list">
 <details>
+<summary>How is this different from Antigravity’s own Remote Control and Mobile app?</summary>
+
+Google offers [Antigravity Remote Control](https://antigravity.google/docs/remote-control/) (`agy --remote-control` or the `agy remote-control start` background daemon) and [Antigravity Mobile](https://antigravity.google/docs/mobile/overview/) for Android, iOS and iPadOS with push notifications and cloud runs (for personal Google Accounts and admin-enabled eligible Workspace accounts; the mobile app isn’t available in the EEA, UK or Switzerland, and Remote Control isn’t available on Gemini Enterprise accounts; checked January 1, 2027). If you only run Antigravity and want native phone push alerts or Google-hosted cloud sandboxes, Google’s own Remote Control and mobile app fit directly. Choose Pitline when you run Antigravity beside Claude Code, Codex, Grok or OpenCode in one Inbox, want a browser UI over your own [private network](/docs/phone-access/) with no vendor relay (accepting that Pitline has no phone push yet), or want other agents to launch Antigravity via `pitline launch agy` ([teams](/docs/teams/)). See our [tool comparison](/compare/) or [how to run several coding agents at once](/guides/run-several-coding-agents/).
+
+</details>
+<details>
 <summary>Why isn’t Antigravity in the agent list?</summary>
 
 The list shows only agents Pitline finds on its machine. Check that `agy` runs in a terminal there, then see [troubleshooting](/docs/troubleshooting/).
@@ -59,6 +67,6 @@ Yes. The [Usage screen](/docs/usage/) shows them with the tokens your sessions u
 
 <p class="next">
 
-Next: [answer requests from the Inbox](/docs/approvals/) or [open Pitline on your phone](/docs/phone-access/).
+Next: [answer requests from the Inbox](/docs/approvals/), [open Pitline on your phone](/docs/phone-access/), [run agents on a Linux server or VPS](/guides/run-agents-on-a-vps/) or [compare tools](/compare/).
 
 </p>
