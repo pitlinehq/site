@@ -4,6 +4,7 @@ import { globSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { docsGroups, forwards, sections, site } from '../data/site.mjs';
+import { faqPageNode } from '../data/jsonld.mjs';
 import { lastCommit, sourceFile } from '../data/source.mjs';
 
 const TITLE_MAX = 65;
@@ -326,6 +327,58 @@ function renderBlocks(nodes, ctx) {
   return blocks;
 }
 
+function plainText(nodes) {
+  let out = '';
+  for (const node of nodes) {
+    if (node.type === 'text') {
+      out += node.text;
+      continue;
+    }
+    if (shouldSkip(node)) continue;
+    if (node.tag === 'br') out += ' ';
+    else if (isBlock(node)) {
+      const inner = plainText(node.children).trim();
+      if (inner) out += (out && !/\s$/.test(out) ? ' ' : '') + inner + ' ';
+    } else {
+      out += plainText(node.children);
+    }
+  }
+  return out;
+}
+
+const cleanPlain = (nodes) => plainText(nodes).replace(/\s+/g, ' ').trim();
+
+function extractFaqs(html) {
+  const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
+  if (!mainMatch) return [];
+  const root = parseHtml(mainMatch[1]);
+  const lists = collectAll(root, (n) => isElement(n, 'div') && n.classes.has('faq-list'));
+  const items = [];
+  for (const list of lists) {
+    for (const details of list.children.filter((c) => isElement(c, 'details'))) {
+      const summary = details.children.find((c) => isElement(c, 'summary'));
+      if (!summary) continue;
+      const question = cleanPlain(summary.children);
+      const answer = cleanPlain(details.children.filter((c) => c !== summary));
+      if (question && answer) items.push({ question, answer });
+    }
+  }
+  return items;
+}
+
+function injectFaqJsonLd(html, path) {
+  const faqs = extractFaqs(html);
+  if (!faqs.length) return null;
+  const re = /(<script[^>]*type="application\/ld\+json"[^>]*>)([\s\S]*?)(<\/script>)/i;
+  const match = html.match(re);
+  if (!match) throw new Error(`${path}: has .faq-list but no JSON-LD script to extend`);
+  const data = JSON.parse(match[2]);
+  if (!Array.isArray(data['@graph'])) throw new Error(`${path}: JSON-LD has no @graph array`);
+  data['@graph'] = [...data['@graph'].filter((node) => node?.['@type'] !== 'FAQPage'), faqPageNode(path, faqs)];
+  const serialized = JSON.stringify(data).replaceAll('<', '\\u003c');
+  return html.replace(re, (_, open, _body, close) => `${open}${serialized}${close}`);
+}
+
 function htmlToMarkdown(html, description, path) {
   const mainMatch = html.match(/<main[^>]*>([\s\S]*?)<\/main>/i);
   if (!mainMatch) throw new Error(`No <main> element found in built HTML for ${path}`);
@@ -402,6 +455,14 @@ export default function siteFiles() {
           join(dist, 'sitemap.xml'),
           `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join('\n')}\n</urlset>\n`,
         );
+
+        // FAQPage JSON-LD derived strictly from rendered <div class="faq-list"> blocks
+        for (const page of listed) {
+          const htmlFile = join(dist, page.path, 'index.html');
+          const html = readFileSync(htmlFile, 'utf8');
+          const updated = injectFaqJsonLd(html, page.path);
+          if (updated) writeFileSync(htmlFile, updated);
+        }
 
         // Markdown copies
         const copies = new Map();

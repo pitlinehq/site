@@ -94,10 +94,16 @@ for (const [path, { html, tags, ids }] of pages) {
   }
   if (images[0]?.attrs.loading === 'lazy') report(path, 'the first image is lazy');
 
+  const faqBlocks = [...html.matchAll(/<div\b[^>]*class="[^"]*\bfaq-list\b[^"]*"[^>]*>([\s\S]*?)<\/div>/gi)];
+  const expectedFaqs = faqBlocks.reduce((sum, [, inner]) => sum + [...inner.matchAll(/<details\b/gi)].length, 0);
+  const faqNodes = [];
+
   for (const [, json] of html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
     try {
       const data = JSON.parse(json);
       if (data['@context'] !== 'https://schema.org') report(path, 'JSON-LD without a schema.org context');
+      const graphNodes = Array.isArray(data['@graph']) ? data['@graph'] : [data];
+      for (const node of graphNodes) if (node?.['@type'] === 'FAQPage') faqNodes.push(node);
       const visit = (node) => {
         if (Array.isArray(node)) node.forEach(visit);
         else if (node && typeof node === 'object') Object.values(node).forEach(visit);
@@ -107,6 +113,26 @@ for (const [path, { html, tags, ids }] of pages) {
     } catch (error) {
       report(path, `JSON-LD does not parse: ${error.message}`);
     }
+  }
+
+  if (expectedFaqs > 0) {
+    if (faqNodes.length !== 1) report(path, `expected 1 FAQPage JSON-LD node for ${expectedFaqs} .faq-list items, found ${faqNodes.length}`);
+    else {
+      const faq = faqNodes[0];
+      const entities = Array.isArray(faq.mainEntity) ? faq.mainEntity : [];
+      if (entities.length !== expectedFaqs) report(path, `FAQPage has ${entities.length} questions, expected ${expectedFaqs}`);
+      if (faq['@id'] !== site.url + path + '#faq') report(path, `FAQPage @id is ${faq['@id']}`);
+      if (faq.url !== site.url + path) report(path, `FAQPage url is ${faq.url}`);
+      if (faq.inLanguage !== 'en') report(path, `FAQPage inLanguage is ${faq.inLanguage}`);
+      if (faq.isPartOf?.['@id'] !== site.url + '/#website') report(path, 'FAQPage missing isPartOf /#website');
+      if (faq.about?.['@id'] !== site.url + '/#software') report(path, 'FAQPage missing about /#software');
+      for (const [i, item] of entities.entries()) {
+        if (item?.['@type'] !== 'Question' || !item.name?.trim()) report(path, `FAQPage item ${i} missing Question.name`);
+        if (item?.acceptedAnswer?.['@type'] !== 'Answer' || !item.acceptedAnswer.text?.trim()) report(path, `FAQPage item ${i} missing Answer.text`);
+      }
+    }
+  } else if (faqNodes.length > 0) {
+    report(path, `unexpected FAQPage JSON-LD without .faq-list`);
   }
 }
 

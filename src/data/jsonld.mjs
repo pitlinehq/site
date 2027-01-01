@@ -23,6 +23,7 @@ export const homeJsonLd = (description) =>
       '@id': websiteId,
       name: site.name,
       url: abs('/'),
+      inLanguage: 'en',
       publisher: { '@id': organizationId },
     },
     {
@@ -87,9 +88,28 @@ export const softwarePageJsonLd = ({ title, description, path, trail }) =>
     url: abs(path),
     name: title,
     description,
+    inLanguage: 'en',
     isPartOf: { '@id': websiteId },
     about: { '@id': softwareId },
   });
+
+/** @param {string} path @param {{ question: string, answer: string }[]} items */
+export const faqPageNode = (path, items) => ({
+  '@type': 'FAQPage',
+  '@id': abs(path) + '#faq',
+  url: abs(path),
+  inLanguage: 'en',
+  isPartOf: { '@id': websiteId },
+  about: { '@id': softwareId },
+  mainEntity: items.map(({ question, answer }) => ({
+    '@type': 'Question',
+    name: question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: answer,
+    },
+  })),
+});
 
 export const collectionPageJsonLd = ({ title, description, path, trail, items }) =>
   graph(breadcrumbs(trail), {
